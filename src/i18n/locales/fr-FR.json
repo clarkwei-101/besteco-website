@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "À Propos",
+    "products": "Produits",
+    "news": "Actualités",
+    "certificates": "Certificats",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Ensemble, Rendons la Terre Plus Verte",
+    "subtitle": "Focus sur les nouveaux matériaux 生物基, remplacer le plastique par du bambou, promouvoir l'économie circulaire",
+    "cta": "En Savoir Plus",
+    "watchVideo": "Voir la Vidéo"
+  },
+  "about": {
+    "title": "À Propos",
+    "subtitle": "BestEco Chaîne Industrielle (Shenzhen) Co., Ltd.",
+    "description": "BestEco Chaîne Industrielle (Shenzhen) Co., Ltd. est une entreprise haute technologie spécialisée dans les nouveaux matériaux 生物基, l'utilisation des ressources en résidus agricoles et forestiers, et le recyclage des déchets de papier et de bois.",
+    "mission": "Mission d'Entreprise",
+    "missionText": "Ensemble, Rendons la Terre Plus Verte",
+    "vision": "Vision d'Entreprise",
+    "visionText": "Devenir un leader mondial des nouveaux matériaux 生物基",
+    "strategy": "Stratégie de Développement",
+    "strategyText": "Mettre en œuvre la stratégie nationale 'Remplacer le Plastique par du Bambou'",
+    "features": {
+      "title": "Avantages Core",
+      "tech": "Technologie Leader",
+      "techDesc": "283 Droits de PI Indépendants",
+      "quality": "Assurance Qualité",
+      "qualityDesc": "Entreprise Nationale de Haute Technologie",
+      "green": "Écologique",
+      "greenDesc": "Matériaux 100% Biodégradables",
+      "service": "Service Professionnel",
+      "serviceDesc": "Service OEM/ODM Clés en Main"
+    }
+  },
+  "products": {
+    "title": "Centre de Produits",
+    "subtitle": "Produits Moulés en Papier",
+    "description": "Fabriqués à partir de matériaux 100% biodégradables, conformes aux normes environnementales internationales",
+    "items": {
+      "cupLid": {
+        "name": "Couvercle de Tasse en Bagasse Triangulaire",
+        "desc": "80/90mm, 100% biodégradable",
+        "features": ["100% Biodégradable", "Compostable", "Imperméable", "Résistant à la Chaleur"]
+      },
+      "cup": {
+        "name": "Tasse en Bagasse",
+        "desc": "8oz compostable",
+        "features": ["Compostable", "Anti-fuites", "Bonne Isolation", "Micro-ondes"]
+      },
+      "plate": {
+        "name": "Assiette à 3 Compartiments",
+        "desc": "8.86 pouces, blanc/naturel disponible",
+        "features": ["3 Compartiments", "Compostable", "Durable", "Micro-ondes"]
+      },
+      "board": {
+        "name": "Panneau Écologique",
+        "desc": "Épaisseur personnalisable",
+        "features": ["Haute Résistance", "Imperméable", "Recyclable", "Personnalisable"]
+      }
+    },
+    "materials": {
+      "title": "Informations sur les Matériaux",
+      "bagasse": "Bagasse",
+      "bagasseDesc": "Résidu après extraction du jus de canne à sucre",
+      "bamboo": "Fibre de Bambou",
+      "bambooDesc": "Ressource renouvelable à croissance rapide",
+      "recycled": "Pâte Recyclée",
+      "recycledDesc": "Recyclage du papier pour réduire la déforestation"
+    },
+    "viewAll": "Voir Tous les Produits"
+  },
+  "advantages": {
+    "title": "Nos Avantages",
+    "subtitle": "Pourquoi Nous Choisir",
+    "items": {
+      "integration": {
+        "title": "Intégration de Chaîne Complète",
+        "desc": "Contrôle autonome des matières premières aux produits finis"
+      },
+      "materials": {
+        "title": "Diversité des Matériaux",
+        "desc": "Fibre de bambou, bagasse, pulpe de paille, pulpe de papier recyclé"
+      },
+      "network": {
+        "title": "100 Villes 100 Usines",
+        "desc": "Production et livraison locales, réduisant le carbone de transport"
+      },
+      "service": {
+        "title": "Service OEM/ODM",
+        "desc": "Service complet de l'évaluation à la production de masse"
+      }
+    }
+  },
+  "news": {
+    "title": "Actualités",
+    "subtitle": "Restez Informé",
+    "companyNews": "Actualités de l'Entreprise",
+    "industryNews": "Actualités de l'Industrie",
+    "readMore": "Lire Plus",
+    "viewAll": "Voir Tout"
+  },
+  "contact": {
+    "title": "Contactez-Nous",
+    "subtitle": "Dans l'Attente de Votre Coopération",
+    "info": {
+      "contact": "Personne de Contact",
+      "contactPerson": "M. Li",
+      "phone": "Téléphone",
+      "phoneNumber": "19075380186",
+      "email": "Email",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "Adresse",
+      "addressText": "Unité 2301, Bloc A, Bâtiment 4, Parc Technologique Bang Kai, Rue Fenghuang, District Guangming, Shenzhen, Guangdong, Chine"
+    },
+    "form": {
+      "title": "Laisser un Message",
+      "name": "Nom/Entreprise",
+      "phone": "Téléphone",
+      "email": "Email",
+      "type": "Type de Demande",
+      "types": {
+        "product": "Demande de Produit",
+        "cooperation": "Coopération Commerciale",
+        "support": "Support Technique",
+        "other": "Autre"
+      },
+      "message": "Message",
+      "submit": "Envoyer",
+      "success": "Envoyé avec succès! Nous vous contacterons bientôt.",
+      "placeholder": {
+        "name": "Veuillez entrer votre nom ou entreprise",
+        "phone": "Veuillez entrer votre numéro de téléphone",
+        "email": "Veuillez entrer votre adresse email",
+        "message": "Veuillez entrer votre demande..."
+      }
+    },
+    "social": {
+      "title": "Suivez-Nous",
+      "desc": "Obtenez les dernières actualités et offres"
+    }
+  },
+  "footer": {
+    "company": "BestEco Chaîne Industrielle (Shenzhen) Co., Ltd.",
+    "copyright": "Droits d'Auteur",
+    "rights": "Tous Droits Réservés"
+  },
+  "social": {
+    "wechat": "WeChat",
+    "weibo": "Weibo",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

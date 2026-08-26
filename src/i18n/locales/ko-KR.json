@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "회사 소개",
+    "products": "제품",
+    "news": "뉴스",
+    "certificates": "특허证书",
+    "contact": "문의하기"
+  },
+  "hero": {
+    "title": "함께 지구를 더 푸르게",
+    "subtitle": "바이오 기반 신소재 전념, 대나무로 플라스틱 대체, 순환경제 촉진",
+    "cta": "자세히 보기",
+    "watchVideo": "동영상 보기"
+  },
+  "about": {
+    "title": "회사 소개",
+    "subtitle": "베스트에코 산업체인 (선전) 유한회사",
+    "description": "베스트에코 산업체인 (선전) 유한회사는 바이오 기반 신소재, 농림秸秆 자원화 이용 및 폐기 지품 순환 재생을 전문으로 하는 하이테크 기업으로, 환경 친화적이고可持续发展的 바이오 기반 소재 및 파생 제품의 연구 개발, 제조, 판매를 통합하고 있습니다.",
+    "mission": "기업 사명",
+    "missionText": "함께 지구를 더 푸르게",
+    "vision": "기업 비전",
+    "visionText": "글로벌 리더 바이오 기반 신소재 공급업체가 되다",
+    "strategy": "발전 전략",
+    "strategyText": "국가 '대나무로 플라스틱 대체' 전략 실시",
+    "features": {
+      "title": "핵심 우위",
+      "tech": "기술 선도",
+      "techDesc": "283개 자립 지식재산권",
+      "quality": "품질 보증",
+      "qualityDesc": "국가 하이텍 기업",
+      "green": "친환경",
+      "greenDesc": "100% 생분해성 소재",
+      "service": "전문 서비스",
+      "serviceDesc": "원스톱 OEM/ODM 서비스"
+    }
+  },
+  "products": {
+    "title": "제품 센터",
+    "subtitle": "지관형 제품",
+    "description": "100% 생분해성 소재로 제작, 국제 환경 표준 충족",
+    "items": {
+      "cupLid": {
+        "name": "삼각형 바가스 컵 뚜껑",
+        "desc": "80/90mm, 100% 생분해성",
+        "features": ["100% 생분해성", "퇴비화 가능", "방수방유", "내열성"]
+      },
+      "cup": {
+        "name": "바가스 컵",
+        "desc": "8온스 퇴비화 가능 바가스 컵",
+        "features": ["퇴비화 가능", "누출 방지", "보온성 우수", "전자레인지 사용 가능"]
+      },
+      "plate": {
+        "name": "3구 접시",
+        "desc": "8.86인치, 흰색/내추럴 선택 가능",
+        "features": ["3구 설계", "퇴비화 가능", "내구성 우수", "전자레인지 사용 가능"]
+      },
+      "board": {
+        "name": "친환경 보드",
+        "desc": "다양한 두께 커스터마이징 가능",
+        "features": ["높은 강도", "방수방습", "재활용 가능", "커스터마이징 가능"]
+      }
+    },
+    "materials": {
+      "title": "소재 정보",
+      "bagasse": "바가스",
+      "bagasseDesc": "사탕수수를 착즙한 후의 잔渣, 자원화하여废物에서 가치를 창출",
+      "bamboo": "대나무 섬유",
+      "bambooDesc": "빠르게 성장하는 재생 가능 자원으로 천연 항균 특성 보유",
+      "recycled": "재활용 펄프",
+      "recycledDesc": "폐지 재활용으로 산림 벌채 감소"
+    },
+    "viewAll": "모든 제품 보기"
+  },
+  "advantages": {
+    "title": "우리의 우위",
+    "subtitle": "왜 우리를 선택하는가",
+    "items": {
+      "integration": {
+        "title": "풀체인 통합",
+        "desc": "원자재에서 완제품까지 전 과정 자사 관리"
+      },
+      "materials": {
+        "title": "소재 다양성",
+        "desc": "대나무 섬유, 바가스, straw 펄프, 재활용지 펄프"
+      },
+      "network": {
+        "title": "100개 도시 100개 공장",
+        "desc": "지역 생산 및 배송, 운송 탄소 배출 감소"
+      },
+      "service": {
+        "title": "OEM/ODM 서비스",
+        "desc": "평가에서 샘플, 양산까지 전 과정 지원"
+      }
+    }
+  },
+  "news": {
+    "title": "뉴스",
+    "subtitle": "최신 소식入手",
+    "companyNews": "회사 뉴스",
+    "industryNews": "업계 동향",
+    "readMore": "더 읽기",
+    "viewAll": "모두 보기"
+  },
+  "contact": {
+    "title": "문의하기",
+    "subtitle": "협력 기다림",
+    "info": {
+      "contact": "담당자",
+      "contactPerson": "이 매니저",
+      "phone": "전화",
+      "phoneNumber": "19075380186",
+      "email": "이메일",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "주소",
+      "addressText": "중국 광동성 선전시 광밍구 봉황가도 방카이 과학기술원 4동 A좌 2301"
+    },
+    "form": {
+      "title": "메시지 남기기",
+      "name": "이름/회사",
+      "phone": "전화번호",
+      "email": "이메일",
+      "type": "문의 유형",
+      "types": {
+        "product": "제품 문의",
+        "cooperation": "비즈니스 협력",
+        "support": "기술 지원",
+        "other": "기타"
+      },
+      "message": "메시지",
+      "submit": "제출",
+      "success": "제출 완료! 곧 연락드리겠습니다.",
+      "placeholder": {
+        "name": "이름 또는 회사명을 입력하세요",
+        "phone": "전화번호를 입력하세요",
+        "email": "이메일을 입력하세요",
+        "message": "문의 내용을 입력하세요..."
+      }
+    },
+    "social": {
+      "title": "팔로우",
+      "desc": "최신 뉴스와 혜택 받기"
+    }
+  },
+  "footer": {
+    "company": "베스트에코 산업체인 (선전) 유한회사",
+    "copyright": "판권所有",
+    "rights": "모든 권리 보유"
+  },
+  "social": {
+    "wechat": "위챗",
+    "weibo": "웨이보",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

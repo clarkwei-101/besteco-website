@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "Über Uns",
+    "products": "Produkte",
+    "news": "Nachrichten",
+    "certificates": "Zertifikate",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "title": "Gemeinsam Machen Wir die Erde Grüner",
+    "subtitle": "Fokus auf 生物基 Neuwerkstoffe, Plastik durch Bambus ersetzen, Kreislaufwirtschaft fördern",
+    "cta": "Mehr Erfahren",
+    "watchVideo": "Video Ansehen"
+  },
+  "about": {
+    "title": "Über Uns",
+    "subtitle": "BestEco Industriekette (Shenzhen) Co., Ltd.",
+    "description": "BestEco Industriekette (Shenzhen) Co., Ltd. ist ein Hightech-Unternehmen, das sich auf 生物基 Neuwerkstoffe, Ressourcennutzung von landwirtschaftlichen und forstwirtschaftlichen Rückständen sowie Recycling von Papier- und Holzabfällen spezialisiert hat.",
+    "mission": "Unternehmensmission",
+    "missionText": "Gemeinsam Machen Wir die Erde Grüner",
+    "vision": "Unternehmensvision",
+    "visionText": "Weltmarktführer bei 生物基 Neuwerkstoffen werden",
+    "strategy": "Entwicklungsstrategie",
+    "strategyText": "Nationale Strategie 'Plastik durch Bambus ersetzen' umsetzen",
+    "features": {
+      "title": "Kernvorteile",
+      "tech": "Führende Technologie",
+      "techDesc": "283 Unabhängige IP-Rechte",
+      "quality": "Qualitätssicherung",
+      "qualityDesc": "Nationales Hightech-Unternehmen",
+      "green": "Umweltfreundlich",
+      "greenDesc": "100% Biologisch Abbaubare Materialien",
+      "service": "Professioneller Service",
+      "serviceDesc": "One-Stop OEM/ODM Service"
+    }
+  },
+  "products": {
+    "title": "Produktzentrum",
+    "subtitle": "Papiergeformte Produkte",
+    "description": "Hergestellt aus 100% biologisch abbaubaren Materialien, entspricht internationalen Umweltstandards",
+    "items": {
+      "cupLid": {
+        "name": "Triangularer Bagasse Becherdeckel",
+        "desc": "80/90mm, 100% biologisch abbaubar",
+        "features": ["100% Biologisch Abbaubar", "Kompostierbar", "Wasser- & Ölabweisend", "Hitzebeständig"]
+      },
+      "cup": {
+        "name": "Bagasse Becher",
+        "desc": "8oz kompostierbar",
+        "features": ["Kompostierbar", "Auslaufsicher", "Gute Isolierung", "Mikrowellen Geeignet"]
+      },
+      "plate": {
+        "name": "3-Fach Teller",
+        "desc": "8.86 Zoll, weiß/natur verfügbar",
+        "features": ["3-Fach", "Kompostierbar", "Langlebig", "Mikrowellen Geeignet"]
+      },
+      "board": {
+        "name": "Öko-Board",
+        "desc": "Anpassbare Dicke",
+        "features": ["Hohe Festigkeit", "Wasserfest", "Recycelbar", "Anpassbar"]
+      }
+    },
+    "materials": {
+      "title": "Materialinformationen",
+      "bagasse": "Bagasse",
+      "bagasseDesc": "Rückstand nach Zuckerrohrsaftextraktion",
+      "bamboo": "Bambusfaser",
+      "bambooDesc": "Schnell wachsende erneuerbare Ressource",
+      "recycled": "Recycling-Zellstoff",
+      "recycledDesc": "Papier-Recycling zur Reduzierung von Abholzung"
+    },
+    "viewAll": "Alle Produkte Ansehen"
+  },
+  "advantages": {
+    "title": "Unsere Vorteile",
+    "subtitle": "Warum Uns Wählen",
+    "items": {
+      "integration": {
+        "title": "Vollkettenteilung",
+        "desc": "Eigene Kontrolle von Rohstoffen bis Fertigprodukten"
+      },
+      "materials": {
+        "title": "Materialvielfalt",
+        "desc": "Bambusfaser, Bagasse, Strohzellstoff, Recyclingpapierzellstoff"
+      },
+      "network": {
+        "title": "100 Städte 100 Fabriken",
+        "desc": "Lokale Produktion und Lieferung, reduziert Transportkohlenstoff"
+      },
+      "service": {
+        "title": "OEM/ODM Service",
+        "desc": "Vollservice von Bewertung bis Massenproduktion"
+      }
+    }
+  },
+  "news": {
+    "title": "Nachrichten",
+    "subtitle": "Bleiben Sie Informiert",
+    "companyNews": "Unternehmensnachrichten",
+    "industryNews": "Branchnachrichten",
+    "readMore": "Mehr Lesen",
+    "viewAll": "Alle Ansehen"
+  },
+  "contact": {
+    "title": "Kontaktieren Sie Uns",
+    "subtitle": "Freuen Uns Auf Ihre Zusammenarbeit",
+    "info": {
+      "contact": "Ansprechpartner",
+      "contactPerson": "Herr Li",
+      "phone": "Telefon",
+      "phoneNumber": "19075380186",
+      "email": "E-Mail",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "Adresse",
+      "addressText": "Einheit 2301, Block A, Gebäude 4, Bang Kai Technologiepark, Fenghuang Straße, Guangming Bezirk, Shenzhen, Guangdong, China"
+    },
+    "form": {
+      "title": "Nachricht Hinterlassen",
+      "name": "Name/Unternehmen",
+      "phone": "Telefonnummer",
+      "email": "E-Mail",
+      "type": "Anfrageart",
+      "types": {
+        "product": "Produktanfrage",
+        "cooperation": "Geschäftszusammenarbeit",
+        "support": "Technischer Support",
+        "other": "Andere"
+      },
+      "message": "Nachricht",
+      "submit": "Absenden",
+      "success": "Erfolgreich gesendet! Wir kontaktieren Sie bald.",
+      "placeholder": {
+        "name": "Bitte geben Sie Ihren Namen oder Unternehmen ein",
+        "phone": "Bitte geben Sie Ihre Telefonnummer ein",
+        "email": "Bitte geben Sie Ihre E-Mail-Adresse ein",
+        "message": "Bitte geben Sie Ihre Anfrage ein..."
+      }
+    },
+    "social": {
+      "title": "Folgen Sie Uns",
+      "desc": "Erhalten Sie die neuesten Nachrichten und Angebote"
+    }
+  },
+  "footer": {
+    "company": "BestEco Industriekette (Shenzhen) Co., Ltd.",
+    "copyright": "Urheberrecht",
+    "rights": "Alle Rechte Vorbehalten"
+  },
+  "social": {
+    "wechat": "WeChat",
+    "weibo": "Weibo",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

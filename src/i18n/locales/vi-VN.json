@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "Về Chúng Tôi",
+    "products": "Sản Phẩm",
+    "news": "Tin Tức",
+    "certificates": "Chứng Nhận",
+    "contact": "Liên Hệ"
+  },
+  "hero": {
+    "title": "Cùng Nhau Làm Trái Đất Xanh Hơn",
+    "subtitle": "Tập trung vào vật liệu mới sinh học, thay thế nhựa bằng tre, thúc đẩy kinh tế tuần hoàn",
+    "cta": "Tìm Hiểu Thêm",
+    "watchVideo": "Xem Video"
+  },
+  "about": {
+    "title": "Về Chúng Tôi",
+    "subtitle": "BestEco Chuỗi Công Nghiệp (Thâm Quyến) Công Ty TNHH",
+    "description": "BestEco Chuỗi Công Nghiệp (Thâm Quyến) Công Ty TNHH là doanh nghiệp công nghệ cao chuyên về vật liệu mới sinh học, tận dụng tài nguyên phế phẩm nông lâm nghiệp và tái chế chất thải giấy gỗ.",
+    "mission": "Sứ Mệnh",
+    "missionText": "Cùng Nhau Làm Trái Đất Xanh Hơn",
+    "vision": "Tầm Nhìn",
+    "visionText": "Trở thành nhà cung cấp vật liệu sinh học hàng đầu thế giới",
+    "strategy": "Chiến Lược Phát Triển",
+    "strategyText": "Thực hiện chiến lược quốc gia 'Thay thế nhựa bằng tre'",
+    "features": {
+      "title": "Lợi Thế Cốt Lõi",
+      "tech": "Công Nghệ Tiên Tiến",
+      "techDesc": "283 Quyền sở hữu trí tuệ độc lập",
+      "quality": "Đảm Bảo Chất Lượng",
+      "qualityDesc": "Doanh nghiệp công nghệ cao quốc gia",
+      "green": "Thân Thiện Môi Trường",
+      "greenDesc": "Vật liệu phân hủy sinh học 100%",
+      "service": "Dịch Vụ Chuyên Nghiệp",
+      "serviceDesc": "Dịch vụ OEM/ODM một cửa"
+    }
+  },
+  "products": {
+    "title": "Trung Tâm Sản Phẩm",
+    "subtitle": "Sản Phẩm Ép Giấy",
+    "description": "Được làm từ vật liệu phân hủy sinh học 100%, đáp ứng tiêu chuẩn môi trường quốc tế",
+    "items": {
+      "cupLid": {
+        "name": "Nắp Ly Mía Tam Giác",
+        "desc": "80/90mm, phân hủy sinh học 100%",
+        "features": ["Phân hủy sinh học 100%", "Có thể ủ phân", "Chống nước dầu", "Chịu nhiệt"]
+      },
+      "cup": {
+        "name": "Ly Mía",
+        "desc": "8oz có thể ủ phân",
+        "features": ["Có thể ủ phân", "Chống rò rỉ", "Cách nhiệt tốt", "An toàn lò vi sóng"]
+      },
+      "plate": {
+        "name": "Đĩa 3 Ngăn",
+        "desc": "8.86 inch, trắng/tự nhiên",
+        "features": ["3 ngăn", "Có thể ủ phân", "Bền chắc", "An toàn lò vi sóng"]
+      },
+      "board": {
+        "name": "Tấm Ép Sinh Thái",
+        "desc": "Độ dày tùy chỉnh",
+        "features": ["Độ bền cao", "Chống nước", "Có thể tái chế", "Tùy chỉnh được"]
+      }
+    },
+    "materials": {
+      "title": "Thông Tin Vật Liệu",
+      "bagasse": "Bã mía",
+      "bagasseDesc": "Phế phẩm sau khi ép nước mía",
+      "bamboo": "Sợi Tre",
+      "bambooDesc": "Nguồn tài nguyên tái tạo phát triển nhanh",
+      "recycled": "Bột Giấy Tái Chế",
+      "recycledDesc": "Tái chế giấy để giảm phá rừng"
+    },
+    "viewAll": "Xem Tất Cả Sản Phẩm"
+  },
+  "advantages": {
+    "title": "Lợi Thế Của Chúng Tôi",
+    "subtitle": "Tại Sao Chọn Chúng Tôi",
+    "items": {
+      "integration": {
+        "title": "Tích Hợp Chuỗi Đầy Đủ",
+        "desc": "Tự kiểm soát từ nguyên liệu đến sản phẩm hoàn chỉnh"
+      },
+      "materials": {
+        "title": "Đa Dạng Vật Liệu",
+        "desc": "Sợi tre, bã mía, bột rơm, bột giấy tái chế"
+      },
+      "network": {
+        "title": "100 Thành Phố 100 Nhà Máy",
+        "desc": "Sản xuất và giao hàng tại địa phương, giảm carbon vận chuyển"
+      },
+      "service": {
+        "title": "Dịch Vụ OEM/ODM",
+        "desc": "Dịch vụ toàn diện từ đánh giá đến sản xuất hàng loạt"
+      }
+    }
+  },
+  "news": {
+    "title": "Tin Tức",
+    "subtitle": "Cập Nhật Tin Mới",
+    "companyNews": "Tin Công Ty",
+    "industryNews": "Tin Ngành",
+    "readMore": "Đọc Thêm",
+    "viewAll": "Xem Tất Cả"
+  },
+  "contact": {
+    "title": "Liên Hệ",
+    "subtitle": "Rất Hân Hạnh Hợp Tác",
+    "info": {
+      "contact": "Người Liên Hệ",
+      "contactPerson": "Ông Lý",
+      "phone": "Điện Thoại",
+      "phoneNumber": "19075380186",
+      "email": "Email",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "Địa Chỉ",
+      "addressText": "Phòng 2301, Khối A, Tòa Nhà 4, Công Viên Công Nghệ Bang Kai, Đường Phượng Hoàng, Quận Quang Minh, Thâm Quyến, Quảng Đông, Trung Quốc"
+    },
+    "form": {
+      "title": "Gửi Tin Nhắn",
+      "name": "Tên/Công Ty",
+      "phone": "Số Điện Thoại",
+      "email": "Email",
+      "type": "Loại Yêu Cầu",
+      "types": {
+        "product": "Yêu Cầu Sản Phẩm",
+        "cooperation": "Hợp Tác Kinh Doanh",
+        "support": "Hỗ Trợ Kỹ Thuật",
+        "other": "Khác"
+      },
+      "message": "Tin Nhắn",
+      "submit": "Gửi",
+      "success": "Gửi thành công! Chúng tôi sẽ liên hệ bạn sớm.",
+      "placeholder": {
+        "name": "Vui lòng nhập tên hoặc tên công ty của bạn",
+        "phone": "Vui lòng nhập số điện thoại của bạn",
+        "email": "Vui lòng nhập địa chỉ email của bạn",
+        "message": "Vui lòng nhập yêu cầu của bạn..."
+      }
+    },
+    "social": {
+      "title": "Theo Dõi Chúng Tôi",
+      "desc": "Nhận tin tức và ưu đãi mới nhất"
+    }
+  },
+  "footer": {
+    "company": "BestEco Chuỗi Công Nghiệp (Thâm Quyến) Công Ty TNHH",
+    "copyright": "Bản Quyền",
+    "rights": "Mọi Quyền Được Bảo Lưu"
+  },
+  "social": {
+    "wechat": "WeChat",
+    "weibo": "Weibo",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

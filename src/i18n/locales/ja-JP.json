@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "会社概要",
+    "products": "製品",
+    "news": "ニュース",
+    "certificates": "特許証書",
+    "contact": "お問い合わせ"
+  },
+  "hero": {
+    "title": "一緒に地球を緑に",
+    "subtitle": "バイオベース新素材に注力、竹でプラスチックを取代替、循環型経済を促進",
+    "cta": "詳細を見る",
+    "watchVideo": "動画を見る"
+  },
+  "about": {
+    "title": "会社概要",
+    "subtitle": "百市生態産業チェーン（深チェン）有限公司",
+    "description": "百市生態産業チェーン（深チェン）有限公司は、バイオベース新素材、農林わら資源化利用、廃棄紙木品循環再生に专注するハイテク企業で、環境に優しく持続可能なバイオベース素材と衍生製品の開発、製造、販売を統合しています。",
+    "mission": "企業ミッション",
+    "missionText": "一緒に地球を緑に",
+    "vision": "企業ビジョン",
+    "visionText": "グローバルリードするバイオベース新素材サプライヤーになる",
+    "strategy": "発展戦略",
+    "strategyText": "国の「竹でプラスチック取代え」戦略を実行",
+    "features": {
+      "title": "コア優位性",
+      "tech": "技術がリード",
+      "techDesc": "283項目の自主知的財産権",
+      "quality": "品質保証",
+      "qualityDesc": "国家ハイテク企業",
+      "green": "環境に優しい",
+      "greenDesc": "100%生分解性材料",
+      "service": "専門サービス",
+      "serviceDesc": "ワンストップOEM/ODMサービス"
+    }
+  },
+  "products": {
+    "title": "製品センター",
+    "subtitle": "紙モールド製品",
+    "description": "100%生分解性材料から作られた、国際環境基準に適合",
+    "items": {
+      "cupLid": {
+        "name": "三角バガスカップ lid",
+        "desc": "80/90mm、100%生分解性",
+        "features": ["100%生分解性", "堆肥化可能", "防水防油", "耐熱性"]
+      },
+      "cup": {
+        "name": "バガスカート",
+        "desc": "8オンス堆肥化可能バガスカート",
+        "features": ["堆肥化可能", "漏れ防止", "保温性", "、電子レンジ対応"]
+      },
+      "plate": {
+        "name": "3区画トレイ",
+        "desc": "8.86インチ、白/ナチュラル選択可",
+        "features": ["3区画設計", "堆肥化可能", "丈夫", "、電子レンジ対応"]
+      },
+      "board": {
+        "name": "環境配慮ボード",
+        "desc": " 다양한 두께 커스터마이징 가능",
+        "features": ["高強度", "防水防湿", "リサイクル可能", "カスタマイズ可能"]
+      }
+    },
+    "materials": {
+      "title": "材料情報",
+      "bagasse": "バガス",
+      "bagasseDesc": "さとうきび搾汁後の残渣、資源化して废物から価値を生み出します",
+      "bamboo": "竹繊維",
+      "bambooDesc": "急速に成長する再生可能資源、天然抗菌性を拥有",
+      "recycled": "再生パルプ",
+      "recycledDesc": "古紙リサイクルで森林伐採を削減"
+    },
+    "viewAll": "すべての製品を見る"
+  },
+  "advantages": {
+    "title": "私たちの優位性",
+    "subtitle": "なぜ私たちを選ぶのか",
+    "items": {
+      "integration": {
+        "title": "フルチェーン統合",
+        "desc": "原材料から完成品まで全工程自社管理"
+      },
+      "materials": {
+        "title": "材料的多様性",
+        "desc": "竹繊維、バガス、わらパルプ、再生紙パルプ"
+      },
+      "network": {
+        "title": "100都市100工場",
+        "desc": "地元生産と配送、輸送によるCO2を削減"
+      },
+      "service": {
+        "title": "OEM/ODMサービス",
+        "desc": "評価から試作、大量生産まで全面サポート"
+      }
+    }
+  },
+  "news": {
+    "title": "ニュース",
+    "subtitle": "最新情動を入手",
+    "companyNews": "会社ニュース",
+    "industryNews": "業界ニュース",
+    "readMore": "続きを読む",
+    "viewAll": "すべて見る"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "subtitle": "お問い合わせ、お待ちしています",
+    "info": {
+      "contact": "担当者",
+      "contactPerson": "李氏",
+      "phone": "電話番号",
+      "phoneNumber": "19075380186",
+      "email": "メール",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "住所",
+      "addressText": "中国广东省深圳市光明区凤凰街道邦凯科技园-4栋A座2301"
+    },
+    "form": {
+      "title": "メッセージを残す",
+      "name": "お名前/会社名",
+      "phone": "電話番号",
+      "email": "メールアドレス",
+      "type": "お問い合わせ種",
+      "types": {
+        "product": "製品お問い合わせ",
+        "cooperation": "ビジネス協力",
+        "support": "技術サポート",
+        "other": "その他"
+      },
+      "message": "メッセージ",
+      "submit": "送信",
+      "success": "送信完了！まもなくご連絡いたします。",
+      "placeholder": {
+        "name": "お名前または会社名を入力してください",
+        "phone": "お電話番号を入力してください",
+        "email": "メールアドレスを入力してください",
+        "message": "お問い合わせ内容をご入力ください..."
+      }
+    },
+    "social": {
+      "title": "フォローする",
+      "desc": "最新ニュースとオファーを受け取る"
+    }
+  },
+  "footer": {
+    "company": "百市生態産業チェーン（深チェン）有限公司",
+    "copyright": "版权所有",
+    "rights": "全著作権所有"
+  },
+  "social": {
+    "wechat": "微信",
+    "weibo": "微博",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

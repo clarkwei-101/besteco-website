@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "About Us",
+    "products": "Products",
+    "news": "News",
+    "certificates": "Certificates",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Together, Let's Make Earth Greener",
+    "subtitle": "Focus on bio-based new materials, replace plastic with bamboo, promote circular economy",
+    "cta": "Learn More",
+    "watchVideo": "Watch Video"
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "BestEco Industrial Chain (Shenzhen) Co., Ltd.",
+    "description": "BestEco Industrial Chain (Shenzhen) Co., Ltd. is a high-tech company specializing in bio-based new materials, agricultural straw resource utilization, and waste paper-wood recycling. We integrate R&D, manufacturing, and sales of environmentally friendly and sustainable bio-based materials and derivative products.",
+    "mission": "Corporate Mission",
+    "missionText": "Together, Let's Make Earth Greener",
+    "vision": "Corporate Vision",
+    "visionText": "Become a global leader in bio-based new materials",
+    "strategy": "Development Strategy",
+    "strategyText": "Implement national 'Replace Plastic with Bamboo' strategy",
+    "features": {
+      "title": "Core Advantages",
+      "tech": "Leading Technology",
+      "techDesc": "283 Independent IP Rights",
+      "quality": "Quality Assurance",
+      "qualityDesc": "National High-Tech Enterprise",
+      "green": "Eco-Friendly",
+      "greenDesc": "100% Biodegradable Materials",
+      "service": "Professional Service",
+      "serviceDesc": "One-Stop OEM/ODM Service"
+    }
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "Paper Molded Products",
+    "description": "Made from 100% biodegradable materials, meeting international environmental standards",
+    "items": {
+      "cupLid": {
+        "name": "Triangular Bagasse Cup Lid",
+        "desc": "80/90mm, 100% biodegradable",
+        "features": ["100% Biodegradable", "Compostable", "Water & Oil Proof", "Heat Resistant"]
+      },
+      "cup": {
+        "name": "Bagasse Cup",
+        "desc": "8oz compostable bagasse cup",
+        "features": ["Compostable", "Leak-Proof", "Good Insulation", "Microwave Safe"]
+      },
+      "plate": {
+        "name": "3-Compartment Plate",
+        "desc": "8.86 inch, white/natural available",
+        "features": ["3-Compartment", "Compostable", "Durable", "Microwave Safe"]
+      },
+      "board": {
+        "name": "Eco-Friendly Board",
+        "desc": "Customizable thickness",
+        "features": ["High Strength", "Waterproof", "Recyclable", "Customizable"]
+      }
+    },
+    "materials": {
+      "title": "Material Information",
+      "bagasse": "Bagasse",
+      "bagasseDesc": "Residue after sugarcane juice extraction, turning waste into value",
+      "bamboo": "Bamboo Fiber",
+      "bambooDesc": "Rapidly growing renewable resource with natural antibacterial properties",
+      "recycled": "Recycled Pulp",
+      "recycledDesc": "Waste paper recycling to reduce deforestation"
+    },
+    "viewAll": "View All Products"
+  },
+  "advantages": {
+    "title": "Our Advantages",
+    "subtitle": "Why Choose Us",
+    "items": {
+      "integration": {
+        "title": "Full-Chain Integration",
+        "desc": "Self-controlled from raw materials to finished products"
+      },
+      "materials": {
+        "title": "Material Diversity",
+        "desc": "Bamboo fiber, bagasse, straw pulp, recycled paper pulp"
+      },
+      "network": {
+        "title": "100 Cities 100 Factories",
+        "desc": "Local production and delivery, reducing transportation carbon"
+      },
+      "service": {
+        "title": "OEM/ODM Service",
+        "desc": "Full service from evaluation to mass production"
+      }
+    }
+  },
+  "news": {
+    "title": "News",
+    "subtitle": "Stay Updated",
+    "companyNews": "Company News",
+    "industryNews": "Industry News",
+    "readMore": "Read More",
+    "viewAll": "View All"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Looking Forward to Cooperating with You",
+    "info": {
+      "contact": "Contact Person",
+      "contactPerson": "Mr. Li",
+      "phone": "Phone",
+      "phoneNumber": "19075380186",
+      "email": "Email",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "Address",
+      "addressText": "Unit 2301, Block A, Building 4, Bang Kai Technology Park, Fenghuang Street, Guangming District, Shenzhen, Guangdong, China"
+    },
+    "form": {
+      "title": "Leave a Message",
+      "name": "Name/Company",
+      "phone": "Phone Number",
+      "email": "Email",
+      "type": "Inquiry Type",
+      "types": {
+        "product": "Product Inquiry",
+        "cooperation": "Business Cooperation",
+        "support": "Technical Support",
+        "other": "Other"
+      },
+      "message": "Message",
+      "submit": "Submit",
+      "success": "Submitted successfully! We will contact you soon.",
+      "placeholder": {
+        "name": "Please enter your name or company name",
+        "phone": "Please enter your phone number",
+        "email": "Please enter your email address",
+        "message": "Please enter your inquiry..."
+      }
+    },
+    "social": {
+      "title": "Follow Us",
+      "desc": "Get the latest news and offers"
+    }
+  },
+  "footer": {
+    "company": "BestEco Industrial Chain (Shenzhen) Co., Ltd.",
+    "copyright": "Copyright",
+    "rights": "All Rights Reserved"
+  },
+  "social": {
+    "wechat": "WeChat",
+    "weibo": "Weibo",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

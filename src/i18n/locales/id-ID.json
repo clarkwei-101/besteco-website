@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "Tentang Kami",
+    "products": "Produk",
+    "news": "Berita",
+    "certificates": "Sertifikat",
+    "contact": "Hubungi Kami"
+  },
+  "hero": {
+    "title": "Bersama Menjadikan Bumi Lebih Hijau",
+    "subtitle": "Fokus pada bahan baru berbasis bio, ganti plastik dengan bambu,promosi ekonomi sirkular",
+    "cta": "Pelajari Lebih Lanjut",
+    "watchVideo": "Tonton Video"
+  },
+  "about": {
+    "title": "Tentang Kami",
+    "subtitle": "BestEco Rantai Industri (Shenzhen) Tbk",
+    "description": "BestEco Rantai Industri (Shenzhen) Tbk adalah perusahaan teknologi tinggi yang berspesialisasi dalam bahan baru berbasis bio, pemanfaatan sumber daya limbah pertanian dan kehutanan, serta daur ulang limbah kertas dan kayu.",
+    "mission": "Misi Perusahaan",
+    "missionText": "Bersama Menjadikan Bumi Lebih Hijau",
+    "vision": "Visi Perusahaan",
+    "visionText": "Menjadi pemimpin global dalam bahan baru berbasis bio",
+    "strategy": "Strategi Pengembangan",
+    "strategyText": "Implementasikan strategi nasional 'Ganti Plastik dengan Bambu'",
+    "features": {
+      "title": "Keunggulan Inti",
+      "tech": "Teknologi Unggulan",
+      "techDesc": "283 Hak Kekayaan Intelektual Independen",
+      "quality": "Jaminan Kualitas",
+      "qualityDesc": "Perusahaan Teknologi Tinggi Nasional",
+      "green": "Ramah Lingkungan",
+      "greenDesc": "Bahan 100% Terbiodegradasi",
+      "service": "Layanan Profesional",
+      "serviceDesc": "Layanan OEM/ODM Terpadu"
+    }
+  },
+  "products": {
+    "title": "Pusat Produk",
+    "subtitle": "Produk Cetakan Kertas",
+    "description": "Terbuat dari bahan 100% terbiodegradasi, memenuhi standar lingkungan internasional",
+    "items": {
+      "cupLid": {
+        "name": "Tutup Gelas Ampas Tebu Segitiga",
+        "desc": "80/90mm, 100% terbiodegradasi",
+        "features": ["100% Terbiodegradasi", "Dapat Dikompos", "Tahan Air & Minyak", "Tahan Panas"]
+      },
+      "cup": {
+        "name": "Gelas Ampas Tebu",
+        "desc": "8oz dapat dikompos",
+        "features": ["Dapat Dikompos", "Anti Bocor", "Isolasi Baik", "Aman Microwave"]
+      },
+      "plate": {
+        "name": "Piring 3 Kompartemen",
+        "desc": "8.86 inci, putih/natural tersedia",
+        "features": ["3 Kompartemen", "Dapat Dikompos", "Tahan Lama", "Aman Microwave"]
+      },
+      "board": {
+        "name": "Papan Ekologis",
+        "desc": "Ketebalan dapat disesuaikan",
+        "features": ["Kekuatan Tinggi", "Tahan Air", "Dapat Didaur Ulang", "Dapat Disesuaikan"]
+      }
+    },
+    "materials": {
+      "title": "Informasi Bahan",
+      "bagasse": "Amplas Tebu",
+      "bagasseDesc": "Sisa setelah ekstraksi jus tebu",
+      "bamboo": "Serat Bambu",
+      "bambooDesc": "Sumber daya terbarukan yang tumbuh cepat",
+      "recycled": "Pulp Daur Ulang",
+      "recycledDesc": "Daur ulang kertas untuk mengurangi deforestasi"
+    },
+    "viewAll": "Lihat Semua Produk"
+  },
+  "advantages": {
+    "title": "Keunggulan Kami",
+    "subtitle": "Mengapa Memilih Kami",
+    "items": {
+      "integration": {
+        "title": "Integrasi Rantai Penuh",
+        "desc": "Kontrol mandiri dari bahan baku hingga produk jadi"
+      },
+      "materials": {
+        "title": "Keragaman Bahan",
+        "desc": "Serat bambu, amplas tebu, pulp jerami, pulp kertas daur ulang"
+      },
+      "network": {
+        "title": "100 Kota 100 Pabrik",
+        "desc": "Produksi dan pengiriman lokal, mengurangi karbon transportasi"
+      },
+      "service": {
+        "title": "Layanan OEM/ODM",
+        "desc": "Layanan lengkap dari evaluasi hingga produksi massal"
+      }
+    }
+  },
+  "news": {
+    "title": "Berita",
+    "subtitle": "Tetap Terkini",
+    "companyNews": "Berita Perusahaan",
+    "industryNews": "Berita Industri",
+    "readMore": "Baca Selengkapnya",
+    "viewAll": "Lihat Semua"
+  },
+  "contact": {
+    "title": "Hubungi Kami",
+    "subtitle": "Menantikan Kerja Sama dengan Anda",
+    "info": {
+      "contact": "Orang Kontak",
+      "contactPerson": "Bapak Li",
+      "phone": "Telepon",
+      "phoneNumber": "19075380186",
+      "email": "Email",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "Alamat",
+      "addressText": "Unit 2301, Blok A, Gedung 4, Taman Teknologi Bang Kai, Jalan Fenghuang, Distrik Guangming, Shenzhen, Guangdong, Tiongkok"
+    },
+    "form": {
+      "title": "Kirim Pesan",
+      "name": "Nama/Perusahaan",
+      "phone": "Nomor Telepon",
+      "email": "Email",
+      "type": "Jenis Permintaan",
+      "types": {
+        "product": "Permintaan Produk",
+        "cooperation": "Kerja Sama Bisnis",
+        "support": "Dukungan Teknis",
+        "other": "Lainnya"
+      },
+      "message": "Pesan",
+      "submit": "Kirim",
+      "success": "Berhasil dikirim! Kami akan segera menghubungi Anda.",
+      "placeholder": {
+        "name": "Silakan masukkan nama atau nama perusahaan Anda",
+        "phone": "Silakan masukkan nomor telepon Anda",
+        "email": "Silakan masukkan alamat email Anda",
+        "message": "Silakan masukkan permintaan Anda..."
+      }
+    },
+    "social": {
+      "title": "Ikuti Kami",
+      "desc": "Dapatkan berita dan penawaran terbaru"
+    }
+  },
+  "footer": {
+    "company": "BestEco Rantai Industri (Shenzhen) Tbk",
+    "copyright": "Hak Cipta",
+    "rights": "Hak Cipta Dilindungi"
+  },
+  "social": {
+    "wechat": "WeChat",
+    "weibo": "Weibo",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

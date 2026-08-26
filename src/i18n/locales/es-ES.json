@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "Sobre Nosotros",
+    "products": "Productos",
+    "news": "Noticias",
+    "certificates": "Certificados",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Juntos, Hagamos la Tierra Más Verde",
+    "subtitle": "Enfoque en nuevos materiales 生物基, reemplazar plástico con bambú, promover economía circular",
+    "cta": "Saber Más",
+    "watchVideo": "Ver Video"
+  },
+  "about": {
+    "title": "Sobre Nosotros",
+    "subtitle": "BestEco Cadena Industrial (Shenzhen) Co., Ltd.",
+    "description": "BestEco Cadena Industrial (Shenzhen) Co., Ltd. es una empresa de alta tecnología especializada en nuevos materiales 生物基, utilización de recursos de residuos agrícolas y forestales, y reciclaje de residuos de papel y madera.",
+    "mission": "Misión Corporativa",
+    "missionText": "Juntos, Hagamos la Tierra Más Verde",
+    "vision": "Visión Corporativa",
+    "visionText": "Convertirse en líder global en nuevos materiales 生物基",
+    "strategy": "Estrategia de Desarrollo",
+    "strategyText": "Implementar la estrategia nacional 'Reemplazar Plástico con Bambú'",
+    "features": {
+      "title": "Ventajas Core",
+      "tech": "Tecnología Líder",
+      "techDesc": "283 Derechos de PI Independientes",
+      "quality": "Garantía de Calidad",
+      "qualityDesc": "Empresa Nacional de Alta Tecnología",
+      "green": "Ecológico",
+      "greenDesc": "Materiales 100% Biodegradables",
+      "service": "Servicio Profesional",
+      "serviceDesc": "Servicio OEM/ODM Integral"
+    }
+  },
+  "products": {
+    "title": "Centro de Productos",
+    "subtitle": "Productos de Molde de Papel",
+    "description": "Fabricados con materiales 100% biodegradables, cumpliendo estándares ambientales internacionales",
+    "items": {
+      "cupLid": {
+        "name": "Tapa de Copa de Bagazo Triangular",
+        "desc": "80/90mm, 100% biodegradable",
+        "features": ["100% Biodegradable", "Compostable", "Impermeable", "Resistente al Calor"]
+      },
+      "cup": {
+        "name": "Copa de Bagazo",
+        "desc": "8oz compostable",
+        "features": ["Compostable", "Antifugas", "Buen Aislamiento", "Apto para Microondas"]
+      },
+      "plate": {
+        "name": "Plato de 3 Compartimentos",
+        "desc": "8.86 pulgadas, blanco/natural disponible",
+        "features": ["3 Compartimentos", "Compostable", "Durable", "Apto para Microondas"]
+      },
+      "board": {
+        "name": "Tablero Ecológico",
+        "desc": "Grosor personalizable",
+        "features": ["Alta Resistencia", "Impermeable", "Reciclable", "Personalizable"]
+      }
+    },
+    "materials": {
+      "title": "Información de Materiales",
+      "bagasse": "Bagazo",
+      "bagasseDesc": "Residuo después de extraer jugo de caña de azúcar",
+      "bamboo": "Fibra de Bambú",
+      "bambooDesc": "Recurso renovable de crecimiento rápido",
+      "recycled": "Pulpa Reciclada",
+      "recycledDesc": "Reciclaje de papel para reducir deforestación"
+    },
+    "viewAll": "Ver Todos los Productos"
+  },
+  "advantages": {
+    "title": "Nuestras Ventajas",
+    "subtitle": "Por Qué Elegirnos",
+    "items": {
+      "integration": {
+        "title": "Integración de Cadena Completa",
+        "desc": "Control propio de materias primas a productos terminados"
+      },
+      "materials": {
+        "title": "Diversidad de Materiales",
+        "desc": "Fibra de bambú, bagazo, pulpa de paja, pulpa de papel reciclado"
+      },
+      "network": {
+        "title": "100 Ciudades 100 Fábricas",
+        "desc": "Producción y entrega local, reduciendo carbono de transporte"
+      },
+      "service": {
+        "title": "Servicio OEM/ODM",
+        "desc": "Servicio completo desde evaluación hasta producción en masa"
+      }
+    }
+  },
+  "news": {
+    "title": "Noticias",
+    "subtitle": "Mantente Actualizado",
+    "companyNews": "Noticias de Empresa",
+    "industryNews": "Noticias de la Industria",
+    "readMore": "Leer Más",
+    "viewAll": "Ver Todo"
+  },
+  "contact": {
+    "title": "Contáctenos",
+    "subtitle": "Esperando Cooperar con Usted",
+    "info": {
+      "contact": "Persona de Contacto",
+      "contactPerson": "Sr. Li",
+      "phone": "Teléfono",
+      "phoneNumber": "19075380186",
+      "email": "Correo",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "Dirección",
+      "addressText": "Unidad 2301, Bloque A, Edificio 4, Parque Tecnológico Bang Kai, Calle Fenghuang, Distrito Guangming, Shenzhen, Guangdong, China"
+    },
+    "form": {
+      "title": "Dejar Mensaje",
+      "name": "Nombre/Empresa",
+      "phone": "Teléfono",
+      "email": "Correo Electrónico",
+      "type": "Tipo de Consulta",
+      "types": {
+        "product": "Consulta de Producto",
+        "cooperation": "Cooperación Comercial",
+        "support": "Soporte Técnico",
+        "other": "Otro"
+      },
+      "message": "Mensaje",
+      "submit": "Enviar",
+      "success": "¡Enviado con éxito! Le contactaremos pronto.",
+      "placeholder": {
+        "name": "Por favor ingrese su nombre o empresa",
+        "phone": "Por favor ingrese su número de teléfono",
+        "email": "Por favor ingrese su correo electrónico",
+        "message": "Por favor ingrese su consulta..."
+      }
+    },
+    "social": {
+      "title": "Síguenos",
+      "desc": "Obtenga las últimas noticias y ofertas"
+    }
+  },
+  "footer": {
+    "company": "BestEco Cadena Industrial (Shenzhen) Co., Ltd.",
+    "copyright": "Derechos de Autor",
+    "rights": "Todos los Derechos Reservados"
+  },
+  "social": {
+    "wechat": "WeChat",
+    "weibo": "Weibo",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}

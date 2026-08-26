@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "about": "關於我們",
+    "products": "產品中心",
+    "news": "新聞資訊",
+    "certificates": "專利證書",
+    "contact": "聯繫我們"
+  },
+  "hero": {
+    "title": "一起讓地球更綠",
+    "subtitle": "專注生物基新材料，以竹代塑，助力循環經濟",
+    "cta": "了解更多",
+    "watchVideo": "觀看視頻"
+  },
+  "about": {
+    "title": "關於我們",
+    "subtitle": "百市生態產業鏈（深圳）有限公司",
+    "description": "百市生態產業鏈（深圳）有限公司是一家專注於生物基新材料，農林秸稈資源化利用及廢棄紙木品循環再生的高科技產業公司，集環境友好、可持續發展的生物基材料及衍生產品的研發、製造和銷售為一體。",
+    "mission": "企業使命",
+    "missionText": "一起讓地球更綠",
+    "vision": "企業願景",
+    "visionText": "成為全球領先的生物基新材料供應商",
+    "strategy": "發展戰略",
+    "strategyText": "踐行國家「以竹代塑」戰略",
+    "features": {
+      "title": "核心優勢",
+      "tech": "技術領先",
+      "techDesc": "283項自主知識產權",
+      "quality": "品質保證",
+      "qualityDesc": "國家高新技術企業",
+      "green": "綠色環保",
+      "greenDesc": "100%可降解材料",
+      "service": "服務專業",
+      "serviceDesc": "OEM/ODM一站式服務"
+    }
+  },
+  "products": {
+    "title": "產品中心",
+    "subtitle": "紙模塑產品",
+    "description": "採用100%可降解材料製成，符合國際環保標準",
+    "items": {
+      "cupLid": {
+        "name": "三角甘蔗渣杯蓋",
+        "desc": "80/90mm規格，100%可降解",
+        "features": ["100%可降解", "可堆肥", "防水防油", "耐高溫"]
+      },
+      "cup": {
+        "name": "甘蔗渣杯子",
+        "desc": "8盎司可堆肥甘蔗渣杯子",
+        "features": ["可堆肥", "防滲漏", "保溫性好", "可微波加熱"]
+      },
+      "plate": {
+        "name": "3格餐盤",
+        "desc": "8.86寸，白/原色可選",
+        "features": ["三格分區", "可堆肥", "堅固耐用", "微波適用"]
+      },
+      "board": {
+        "name": "環保板材",
+        "desc": "多種厚度可定制",
+        "features": ["強度高", "防水防潮", "可回收", "支持定制"]
+      }
+    },
+    "materials": {
+      "title": "材料說明",
+      "bagasse": "甘蔗渣",
+      "bagasseDesc": "甘蔗榨汁後的殘渣，資源化利用變廢為寶",
+      "bamboo": "竹纖維",
+      "bambooDesc": "快速生長的可再生資源，天然抗菌性能",
+      "recycled": "再生紙漿",
+      "recycledDesc": "廢紙回收再利用，減少森林砍伐"
+    },
+    "viewAll": "查看全部產品"
+  },
+  "advantages": {
+    "title": "我們的優勢",
+    "subtitle": "為什麼選擇我們",
+    "items": {
+      "integration": {
+        "title": "全鏈路一體化",
+        "desc": "從原料到成品全部自控"
+      },
+      "materials": {
+        "title": "材料多樣性",
+        "desc": "竹纖維、甘蔗渣、秸稈漿、再生紙漿"
+      },
+      "network": {
+        "title": "百城百廠",
+        "desc": "就近生產交付，降低運輸碳排"
+      },
+      "service": {
+        "title": "OEM/ODM服務",
+        "desc": "方案評估、打樣到批量供貨全程陪跑"
+      }
+    }
+  },
+  "news": {
+    "title": "新聞資訊",
+    "subtitle": "了解最新動態",
+    "companyNews": "公司新聞",
+    "industryNews": "行業動態",
+    "readMore": "閱讀更多",
+    "viewAll": "查看全部"
+  },
+  "contact": {
+    "title": "聯繫我們",
+    "subtitle": "期待與您合作",
+    "info": {
+      "contact": "聯繫人",
+      "contactPerson": "李經理",
+      "phone": "手機",
+      "phoneNumber": "19075380186",
+      "email": "郵箱",
+      "emailAddress": "besteco.info@bestinc.com.hk",
+      "address": "地址",
+      "addressText": "廣東省深圳市光明區鳳凰街道邦凱科技園-4棟A座2301"
+    },
+    "form": {
+      "title": "在線留言",
+      "name": "姓名/公司",
+      "phone": "聯繫電話",
+      "email": "電子郵箱",
+      "type": "咨詢類型",
+      "types": {
+        "product": "產品咨詢",
+        "cooperation": "合作洽談",
+        "support": "技術支持",
+        "other": "其他"
+      },
+      "message": "留言內容",
+      "submit": "提交留言",
+      "success": "提交成功！我們會盡快與您聯繫。",
+      "placeholder": {
+        "name": "請輸入您的姓名或公司名稱",
+        "phone": "請輸入您的聯繫電話",
+        "email": "請輸入您的電子郵箱",
+        "message": "請輸入您想咨詢的內容..."
+      }
+    },
+    "social": {
+      "title": "關注我們",
+      "desc": "獲取最新資訊和優惠信息"
+    }
+  },
+  "footer": {
+    "company": "百市生態產業鏈（深圳）有限公司",
+    "copyright": "版權所有",
+    "rights": "保留所有權利"
+  },
+  "social": {
+    "wechat": "微信公眾號",
+    "weibo": "微博",
+    "linkedin": "領英",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "twitter": "Twitter"
+  }
+}
