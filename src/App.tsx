@@ -1,43 +1,39 @@
-import { Suspense } from 'react';
-import { Navbar, Hero, About, Products, Advantages, Contact, Footer, ThreeScene } from '@/components';
-import { useLenis } from '@/hooks';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Navbar from '@/components/Navbar';
+import Capabilities from '@/components/Capabilities';
+import Advantages from '@/components/Advantages';
+import Partners from '@/components/Partners';
+import News from '@/components/News';
+import CaseStudies from '@/components/CaseStudies';
+import Certificates from '@/components/Certificates';
+import FAQ from '@/components/FAQ';
+import Contact from '@/components/Contact';
+import Footer from '@/components/Footer';
+import LiveChat from '@/components/LiveChat';
+import SeoMeta from '@/components/SeoMeta';
+import AppErrorBoundary from './AppErrorBoundary';
 
 const App: React.FC = () => {
-  useLenis();
-
   return (
-    <div className="page-container">
-      {/* Three.js Background */}
-      <Suspense fallback={<div className="fixed inset-0 bg-slate-900" />}>
-        <ThreeScene />
-      </Suspense>
-
-      {/* Liquid Background Effect */}
-      <div className="liquid-bg">
-        <div className="liquid-blob liquid-blob-1"></div>
-        <div className="liquid-blob liquid-blob-2"></div>
-        <div className="liquid-blob liquid-blob-3"></div>
-      </div>
-
-      {/* Navigation */}
+    <AppErrorBoundary>
+      <SeoMeta />
       <Navbar />
-
-      {/* Main Content */}
-      <main>
+      <div id="top" className="bg-black text-white">
         <Hero />
         <About />
-        <Products />
+        <Capabilities />
         <Advantages />
+        <Partners />
+        <News />
+        <CaseStudies />
+        <Certificates />
+        <FAQ />
         <Contact />
-      </main>
-
-      {/* Footer */}
-      <Footer />
-    </div>
+        <Footer />
+        <LiveChat />
+      </div>
+    </AppErrorBoundary>
   );
 };
 

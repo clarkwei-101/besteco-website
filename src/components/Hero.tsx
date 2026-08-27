@@ -1,92 +1,156 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import FadingVideo from './FadingVideo';
+import BlurText from './BlurText';
+import CarbonCalculator from './CarbonCalculator';
+import { ArrowUpRight } from './Icons';
+import TrustBadges from './TrustBadges';
 
-export const Hero: React.FC = () => {
+const HERO_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4';
+
+const fadeProps = {
+  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
+  animate: { filter: 'blur(0px)', opacity: 1, y: 0 },
+  transition: { duration: 0.8, ease: 'easeOut' as const },
+};
+
+const Hero: React.FC = () => {
   const { t } = useTranslation();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [showCalculator, setShowCalculator] = useState(false);
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-    
-    const elements = containerRef.current.querySelectorAll('.animate-item');
-    gsap.fromTo(elements,
-      { opacity: 0, y: 30 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.8, 
-        stagger: 0.15, 
-        delay: 0.3,
-        ease: 'power3.out' 
-      }
-    );
-  }, []);
+  const stats = t('hero.stats', { returnObjects: true }) as Record<
+    'ip' | 'bio' | 'brands' | 'lead',
+    { value: string; unit: string; label: string }
+  >;
+  const trusted = t('hero.trusted', { returnObjects: true }) as string[];
 
   return (
-    <section ref={containerRef} className="hero-section relative overflow-hidden">
-      {/* Liquid Background Blobs */}
-      <div className="liquid-bg">
-        <div className="liquid-blob liquid-blob-1"></div>
-        <div className="liquid-blob liquid-blob-2"></div>
-        <div className="liquid-blob liquid-blob-3"></div>
-      </div>
+    <section className="h-screen overflow-hidden bg-black relative">
+      {/* Hero video background */}
+      <FadingVideo
+        src={HERO_VIDEO}
+        className="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0"
+        style={{ width: '120%', height: '120%' }}
+      />
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-        {/* Badge */}
-        <div className="inline-flex items-center px-4 py-2 glass-card mb-8 animate-item">
-          <span className="w-2 h-2 bg-eco-green rounded-full mr-2 animate-pulse"></span>
-          <span className="text-sm text-gray-300">{t('about.mission')}</span>
+      {/* Dark overlay */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+
+      {/* Main content — offset for fixed Navbar height */}
+      <div className="relative z-10 flex flex-col h-full pt-20">
+        {/* Center content */}
+        <div className="flex-1 flex flex-col items-center justify-center px-4 text-center">
+
+          {/* Badge */}
+          <motion.div
+            {...fadeProps}
+            transition={{ ...fadeProps.transition, delay: 0.4 }}
+            className="liquid-glass rounded-full px-4 py-2 flex items-center gap-2"
+          >
+            <span className="px-2 py-0.5 rounded-full bg-white text-black text-[10px] font-semibold tracking-wide">
+              NEW
+            </span>
+            <span className="text-xs md:text-sm text-white/90 font-body font-light">
+              {t('hero.badge')}
+            </span>
+          </motion.div>
+
+          {/* Headline */}
+          <BlurText
+            text={t('hero.title')}
+            className="mt-6 max-w-3xl text-6xl md:text-7xl lg:text-[5.5rem] font-heading italic text-white leading-[0.8] tracking-[-4px]"
+          />
+
+          {/* Subtext */}
+          <motion.p
+            {...fadeProps}
+            transition={{ ...fadeProps.transition, delay: 0.8 }}
+            className="mt-4 text-sm md:text-base text-white max-w-2xl font-body font-light leading-tight"
+          >
+            {t('hero.subtitle')}
+          </motion.p>
+
+          {/* CTA buttons */}
+          <motion.div
+            {...fadeProps}
+            transition={{ ...fadeProps.transition, delay: 1.1 }}
+            className="mt-6 flex flex-wrap items-center justify-center gap-4"
+          >
+            {/* Primary CTA — scroll to contact */}
+            <button
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="liquid-glass-strong rounded-full px-6 py-3 inline-flex items-center gap-2 text-white text-sm font-body font-medium hover:bg-white/10 transition-colors"
+            >
+              {t('hero.ctaPrimary')}
+              <ArrowUpRight size={16} />
+            </button>
+
+            {/* Carbon Calculator */}
+            <button
+              type="button"
+              onClick={() => setShowCalculator(true)}
+              className="inline-flex items-center gap-2 text-white/80 text-sm font-body font-medium hover:text-white transition-colors px-4 py-3 rounded-full liquid-glass"
+            >
+              <span>🌱</span>
+              Carbon Calculator
+            </button>
+          </motion.div>
+
+          <AnimatePresence>
+            {showCalculator && (
+              <CarbonCalculator onClose={() => setShowCalculator(false)} />
+            )}
+          </AnimatePresence>
+
+          {/* Trust badges */}
+          <TrustBadges />
+
+          {/* Stats cards */}
+          <motion.div
+            {...fadeProps}
+            transition={{ ...fadeProps.transition, delay: 1.3 }}
+            className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl w-full"
+          >
+            {[stats.ip, stats.bio, stats.brands, stats.lead].map((s) => (
+              <div
+                key={s.label}
+                className="liquid-glass p-4 rounded-[1.25rem] text-left"
+              >
+                <div className="flex items-baseline gap-1">
+                  <span className="text-3xl md:text-4xl font-heading italic tracking-[-1px] leading-none">
+                    {s.value}
+                  </span>
+                  {s.unit && (
+                    <span className="text-base font-heading italic text-white/80">
+                      {s.unit}
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs text-white/80 font-body font-light mt-2 leading-tight">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
-        {/* Main Title */}
-        <h1 className="hero-title text-gradient mb-6 animate-item">
-          {t('hero.title')}
-        </h1>
-
-        {/* Subtitle */}
-        <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto animate-item">
-          {t('hero.subtitle')}
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-item">
-          <a href="#about" className="btn-liquid flex items-center space-x-2">
-            <span>{t('hero.cta')}</span>
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
-          <a href="#products" className="glass px-8 py-4 rounded-xl text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-2 group">
-            <svg className="w-5 h-5 text-eco-green group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span>{t('hero.watchVideo')}</span>
-          </a>
-        </div>
-
-        {/* Stats */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 animate-item">
-          {[
-            { number: '283+', label: '知识产权' },
-            { number: '2', label: '制造基地' },
-            { number: '100%', label: '可降解' },
-            { number: '5', label: '行业标准' },
-          ].map((stat, index) => (
-            <div key={index} className="glass-card p-6 text-center hover-glow">
-              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">{stat.number}</div>
-              <div className="text-sm text-gray-400">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+        {/* Bottom trust bar */}
+        <motion.div
+          {...fadeProps}
+          transition={{ ...fadeProps.transition, delay: 1.4 }}
+          className="flex flex-col items-center gap-4 pb-8"
+        >
+          <div className="liquid-glass rounded-full px-4 py-2">
+            <span className="text-xs md:text-sm text-white/90 font-body font-light">
+              {trusted.join(' · ')}
+            </span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

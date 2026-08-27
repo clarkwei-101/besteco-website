@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "Couvercle de Tasse en Bagasse Triangulaire",
         "desc": "80/90mm, 100% biodégradable",
-        "features": ["100% Biodégradable", "Compostable", "Imperméable", "Résistant à la Chaleur"]
+        "features": [
+          "100% Biodégradable",
+          "Compostable",
+          "Imperméable",
+          "Résistant à la Chaleur"
+        ]
       },
       "cup": {
         "name": "Tasse en Bagasse",
         "desc": "8oz compostable",
-        "features": ["Compostable", "Anti-fuites", "Bonne Isolation", "Micro-ondes"]
+        "features": [
+          "Compostable",
+          "Anti-fuites",
+          "Bonne Isolation",
+          "Micro-ondes"
+        ]
       },
       "plate": {
         "name": "Assiette à 3 Compartiments",
         "desc": "8.86 pouces, blanc/naturel disponible",
-        "features": ["3 Compartiments", "Compostable", "Durable", "Micro-ondes"]
+        "features": [
+          "3 Compartiments",
+          "Compostable",
+          "Durable",
+          "Micro-ondes"
+        ]
       },
       "board": {
         "name": "Panneau Écologique",
         "desc": "Épaisseur personnalisable",
-        "features": ["Haute Résistance", "Imperméable", "Recyclable", "Personnalisable"]
+        "features": [
+          "Haute Résistance",
+          "Imperméable",
+          "Recyclable",
+          "Personnalisable"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "Треугольная Крышка из Жмыха",
         "desc": "80/90mm, 100% биоразлагаемая",
-        "features": ["100% Биоразлагаемая", "Компостируемая", "Водо- и жиронепроницаемая", "Термостойкая"]
+        "features": [
+          "100% Биоразлагаемая",
+          "Компостируемая",
+          "Водо- и жиронепроницаемая",
+          "Термостойкая"
+        ]
       },
       "cup": {
         "name": "Стакан из Жмыха",
         "desc": "8oz компостируемый",
-        "features": ["Компостируемый", "Герметичный", "Хорошая Теплоизоляция", "Можно в микроволновку"]
+        "features": [
+          "Компостируемый",
+          "Герметичный",
+          "Хорошая Теплоизоляция",
+          "Можно в микроволновку"
+        ]
       },
       "plate": {
         "name": "Тарелка с 3 Отсеками",
         "desc": "8.86 дюймов, белая/натуральная",
-        "features": ["3 Отсека", "Компостируемая", "Прочная", "Можно в микроволновку"]
+        "features": [
+          "3 Отсека",
+          "Компостируемая",
+          "Прочная",
+          "Можно в микроволновку"
+        ]
       },
       "board": {
         "name": "Эко-панель",
         "desc": "Настраиваемая толщина",
-        "features": ["Высокая Прочность", "Водонепроницаемая", "Перерабатываемая", "Настраиваемая"]
+        "features": [
+          "Высокая Прочность",
+          "Водонепроницаемая",
+          "Перерабатываемая",
+          "Настраиваемая"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

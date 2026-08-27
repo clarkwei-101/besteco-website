@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "غطاء كوب ثلاثي من تفل قصب السكر",
         "desc": "80/90mm، قابل للتحلل 100%",
-        "features": ["قابل للتحلل 100%", "قابل للسماد", "مقاوم للماء والزيوت", "مقاوم للحرارة"]
+        "features": [
+          "قابل للتحلل 100%",
+          "قابل للسماد",
+          "مقاوم للماء والزيوت",
+          "مقاوم للحرارة"
+        ]
       },
       "cup": {
         "name": "كوب من تفل قصب السكر",
         "desc": "8 أونصة قابل للسماد",
-        "features": ["قابل للسماد", "مضاد للتسرب", "عزل جيد", "آمن للميكروويف"]
+        "features": [
+          "قابل للسماد",
+          "مضاد للتسرب",
+          "عزل جيد",
+          "آمن للميكروويف"
+        ]
       },
       "plate": {
         "name": "صحن 3 أقسام",
         "desc": "8.86 بوصة، أبيض/طبيعي متاح",
-        "features": ["3 أقسام", "قابل للسماد", "متين", "آمن للميكروويف"]
+        "features": [
+          "3 أقسام",
+          "قابل للسماد",
+          "متين",
+          "آمن للميكروويف"
+        ]
       },
       "board": {
         "name": "لوح صديق للبيئة",
         "desc": "سمك قابل للتخصيص",
-        "features": ["قوة عالية", "مقاوم للماء", "قابل لإعادة التدوير", "قابل للتخصيص"]
+        "features": [
+          "قوة عالية",
+          "مقاوم للماء",
+          "قابل لإعادة التدوير",
+          "قابل للتخصيص"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "فيسبوك",
     "instagram": "إنستغرام",
     "twitter": "تويتر"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

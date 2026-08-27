@@ -1,145 +1,266 @@
 {
   "nav": {
-    "about": "About Us",
+    "about": "About",
     "products": "Products",
+    "advantages": "Advantages",
+    "partners": "Partners",
     "news": "News",
     "certificates": "Certificates",
+    "faq": "FAQ",
     "contact": "Contact"
+  },
+  "lang": {
+    "switch": "Language",
+    "current": "English"
   },
   "hero": {
     "title": "Together, Let's Make Earth Greener",
-    "subtitle": "Focus on bio-based new materials, replace plastic with bamboo, promote circular economy",
-    "cta": "Learn More",
-    "watchVideo": "Watch Video"
+    "subtitle": "Focus on bio-based new materials, replacing plastic with bamboo, advancing circular economy",
+    "cta": "Contact Us",
+    "watchVideo": "Watch Video",
+    "badge": "2026 Q3 — Factory Capacity Booking",
+    "ctaPrimary": "Contact Us",
+    "ctaSecondary": "Contact Us",
+    "trusted": ["Bagasse Molding", "Bamboo Fiber", "Recycled Pulp", "Straw Board", "OEM/ODM"],
+    "stats": {
+      "ip": { "value": "283", "unit": "", "label": "Independent IP Rights" },
+      "bio": { "value": "100", "unit": "%", "label": "Biodegradable Materials" },
+      "brands": { "value": "140+", "unit": "", "label": "Partner Brands" },
+      "lead": { "value": "6", "unit": "wks", "label": "Avg. Lead Time" }
+    }
   },
   "about": {
-    "title": "About Us",
-    "subtitle": "BestEco Industrial Chain (Shenzhen) Co., Ltd.",
-    "description": "BestEco Industrial Chain (Shenzhen) Co., Ltd. is a high-tech company specializing in bio-based new materials, agricultural straw resource utilization, and waste paper-wood recycling. We integrate R&D, manufacturing, and sales of environmentally friendly and sustainable bio-based materials and derivative products.",
-    "mission": "Corporate Mission",
-    "missionText": "Together, Let's Make Earth Greener",
-    "vision": "Corporate Vision",
-    "visionText": "Become a global leader in bio-based new materials",
-    "strategy": "Development Strategy",
-    "strategyText": "Implement national 'Replace Plastic with Bamboo' strategy",
+    "label": "// About",
+    "title": "BestEco,\nA Sustainable Link from Field to Factory",
+    "description": "BestEco Industrial Chain (Shenzhen) Co., Ltd. is a high-tech company specializing in bio-based new materials, agricultural straw resource utilization, and waste paper-wood recycling. We integrate the R&D, manufacturing and sales of environmentally friendly and sustainable bio-based materials and derivative products.",
+    "pillars": [
+      { "label": "Mission", "title": "Together, Let's Make Earth Greener" },
+      { "label": "Vision", "title": "Global leader in bio-based new materials" },
+      { "label": "Strategy", "title": "Implementing 'Bamboo over Plastic' policy" }
+    ],
+    "factory": {
+      "badge": "Factory",
+      "title": "100 Cities · 100 Plants",
+      "tag": "CN · 2026"
+    },
     "features": {
-      "title": "Core Advantages",
-      "tech": "Leading Technology",
-      "techDesc": "283 Independent IP Rights",
-      "quality": "Quality Assurance",
-      "qualityDesc": "National High-Tech Enterprise",
-      "green": "Eco-Friendly",
-      "greenDesc": "100% Biodegradable Materials",
-      "service": "Professional Service",
-      "serviceDesc": "One-Stop OEM/ODM Service"
+      "title": "Core Strengths",
+      "items": [
+        { "value": "283", "label": "IP Rights", "desc": "Leading Technology" },
+        { "value": "100%", "label": "Biodegradable Materials", "desc": "Eco-Friendly" },
+        { "value": "OEM", "label": "ODM One-Stop Service", "desc": "Professional" },
+        { "value": "Hi-Tech", "label": "National Hi-Tech Enterprise", "desc": "Quality Assured" }
+      ]
     }
   },
   "products": {
-    "title": "Products",
-    "subtitle": "Paper Molded Products",
-    "description": "Made from 100% biodegradable materials, meeting international environmental standards",
-    "items": {
-      "cupLid": {
-        "name": "Triangular Bagasse Cup Lid",
-        "desc": "80/90mm, 100% biodegradable",
-        "features": ["100% Biodegradable", "Compostable", "Water & Oil Proof", "Heat Resistant"]
+    "label": "// Products",
+    "title": "Paper-Molded Products\nLet Plastic Return to Soil",
+    "description": "Made from 100% biodegradable materials, meeting international environmental standards — covering food service and industrial packaging.",
+    "items": [
+      {
+        "title": "Triangular Bagasse Lid",
+        "image": 0,
+        "spec": "80 / 90 mm",
+        "desc": "100% biodegradable, food-grade safe",
+        "tags": ["100% Bio", "Compostable", "Water & Oil Proof", "Heat Resistant"]
       },
-      "cup": {
-        "name": "Bagasse Cup",
-        "desc": "8oz compostable bagasse cup",
-        "features": ["Compostable", "Leak-Proof", "Good Insulation", "Microwave Safe"]
+      {
+        "title": "Bagasse Cup",
+        "image": 1,
+        "spec": "8 oz · Compostable",
+        "desc": "Leak-proof, well insulated, microwave-safe",
+        "tags": ["Compostable", "Leak-proof", "Insulated", "Microwave Safe"]
       },
-      "plate": {
-        "name": "3-Compartment Plate",
-        "desc": "8.86 inch, white/natural available",
-        "features": ["3-Compartment", "Compostable", "Durable", "Microwave Safe"]
+      {
+        "title": "3-Compartment Plate",
+        "image": 2,
+        "spec": "8.86\" · White / Natural",
+        "desc": "Three sections, sturdy build",
+        "tags": ["3-Section", "Compostable", "Durable", "Microwave Safe"]
       },
-      "board": {
-        "name": "Eco-Friendly Board",
-        "desc": "Customizable thickness",
-        "features": ["High Strength", "Waterproof", "Recyclable", "Customizable"]
+      {
+        "title": "Eco Board",
+        "image": 3,
+        "spec": "Custom Thickness",
+        "desc": "High strength, waterproof, customizable",
+        "tags": ["High Strength", "Waterproof", "Recyclable", "Custom"]
       }
-    },
-    "materials": {
-      "title": "Material Information",
-      "bagasse": "Bagasse",
-      "bagasseDesc": "Residue after sugarcane juice extraction, turning waste into value",
-      "bamboo": "Bamboo Fiber",
-      "bambooDesc": "Rapidly growing renewable resource with natural antibacterial properties",
-      "recycled": "Recycled Pulp",
-      "recycledDesc": "Waste paper recycling to reduce deforestation"
-    },
-    "viewAll": "View All Products"
+    ],
+    "materials": [
+      { "title": "Bagasse", "desc": "Residue from sugarcane juice extraction — turned into value" },
+      { "title": "Bamboo Fiber", "desc": "Fast-growing renewable resource with natural antibacterial properties" },
+      { "title": "Recycled Pulp", "desc": "Waste paper recycling to reduce deforestation" }
+    ],
+    "footerTag": "100% Biodegradable · Compostable · Microwave-safe"
   },
   "advantages": {
-    "title": "Our Advantages",
-    "subtitle": "Why Choose Us",
+    "label": "// Advantages",
+    "title": "100 Cities · 100 Plants,\nLower Carbon via Local Delivery",
+    "description": "Full-chain integration from raw materials to finished products, covering design, prototyping, mass production and delivery.",
+    "items": [
+      { "title": "Full-Chain Integration", "desc": "Self-controlled from raw materials to finished products", "tags": ["Material", "Process", "QC", "Delivery"] },
+      { "title": "Material Diversity", "desc": "Bamboo fiber, bagasse, straw pulp, recycled pulp", "tags": ["Bamboo", "Bagasse", "Straw", "Recycled"] },
+      { "title": "100 Cities · 100 Plants", "desc": "Local production and delivery, reducing transport carbon", "tags": ["Local", "Fast", "Low-Carbon"] },
+      { "title": "OEM / ODM Service", "desc": "From evaluation to mass production — full service", "tags": ["Evaluation", "Prototype", "Production", "Support"] }
+    ]
+  },
+  "partners": {
+    "label": "// Partners",
+    "title": "Building Together\nA Green Future",
+    "description": "We have established long-term strategic partnerships with quality suppliers, certification bodies, and industry organizations worldwide to jointly drive the bio-based new materials industry.",
+    "categories": [
+      { "key": "certification", "label": "Certifications" },
+      { "key": "supplier", "label": "Suppliers" },
+      { "key": "association", "label": "Associations" }
+    ],
     "items": {
-      "integration": {
-        "title": "Full-Chain Integration",
-        "desc": "Self-controlled from raw materials to finished products"
-      },
-      "materials": {
-        "title": "Material Diversity",
-        "desc": "Bamboo fiber, bagasse, straw pulp, recycled paper pulp"
-      },
-      "network": {
-        "title": "100 Cities 100 Factories",
-        "desc": "Local production and delivery, reducing transportation carbon"
-      },
-      "service": {
-        "title": "OEM/ODM Service",
-        "desc": "Full service from evaluation to mass production"
-      }
+      "certification": [
+        { "name": "FSC — Forest Stewardship Council", "logo": "h11.jpg", "desc": "Sustainable forest management certification" },
+        { "name": "BRC Global Food Safety Standard", "logo": "h12.jpg", "desc": "Food safety management system certification" },
+        { "name": "US FDA", "logo": "h1.jpg", "desc": "Food contact material certification" },
+        { "name": "SGS — Société Générale de Surveillance", "logo": "h5.jpg", "desc": "Global testing and certification services" }
+      ],
+      "supplier": [
+        { "name": "China Packaging Federation", "logo": "h7.jpg", "desc": "Pulp molding packaging committee" },
+        { "name": "Fujian Longyan Bagasse Base", "logo": "h8.jpg", "desc": "Bagasse raw material supply" },
+        { "name": "Hunan University of Technology", "logo": "h9.jpg", "desc": "Industry-academia-research cooperation" },
+        { "name": "Zhenpin Market Operations", "logo": "h10.jpg", "desc": "Market operations strategic partnership" }
+      ],
+      "association": [
+        { "name": "Guangdong SME Alliance", "logo": "h7.jpg", "desc": "SME innovation development platform" },
+        { "name": "Shenzhen Hi-Tech Enterprise Association", "logo": "h8.jpg", "desc": "Hi-tech enterprise exchange and cooperation" },
+        { "name": "Guangming Innovation Center", "logo": "h9.jpg", "desc": "Regional tech innovation hub" },
+        { "name": "CityU HK EMBA Alumni Association", "logo": "h10.jpg", "desc": "High-end talent resource connection" }
+      ]
     }
   },
   "news": {
-    "title": "News",
-    "subtitle": "Stay Updated",
-    "companyNews": "Company News",
-    "industryNews": "Industry News",
+    "label": "// News",
+    "title": "Company & Industry Updates",
+    "description": "Stay informed on BestEco's latest developments and bio-based material industry trends.",
+    "companyTab": "Company",
+    "industryTab": "Industry",
     "readMore": "Read More",
-    "viewAll": "View All"
+    "company": [
+      { "date": "2026-01-12", "title": "BestEco Industrial Chain (Shenzhen) website officially launches", "excerpt": "A high-tech company specializing in bio-based new materials, agricultural straw resource utilization and waste paper-wood recycling. Production bases in Panyu (Guangzhou) and Longyan (Fujian)." },
+      { "date": "2025-11-13", "title": "China Packaging Federation Pulp Molding Committee visits BestEco", "excerpt": "Secretary-General Huang Junyan, Deputy Secretary-General Wang Weihong, and professors from Hunan University of Technology visited BestEco Industrial Chain (Shenzhen) for an in-depth exchange with Chairman Wei Dongjin." },
+      { "date": "2023-12-05", "title": "Building the 'Agricultural High-Speed Rail' — Shenzhen Baishida", "excerpt": "Founded in 2005, headquartered in Shenzhen Guangming New District (~25,000 m²). Nanxiong base spans 200 mu, Anqing Huaining base another 200 mu under construction. A national high-tech enterprise with the vision of 'Make Earth Greener Together.'" },
+      { "date": "2023-07-06", "title": "Zhenpin working team visits Baishida for research and exchange", "excerpt": "On the morning of July 6, the Zhenpin Market Operation Technology team and Jilin Provincial Government Shenzhen Office leadership visited Shenzhen Baishida Technology for exchange." },
+      { "date": "2022-07-27", "title": "From agent to national-standard setter — high-tech growth story", "excerpt": "Shenzhen Guangming District positions itself as a 'metamorphosing science city.' Among the innovation cluster, BestEco grew from an agent to a participant in setting national standards." },
+      { "date": "2020-03-27", "title": "Alumni Spotlight — Wei Dongjin: brave at the frontier", "excerpt": "Wei Dongjin, MBA from City University of Hong Kong, Honorary Chair of the EMBA Alumni Association, Chairman of Shenzhen Baishida — a hero of the era who embraced challenges." },
+      { "date": "2017-06-27", "title": "Ten years of refinement — Shenzhen Baishida", "excerpt": "Founded in 2005, national high-tech enterprise with 8 subsidiaries. Business spans bio-based materials, agricultural processing, pulp molding and eco-friendly tableware." }
+    ],
+    "industry": [
+      { "date": "2026-02-18", "title": "'Bamboo over Plastic' policy expands, bamboo fiber applications grow", "excerpt": "China's NDRC and MEE joint guidance encourages bamboo products to replace plastic, driving adoption in disposable tableware and express packaging." },
+      { "date": "2025-12-10", "title": "Global plastic bans upgrade — pulp molding opportunities rise", "excerpt": "EU SUP directive, California AB 2236 and other regulations drive the global biodegradable packaging market to grow at ~12% CAGR." },
+      { "date": "2025-09-05", "title": "China bio-based new materials market exceeds RMB 300 billion", "excerpt": "Per the China Bio-Industry Development Report, China's bio-based new materials market reached RMB 310B in 2024 (+18.6% YoY); bio-based plastics account for >35%." },
+      { "date": "2025-05-21", "title": "Bagasse resource utilization reaches new breakthrough", "excerpt": "China's first bagasse nano-cellulose industrial line launches in Guangxi — processing 50,000 t/year for food packaging and medical dressings." },
+      { "date": "2024-11-14", "title": "First pulp-molding industry group standard released", "excerpt": "The General Technical Requirements for Pulp-Molded Products, led by the China Packaging Federation, fills the domestic standards gap." }
+    ]
+  },
+  "certificates": {
+    "label": "// Certificates",
+    "title": "283 Independent IP Rights",
+    "description": "National high-tech enterprise with over a hundred patents, honors and product certifications — covering materials, processes and equipment end-to-end.",
+    "total": "items",
+    "categories": [
+      { "key": "patent", "label": "Patents" },
+      { "key": "honor", "label": "Honors" },
+      { "key": "product", "label": "Product" }
+    ],
+    "items": {
+      "patent": [
+        { "code": "Invention", "name": "Bagasse fiber reinforced bio-based composite and method", "img": "h1.jpg" },
+        { "code": "Invention", "name": "Bamboo fiber / PLA biodegradable composite and use", "img": "h2.jpg" },
+        { "code": "Utility", "name": "Temperature control device for pulp molding machine", "img": "h3.jpg" },
+        { "code": "Utility", "name": "Integrated bagasse pulp dewatering & forming machine", "img": "h4.jpg" },
+        { "code": "Invention", "name": "High-strength straw fiber board manufacturing process", "img": "h5.jpg" },
+        { "code": "Design", "name": "Compostable food tray (3-section)", "img": "h6.jpg" }
+      ],
+      "honor": [
+        { "code": "Hi-Tech", "name": "National High-Tech Enterprise Certificate", "img": "h7.jpg" },
+        { "code": "SME", "name": "Guangdong Specialized & Sophisticated SME", "img": "h8.jpg" },
+        { "code": "ISO 9001", "name": "Quality Management System", "img": "h9.jpg" },
+        { "code": "ISO 14001", "name": "Environmental Management System", "img": "h10.jpg" },
+        { "code": "FSC", "name": "Forest Stewardship Council Certification", "img": "h11.jpg" },
+        { "code": "BRC", "name": "BRC Global Food Safety Standard", "img": "h12.jpg" }
+      ],
+      "product": [
+        { "code": "FDA", "name": "US FDA Food Contact Certification", "img": "h1.jpg" },
+        { "code": "LFGB", "name": "Germany LFGB Food Safety", "img": "h2.jpg" },
+        { "code": "OK Compost", "name": "EU OK Compost Certification", "img": "h3.jpg" },
+        { "code": "BPI", "name": "North America BPI Compostable", "img": "h4.jpg" },
+        { "code": "SGS", "name": "SGS Biodegradation Test Report", "img": "h5.jpg" },
+        { "code": "CNAS", "name": "CNAS Lab Test Report", "img": "h6.jpg" }
+      ]
+    }
   },
   "contact": {
-    "title": "Contact Us",
-    "subtitle": "Looking Forward to Cooperating with You",
+    "label": "// Contact",
+    "title": "Looking Forward to Working with You",
+    "description": "Reach out for product inquiries, business cooperation, or technical support — we'll respond as soon as possible.",
+    "formTitle": "// Leave a Message",
     "info": {
-      "contact": "Contact Person",
       "contactPerson": "Mr. Li",
-      "phone": "Phone",
-      "phoneNumber": "19075380186",
-      "email": "Email",
-      "emailAddress": "besteco.info@bestinc.com.hk",
-      "address": "Address",
-      "addressText": "Unit 2301, Block A, Building 4, Bang Kai Technology Park, Fenghuang Street, Guangming District, Shenzhen, Guangdong, China"
-    },
-    "form": {
-      "title": "Leave a Message",
-      "name": "Name/Company",
-      "phone": "Phone Number",
-      "email": "Email",
-      "type": "Inquiry Type",
-      "types": {
-        "product": "Product Inquiry",
-        "cooperation": "Business Cooperation",
-        "support": "Technical Support",
-        "other": "Other"
-      },
-      "message": "Message",
-      "submit": "Submit",
-      "success": "Submitted successfully! We will contact you soon.",
-      "placeholder": {
-        "name": "Please enter your name or company name",
-        "phone": "Please enter your phone number",
-        "email": "Please enter your email address",
-        "message": "Please enter your inquiry..."
+      "phone": "19075380186",
+      "email": "besteco.info@bestinc.com.hk",
+      "address": "Unit 2301, Block A, Bldg 4, Bangkai Tech Park, Fenghuang St., Guangming District, Shenzhen, Guangdong, China",
+      "labels": {
+        "contact": "Contact",
+        "phone": "Phone",
+        "email": "Email",
+        "address": "Address"
       }
     },
-    "social": {
-      "title": "Follow Us",
-      "desc": "Get the latest news and offers"
+    "form": {
+      "name": "Name / Company",
+      "phone": "Phone",
+      "email": "Email",
+      "type": "Inquiry Type",
+      "types": [
+        { "value": "product", "label": "Product" },
+        { "value": "cooperation", "label": "Cooperation" },
+        { "value": "support", "label": "Support" },
+        { "value": "other", "label": "Other" }
+      ],
+      "message": "Message",
+      "submit": "Submit",
+      "success": "Submitted successfully! We'll be in touch shortly.",
+      "error": "Failed to send. Please call 19075380186 directly.",
+      "sending": "Sending…",
+      "placeholder": {
+        "name": "Enter your name or company",
+        "phone": "Enter your phone number",
+        "email": "Enter your email",
+        "message": "Tell us what you'd like to discuss..."
+      }
     }
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   },
   "footer": {
     "company": "BestEco Industrial Chain (Shenzhen) Co., Ltd.",

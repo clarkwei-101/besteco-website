@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "त्रिकोणीय गन्ना छोल कप ढक्कन",
         "desc": "80/90mm, 100% बायोडिग्रेडेबल",
-        "features": ["100% बायोडिग्रेडेबल", "कम्पोस्टेबल", "जल-तेल प्रतिरोधी", "ताप प्रतिरोधी"]
+        "features": [
+          "100% बायोडिग्रेडेबल",
+          "कम्पोस्टेबल",
+          "जल-तेल प्रतिरोधी",
+          "ताप प्रतिरोधी"
+        ]
       },
       "cup": {
         "name": "गन्ना छोल कप",
         "desc": "8oz कम्पोस्टेबल",
-        "features": ["कम्पोस्टेबल", "रिसाव-रोधी", "अच्छा इन्सुलेशन", "माइक्रोवेव सुरक्षित"]
+        "features": [
+          "कम्पोस्टेबल",
+          "रिसाव-रोधी",
+          "अच्छा इन्सुलेशन",
+          "माइक्रोवेव सुरक्षित"
+        ]
       },
       "plate": {
         "name": "3-डिब्बे प्लेट",
         "desc": "8.86 इंच, सफेद/प्राकृतिक उपलब्ध",
-        "features": ["3 डिब्बे", "कम्पोस्टेबल", "टिकाऊ", "माइक्रोवेव सुरक्षित"]
+        "features": [
+          "3 डिब्बे",
+          "कम्पोस्टेबल",
+          "टिकाऊ",
+          "माइक्रोवेव सुरक्षित"
+        ]
       },
       "board": {
         "name": "इको-बोर्ड",
         "desc": "अनुकूलन योग्य मोटाई",
-        "features": ["उच्च शक्ति", "जलरोधी", "रीसायकल योग्य", "अनुकूलन योग्य"]
+        "features": [
+          "उच्च शक्ति",
+          "जलरोधी",
+          "रीसायकल योग्य",
+          "अनुकूलन योग्य"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "फेसबुक",
     "instagram": "इंस्टाग्राम",
     "twitter": "ट्विटर"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

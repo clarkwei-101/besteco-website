@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "Nắp Ly Mía Tam Giác",
         "desc": "80/90mm, phân hủy sinh học 100%",
-        "features": ["Phân hủy sinh học 100%", "Có thể ủ phân", "Chống nước dầu", "Chịu nhiệt"]
+        "features": [
+          "Phân hủy sinh học 100%",
+          "Có thể ủ phân",
+          "Chống nước dầu",
+          "Chịu nhiệt"
+        ]
       },
       "cup": {
         "name": "Ly Mía",
         "desc": "8oz có thể ủ phân",
-        "features": ["Có thể ủ phân", "Chống rò rỉ", "Cách nhiệt tốt", "An toàn lò vi sóng"]
+        "features": [
+          "Có thể ủ phân",
+          "Chống rò rỉ",
+          "Cách nhiệt tốt",
+          "An toàn lò vi sóng"
+        ]
       },
       "plate": {
         "name": "Đĩa 3 Ngăn",
         "desc": "8.86 inch, trắng/tự nhiên",
-        "features": ["3 ngăn", "Có thể ủ phân", "Bền chắc", "An toàn lò vi sóng"]
+        "features": [
+          "3 ngăn",
+          "Có thể ủ phân",
+          "Bền chắc",
+          "An toàn lò vi sóng"
+        ]
       },
       "board": {
         "name": "Tấm Ép Sinh Thái",
         "desc": "Độ dày tùy chỉnh",
-        "features": ["Độ bền cao", "Chống nước", "Có thể tái chế", "Tùy chỉnh được"]
+        "features": [
+          "Độ bền cao",
+          "Chống nước",
+          "Có thể tái chế",
+          "Tùy chỉnh được"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

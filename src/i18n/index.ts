@@ -37,21 +37,21 @@ const resources = {
 };
 
 export const languages = [
-  { code: 'zh-CN', name: '简体中文', nativeName: '简体中文' },
-  { code: 'zh-TW', name: '繁體中文', nativeName: '繁體中文' },
-  { code: 'en-US', name: 'English', nativeName: 'English' },
-  { code: 'ja-JP', name: 'Japanese', nativeName: '日本語' },
-  { code: 'ko-KR', name: 'Korean', nativeName: '한국어' },
-  { code: 'es-ES', name: 'Spanish', nativeName: 'Español' },
-  { code: 'fr-FR', name: 'French', nativeName: 'Français' },
-  { code: 'de-DE', name: 'German', nativeName: 'Deutsch' },
-  { code: 'pt-BR', name: 'Portuguese', nativeName: 'Português' },
-  { code: 'ru-RU', name: 'Russian', nativeName: 'Русский' },
-  { code: 'ar-SA', name: 'Arabic', nativeName: 'العربية' },
-  { code: 'hi-IN', name: 'Hindi', nativeName: 'हिन्दी' },
-  { code: 'th-TH', name: 'Thai', nativeName: 'ไทย' },
-  { code: 'vi-VN', name: 'Vietnamese', nativeName: 'Tiếng Việt' },
-  { code: 'id-ID', name: 'Indonesian', nativeName: 'Bahasa Indonesia' },
+  { code: 'zh-CN', name: '简体中文', nativeName: '简体中文', flag: '🇨🇳', dir: 'ltr' },
+  { code: 'zh-TW', name: '繁體中文', nativeName: '繁體中文', flag: '🇭🇰', dir: 'ltr' },
+  { code: 'en-US', name: 'English', nativeName: 'English', flag: '🇺🇸', dir: 'ltr' },
+  { code: 'ja-JP', name: 'Japanese', nativeName: '日本語', flag: '🇯🇵', dir: 'ltr' },
+  { code: 'ko-KR', name: 'Korean', nativeName: '한국어', flag: '🇰🇷', dir: 'ltr' },
+  { code: 'es-ES', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸', dir: 'ltr' },
+  { code: 'fr-FR', name: 'French', nativeName: 'Français', flag: '🇫🇷', dir: 'ltr' },
+  { code: 'de-DE', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪', dir: 'ltr' },
+  { code: 'pt-BR', name: 'Portuguese', nativeName: 'Português', flag: '🇧🇷', dir: 'ltr' },
+  { code: 'ru-RU', name: 'Russian', nativeName: 'Русский', flag: '🇷🇺', dir: 'ltr' },
+  { code: 'ar-SA', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦', dir: 'rtl' },
+  { code: 'hi-IN', name: 'Hindi', nativeName: 'हिन्दी', flag: '🇮🇳', dir: 'ltr' },
+  { code: 'th-TH', name: 'Thai', nativeName: 'ไทย', flag: '🇹🇭', dir: 'ltr' },
+  { code: 'vi-VN', name: 'Vietnamese', nativeName: 'Tiếng Việt', flag: '🇻🇳', dir: 'ltr' },
+  { code: 'id-ID', name: 'Indonesian', nativeName: 'Bahasa Indonesia', flag: '🇮🇩', dir: 'ltr' },
 ];
 
 i18n
@@ -69,5 +69,30 @@ i18n
       caches: ['localStorage'],
     },
   });
+
+const originalT = i18n.t.bind(i18n);
+i18n.t = function(key: string, options?: any) {
+  if (
+    key.endsWith('pillars') ||
+    key.endsWith('features.items') ||
+    key.endsWith('items') ||
+    key.endsWith('types') ||
+    key.endsWith('trusted') ||
+    key.endsWith('materials') ||
+    key.endsWith('stats') ||
+    key.endsWith('categories') ||
+    key.endsWith('items.patent') ||
+    key.endsWith('items.honor') ||
+    key.endsWith('items.product') ||
+    key.endsWith('items.certification') ||
+    key.endsWith('items.supplier') ||
+    key.endsWith('items.association') ||
+    key.endsWith('company') ||
+    key.endsWith('industry')
+  ) {
+    return originalT(key, { ...options, returnObjects: true } as any);
+  }
+  return originalT(key, options);
+} as any;
 
 export default i18n;

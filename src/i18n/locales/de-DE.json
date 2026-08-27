@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "Triangularer Bagasse Becherdeckel",
         "desc": "80/90mm, 100% biologisch abbaubar",
-        "features": ["100% Biologisch Abbaubar", "Kompostierbar", "Wasser- & Ölabweisend", "Hitzebeständig"]
+        "features": [
+          "100% Biologisch Abbaubar",
+          "Kompostierbar",
+          "Wasser- & Ölabweisend",
+          "Hitzebeständig"
+        ]
       },
       "cup": {
         "name": "Bagasse Becher",
         "desc": "8oz kompostierbar",
-        "features": ["Kompostierbar", "Auslaufsicher", "Gute Isolierung", "Mikrowellen Geeignet"]
+        "features": [
+          "Kompostierbar",
+          "Auslaufsicher",
+          "Gute Isolierung",
+          "Mikrowellen Geeignet"
+        ]
       },
       "plate": {
         "name": "3-Fach Teller",
         "desc": "8.86 Zoll, weiß/natur verfügbar",
-        "features": ["3-Fach", "Kompostierbar", "Langlebig", "Mikrowellen Geeignet"]
+        "features": [
+          "3-Fach",
+          "Kompostierbar",
+          "Langlebig",
+          "Mikrowellen Geeignet"
+        ]
       },
       "board": {
         "name": "Öko-Board",
         "desc": "Anpassbare Dicke",
-        "features": ["Hohe Festigkeit", "Wasserfest", "Recycelbar", "Anpassbar"]
+        "features": [
+          "Hohe Festigkeit",
+          "Wasserfest",
+          "Recycelbar",
+          "Anpassbar"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

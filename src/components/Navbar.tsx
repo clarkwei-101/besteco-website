@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { languages } from '@/i18n';
+import ThemeToggle from './ThemeToggle';
 
 export const Navbar: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -10,8 +11,11 @@ export const Navbar: React.FC = () => {
   const navItems = [
     { key: 'about', href: '#about' },
     { key: 'products', href: '#products' },
+    { key: 'advantages', href: '#advantages' },
+    { key: 'partners', href: '#partners' },
     { key: 'news', href: '#news' },
     { key: 'certificates', href: '#certificates' },
+    { key: 'faq', href: '#faq' },
     { key: 'contact', href: '#contact' },
   ];
 
@@ -45,8 +49,10 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
 
-        {/* Language Selector & CTA */}
-        <div className="hidden md:flex items-center space-x-4">
+        {/* Language Selector & Theme Toggle */}
+        <div className="hidden md:flex items-center space-x-3">
+          <ThemeToggle />
+          
           {/* Language Dropdown */}
           <div className="relative">
             <button
@@ -96,24 +102,24 @@ export const Navbar: React.FC = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu — full-width, stacked */}
       {isOpen && (
-        <div className="md:hidden mt-4 glass-card p-4 animate-fade-in">
+        <div className="md:hidden mt-4 -mx-4 md:-mx-8 glass-card p-6 animate-fade-in flex flex-col gap-1 shadow-2xl">
           {navItems.map((item) => (
             <a
               key={item.key}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="block py-3 text-gray-300 hover:text-white transition-colors border-b border-white/10 last:border-0"
+              className="block w-full py-3 px-2 text-base text-gray-200 hover:text-white hover:bg-white/5 rounded-lg transition-colors border-b border-white/10 last:border-0"
             >
               {t(`nav.${item.key}`)}
             </a>
           ))}
-          <div className="pt-4">
+          <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-3">
             <select
               value={i18n.language}
               onChange={(e) => handleLanguageChange(e.target.value)}
-              className="lang-selector w-full mb-4"
+              className="lang-selector w-full"
             >
               {languages.map((lang) => (
                 <option key={lang.code} value={lang.code}>
@@ -121,7 +127,11 @@ export const Navbar: React.FC = () => {
                 </option>
               ))}
             </select>
-            <a href="#contact" className="btn-liquid w-full text-center block">
+            <a
+              href="#contact"
+              onClick={() => setIsOpen(false)}
+              className="btn-liquid w-full text-center block"
+            >
               {t('contact.title')}
             </a>
           </div>

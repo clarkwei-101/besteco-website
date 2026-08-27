@@ -1,132 +1,157 @@
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { AnimatedSection } from '@/hooks';
+import FadingImage from './FadingImage';
+import { ClockIcon, LightbulbIcon, MovieIcon, ImageIcon } from './Icons';
+import { SITE } from '@/content';
 
-export const About: React.FC = () => {
+const PILLAR_ICONS = [ImageIcon, MovieIcon, LightbulbIcon];
+const FEATURE_ICONS = [ClockIcon, LightbulbIcon, MovieIcon, ImageIcon];
+
+const fadeUp = {
+  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
+  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.8, ease: 'easeOut' as const },
+};
+
+interface Pillar { label: string; title: string }
+interface FeatureItem { value: string; label: string; desc: string }
+
+const About: React.FC = () => {
   const { t } = useTranslation();
-
-  const features = [
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      key: 'tech',
-      color: 'from-eco-green to-emerald-400'
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
-      key: 'quality',
-      color: 'from-eco-blue to-sky-400'
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      key: 'green',
-      color: 'from-eco-gold to-amber-400'
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-        </svg>
-      ),
-      key: 'service',
-      color: 'from-purple-500 to-violet-400'
-    },
-  ];
+  const pillars = t('about.pillars', { returnObjects: true }) as Pillar[];
+  const featuresData = t('about.features.items', { returnObjects: true }) as FeatureItem[];
 
   return (
-    <AnimatedSection id="about" className="section">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-eco-green font-semibold mb-4 block animate-item">About Us</span>
-          <h2 className="section-title text-gradient mb-4 animate-item">{t('about.title')}</h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto animate-item">{t('about.subtitle')}</p>
-        </div>
+    <section
+      id="about"
+      className="min-h-screen overflow-hidden bg-black relative scroll-mt-20"
+    >
+      {/* Background image — banner1, no blur, darken only via overlay */}
+      <FadingImage
+        src={SITE.about.bgImage}
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      />
+      <div className="absolute inset-0 bg-black/60 z-0" />
 
-        {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
-          {/* Left - Image/Visual */}
-          <div className="relative animate-item">
-            <div className="glass-card p-8 hover-3d">
-              <div className="hover-3d-inner">
-                <div className="aspect-square rounded-2xl bg-gradient-to-br from-eco-green/20 to-eco-blue/20 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-6xl mb-4">🌱</div>
-                    <div className="text-4xl font-bold text-gradient">{t('about.missionText')}</div>
+      <div className="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-16 flex flex-col min-h-screen">
+        {/* Split: text + factory image */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-16">
+          <div className="lg:col-span-7">
+            <motion.div
+              {...fadeUp}
+              className="text-sm font-body text-white/80 mb-6"
+            >
+              {t('about.label')}
+            </motion.div>
+            <motion.h2
+              {...fadeUp}
+              transition={{ ...fadeUp.transition, delay: 0.15 }}
+              className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white whitespace-pre-line"
+            >
+              {t('about.title')}
+            </motion.h2>
+            <motion.p
+              {...fadeUp}
+              transition={{ ...fadeUp.transition, delay: 0.3 }}
+              className="mt-6 text-sm md:text-base text-white/85 font-body font-light max-w-2xl leading-relaxed"
+            >
+              {t('about.description')}
+            </motion.p>
+          </div>
+
+          <motion.div
+            {...fadeUp}
+            transition={{ ...fadeUp.transition, delay: 0.4 }}
+            className="lg:col-span-5"
+          >
+            <div className="liquid-glass-strong rounded-[1.5rem] p-2 overflow-hidden">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+                <img
+                  src={SITE.about.factoryImage}
+                  alt={t('about.factory.title')}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <div className="text-[10px] text-white/70 font-body tracking-widest uppercase">
+                      {t('about.factory.badge')}
+                    </div>
+                    <div className="font-heading italic text-2xl text-white tracking-[-1px] mt-1">
+                      {t('about.factory.title')}
+                    </div>
+                  </div>
+                  <div className="liquid-glass rounded-full px-3 py-1 text-[10px] text-white font-body">
+                    {t('about.factory.tag')}
                   </div>
                 </div>
               </div>
             </div>
-            {/* Floating Elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 glass-card flex items-center justify-center animate-float">
-              <span className="text-3xl">🏭</span>
-            </div>
-            <div className="absolute -bottom-4 -left-4 w-20 h-20 glass-card flex items-center justify-center animate-float" style={{ animationDelay: '2s' }}>
-              <span className="text-2xl">♻️</span>
-            </div>
-          </div>
-
-          {/* Right - Text */}
-          <div className="animate-item">
-            <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-              {t('about.description')}
-            </p>
-            
-            {/* Key Points */}
-            <div className="space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-eco-green/20 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">🎯</span>
-                </div>
-                <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">{t('about.strategy')}</h4>
-                  <p className="text-gray-400">{t('about.strategyText')}</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-eco-blue/20 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">🌍</span>
-                </div>
-                <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">{t('about.vision')}</h4>
-                  <p className="text-gray-400">{t('about.visionText')}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
-            <div key={index} className="glass-card p-6 group hover-glow animate-item">
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                <div className="text-white">
-                  {feature.icon}
+        {/* Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          {pillars.map((p, i) => {
+            const Icon = PILLAR_ICONS[i] ?? ImageIcon;
+            return (
+              <motion.div
+                key={p.label}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: 0.45 + i * 0.1 }}
+                className="liquid-glass rounded-[1.25rem] p-6 min-h-[180px] flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-white/70 font-body tracking-wide">
+                    {p.label}
+                  </span>
+                  <div className="liquid-glass h-9 w-9 rounded-[0.65rem] flex items-center justify-center">
+                    <Icon size={16} />
+                  </div>
                 </div>
-              </div>
-              <h4 className="text-lg font-semibold text-white mb-2">
-                {t(`about.features.${feature.key}`)}
-              </h4>
-              <p className="text-sm text-gray-400">
-                {t(`about.features.${feature.key}Desc`)}
-              </p>
-            </div>
-          ))}
+                <h3 className="font-heading italic text-2xl md:text-[1.75rem] tracking-[-1px] leading-tight text-white mt-6">
+                  {p.title}
+                </h3>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Features */}
+        <motion.div
+          {...fadeUp}
+          transition={{ ...fadeUp.transition, delay: 0.8 }}
+          className="liquid-glass rounded-[1.25rem] p-6 md:p-8 mt-auto"
+        >
+          <div className="flex items-center justify-between mb-6">
+            <span className="text-sm font-body text-white/80">
+              // {t('about.features.title')}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {featuresData.map((f, i) => {
+              const Icon = FEATURE_ICONS[i] ?? ImageIcon;
+              return (
+                <div key={f.label} className="text-left">
+                  <Icon size={20} className="text-white/80 mb-3" />
+                  <div className="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none text-white">
+                    {f.value}
+                  </div>
+                  <div className="text-sm text-white font-body font-medium mt-2">
+                    {f.label}
+                  </div>
+                  <div className="text-xs text-white/70 font-body font-light mt-1">
+                    {f.desc}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
-    </AnimatedSection>
+    </section>
   );
 };
 

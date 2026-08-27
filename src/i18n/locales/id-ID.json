@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "Tutup Gelas Ampas Tebu Segitiga",
         "desc": "80/90mm, 100% terbiodegradasi",
-        "features": ["100% Terbiodegradasi", "Dapat Dikompos", "Tahan Air & Minyak", "Tahan Panas"]
+        "features": [
+          "100% Terbiodegradasi",
+          "Dapat Dikompos",
+          "Tahan Air & Minyak",
+          "Tahan Panas"
+        ]
       },
       "cup": {
         "name": "Gelas Ampas Tebu",
         "desc": "8oz dapat dikompos",
-        "features": ["Dapat Dikompos", "Anti Bocor", "Isolasi Baik", "Aman Microwave"]
+        "features": [
+          "Dapat Dikompos",
+          "Anti Bocor",
+          "Isolasi Baik",
+          "Aman Microwave"
+        ]
       },
       "plate": {
         "name": "Piring 3 Kompartemen",
         "desc": "8.86 inci, putih/natural tersedia",
-        "features": ["3 Kompartemen", "Dapat Dikompos", "Tahan Lama", "Aman Microwave"]
+        "features": [
+          "3 Kompartemen",
+          "Dapat Dikompos",
+          "Tahan Lama",
+          "Aman Microwave"
+        ]
       },
       "board": {
         "name": "Papan Ekologis",
         "desc": "Ketebalan dapat disesuaikan",
-        "features": ["Kekuatan Tinggi", "Tahan Air", "Dapat Didaur Ulang", "Dapat Disesuaikan"]
+        "features": [
+          "Kekuatan Tinggi",
+          "Tahan Air",
+          "Dapat Didaur Ulang",
+          "Dapat Disesuaikan"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

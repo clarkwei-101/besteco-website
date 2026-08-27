@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "ฝาถ้วยกาบอ้อยสามเหลี่ยม",
         "desc": "80/90mm, ย่อยสลายได้ 100%",
-        "features": ["ย่อยสลายได้ 100%", "ย่อยสลายเป็นปุ๋ย", "กันน้ำกันน้ำมัน", "ทนความร้อน"]
+        "features": [
+          "ย่อยสลายได้ 100%",
+          "ย่อยสลายเป็นปุ๋ย",
+          "กันน้ำกันน้ำมัน",
+          "ทนความร้อน"
+        ]
       },
       "cup": {
         "name": "ถ้วยกาบอ้อย",
         "desc": "8ออนซ์ย่อยสลายเป็นปุ๋ย",
-        "features": ["ย่อยสลายเป็นปุ๋ย", "กันรั่ว", "ฉนวนดี", "ใช้ไมโครเวฟได้"]
+        "features": [
+          "ย่อยสลายเป็นปุ๋ย",
+          "กันรั่ว",
+          "ฉนวนดี",
+          "ใช้ไมโครเวฟได้"
+        ]
       },
       "plate": {
         "name": "จาน 3 ช่อง",
         "desc": "8.86 นิ้ว, สีขาว/ธรรมชาติ",
-        "features": ["3 ช่อง", "ย่อยสลายเป็นปุ๋ย", "ทนทาน", "ใช้ไมโครเวฟได้"]
+        "features": [
+          "3 ช่อง",
+          "ย่อยสลายเป็นปุ๋ย",
+          "ทนทาน",
+          "ใช้ไมโครเวฟได้"
+        ]
       },
       "board": {
         "name": "แผ่นอีโค่",
         "desc": "ความหนากำหนดได้",
-        "features": ["ความแข็งแรงสูง", "กันน้ำ", "รีไซเคิลได้", "กำหนดเองได้"]
+        "features": [
+          "ความแข็งแรงสูง",
+          "กันน้ำ",
+          "รีไซเคิลได้",
+          "กำหนดเองได้"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

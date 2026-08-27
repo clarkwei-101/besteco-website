@@ -2,144 +2,265 @@
   "nav": {
     "about": "关于我们",
     "products": "产品中心",
+    "advantages": "我们的优势",
+    "partners": "合作伙伴",
     "news": "新闻资讯",
     "certificates": "专利证书",
+    "faq": "常见问题",
     "contact": "联系我们"
+  },
+  "lang": {
+    "switch": "语言",
+    "current": "中文"
   },
   "hero": {
     "title": "一起让地球更绿",
     "subtitle": "专注生物基新材料，以竹代塑，助力循环经济",
-    "cta": "了解更多",
-    "watchVideo": "观看视频"
+    "cta": "联系我们",
+    "watchVideo": "观看视频",
+    "badge": "2026 Q3 — 工厂产能预约",
+    "ctaPrimary": "联系我们",
+    "ctaSecondary": "联系我们",
+    "trusted": ["甘蔗渣模塑", "竹纤维制品", "再生纸浆", "秸秆板材", "OEM/ODM"],
+    "stats": {
+      "ip": { "value": "283", "unit": "项", "label": "自主知识产权" },
+      "bio": { "value": "100", "unit": "%", "label": "可降解材料" },
+      "brands": { "value": "140+", "unit": "", "label": "合作伙伴品牌" },
+      "lead": { "value": "6", "unit": "周", "label": "平均交付周期" }
+    }
   },
   "about": {
-    "title": "关于我们",
-    "subtitle": "百市生态产业链（深圳）有限公司",
+    "label": "// 关于我们",
+    "title": "百市生态，\n从田间到工厂的可持续链路",
     "description": "百市生态产业链（深圳）有限公司是一家专注于生物基新材料，农林秸秆资源化利用及废弃纸木品循环再生的高科技产业公司，集环境友好、可持续发展的生物基材料及衍生产品的研发、制造和销售为一体。",
-    "mission": "企业使命",
-    "missionText": "一起让地球更绿",
-    "vision": "企业愿景",
-    "visionText": "成为全球领先的生物基新材料供应商",
-    "strategy": "发展战略",
-    "strategyText": "践行国家「以竹代塑」战略",
+    "pillars": [
+      { "label": "企业使命", "title": "一起让地球更绿" },
+      { "label": "企业愿景", "title": "全球领先的生物基新材料供应商" },
+      { "label": "发展战略", "title": "践行「以竹代塑」国家战略" }
+    ],
+    "factory": {
+      "badge": "Factory",
+      "title": "百城百厂",
+      "tag": "CN · 2026"
+    },
     "features": {
       "title": "核心优势",
-      "tech": "技术领先",
-      "techDesc": "283项自主知识产权",
-      "quality": "品质保证",
-      "qualityDesc": "国家高新技术企业",
-      "green": "绿色环保",
-      "greenDesc": "100%可降解材料",
-      "service": "服务专业",
-      "serviceDesc": "OEM/ODM一站式服务"
+      "items": [
+        { "value": "283", "label": "项自主知识产权", "desc": "技术领先" },
+        { "value": "100%", "label": "可降解材料", "desc": "绿色环保" },
+        { "value": "OEM", "label": "ODM 一站式服务", "desc": "服务专业" },
+        { "value": "高新", "label": "国家高新技术企业", "desc": "品质保证" }
+      ]
     }
   },
   "products": {
-    "title": "产品中心",
-    "subtitle": "纸模塑产品",
-    "description": "采用100%可降解材料制成，符合国际环保标准",
-    "items": {
-      "cupLid": {
-        "name": "三角甘蔗渣杯盖",
-        "desc": "80/90mm规格，100%可降解",
-        "features": ["100%可降解", "可堆肥", "防水防油", "耐高温"]
+    "label": "// 产品中心",
+    "title": "纸模塑产品\n让塑料回到土壤",
+    "description": "采用 100% 可降解材料制成，符合国际环保标准。从杯盖到板材，覆盖餐饮与工业包装场景。",
+    "items": [
+      {
+        "title": "三角甘蔗渣杯盖",
+        "image": 0,
+        "spec": "80 / 90 mm",
+        "desc": "100% 可降解，食品级安全",
+        "tags": ["100% 可降解", "可堆肥", "防水防油", "耐高温"]
       },
-      "cup": {
-        "name": "甘蔗渣杯子",
-        "desc": "8盎司可堆肥甘蔗渣杯子",
-        "features": ["可堆肥", "防渗漏", "保温性好", "可微波加热"]
+      {
+        "title": "甘蔗渣杯子",
+        "image": 1,
+        "spec": "8 oz 可堆肥",
+        "desc": "防渗漏、保温性好，可微波加热",
+        "tags": ["可堆肥", "防渗漏", "保温性好", "可微波"]
       },
-      "plate": {
-        "name": "3格餐盘",
-        "desc": "8.86寸，白/原色可选",
-        "features": ["三格分区", "可堆肥", "坚固耐用", "微波适用"]
+      {
+        "title": "3 格餐盘",
+        "image": 2,
+        "spec": "8.86 寸 · 白/原色",
+        "desc": "三格分区、坚固承重",
+        "tags": ["三格分区", "可堆肥", "坚固耐用", "微波适用"]
       },
-      "board": {
-        "name": "环保板材",
-        "desc": "多种厚度可定制",
-        "features": ["强度高", "防水防潮", "可回收", "支持定制"]
+      {
+        "title": "环保板材",
+        "image": 3,
+        "spec": "多厚度定制",
+        "desc": "强度高、防水防潮、支持定制",
+        "tags": ["强度高", "防水防潮", "可回收", "支持定制"]
       }
-    },
-    "materials": {
-      "title": "材料说明",
-      "bagasse": "甘蔗渣",
-      "bagasseDesc": "甘蔗榨汁后的残渣，资源化利用变废为宝",
-      "bamboo": "竹纤维",
-      "bambooDesc": "快速生长的可再生资源，天然抗菌性能",
-      "recycled": "再生纸浆",
-      "recycledDesc": "废纸回收再利用，减少森林砍伐"
-    },
-    "viewAll": "查看全部产品"
+    ],
+    "materials": [
+      { "title": "甘蔗渣", "desc": "甘蔗榨汁后的残渣，资源化利用变废为宝" },
+      { "title": "竹纤维", "desc": "快速生长的可再生资源，天然抗菌性能" },
+      { "title": "再生纸浆", "desc": "废纸回收再利用，减少森林砍伐" }
+    ],
+    "footerTag": "100% Biodegradable · Compostable · Microwave-safe"
   },
   "advantages": {
-    "title": "我们的优势",
-    "subtitle": "为什么选择我们",
+    "label": "// 我们的优势",
+    "title": "百城百厂，\n就近交付降低碳排",
+    "description": "从原料到成品全链路一体化，覆盖设计、打样、量产到交付的完整闭环。",
+    "items": [
+      { "title": "全链路一体化", "desc": "从原料到成品全部自控", "tags": ["原料", "工艺", "品控", "交付"] },
+      { "title": "材料多样性", "desc": "竹纤维、甘蔗渣、秸秆浆、再生纸浆", "tags": ["竹纤维", "甘蔗渣", "秸秆浆", "再生纸"] },
+      { "title": "百城百厂", "desc": "就近生产交付，降低运输碳排", "tags": ["就近生产", "快速交付", "低碳运输"] },
+      { "title": "OEM/ODM 服务", "desc": "方案评估、打样到批量供货全程陪跑", "tags": ["方案评估", "打样", "量产", "陪跑"] }
+    ]
+  },
+  "partners": {
+    "label": "// 合作伙伴",
+    "title": "携手共创\n绿色未来",
+    "description": "我们与国内外优质供应商、认证机构、行业组织建立了长期稳定的战略合作关系，共同推动生物基新材料产业发展。",
+    "categories": [
+      { "key": "certification", "label": "认证机构" },
+      { "key": "supplier", "label": "原料供应商" },
+      { "key": "association", "label": "行业伙伴" }
+    ],
     "items": {
-      "integration": {
-        "title": "全链路一体化",
-        "desc": "从原料到成品全部自控"
-      },
-      "materials": {
-        "title": "材料多样性",
-        "desc": "竹纤维、甘蔗渣、秸秆浆、再生纸浆"
-      },
-      "network": {
-        "title": "百城百厂",
-        "desc": "就近生产交付，降低运输碳排"
-      },
-      "service": {
-        "title": "OEM/ODM服务",
-        "desc": "方案评估、打样到批量供货全程陪跑"
-      }
+      "certification": [
+        { "name": "FSC 森林管理委员会", "logo": "h11.jpg", "desc": "森林可持续管理认证" },
+        { "name": "BRC 全球食品安全标准", "logo": "h12.jpg", "desc": "食品安全管理体系认证" },
+        { "name": "FDA 美国食品药品管理局", "logo": "h1.jpg", "desc": "食品接触材料认证" },
+        { "name": "SGS 瑞士通用公证行", "logo": "h5.jpg", "desc": "全球检测认证服务" }
+      ],
+      "supplier": [
+        { "name": "中国包装联合会", "logo": "h7.jpg", "desc": "纸浆模塑包装专业委员会" },
+        { "name": "福建龙岩甘蔗产业基地", "logo": "h8.jpg", "desc": "甘蔗渣原料供应" },
+        { "name": "湖南工业大学", "logo": "h9.jpg", "desc": "产学研合作单位" },
+        { "name": "圳品市场运营科技", "logo": "h10.jpg", "desc": "市场运营战略合作" }
+      ],
+      "association": [
+        { "name": "广东省专精特新企业联盟", "logo": "h7.jpg", "desc": "中小企业创新发展平台" },
+        { "name": "深圳市高新企业协会", "logo": "h8.jpg", "desc": "高新技术企业交流合作" },
+        { "name": "光明区科技创新中心", "logo": "h9.jpg", "desc": "区域科技创新载体" },
+        { "name": "香港城市大学 EMBA 校友会", "logo": "h10.jpg", "desc": "高端人才资源对接" }
+      ]
     }
   },
   "news": {
-    "title": "新闻资讯",
-    "subtitle": "了解最新动态",
-    "companyNews": "公司新闻",
-    "industryNews": "行业动态",
-    "readMore": "阅读更多",
-    "viewAll": "查看全部"
+    "label": "// 新闻资讯",
+    "title": "公司新闻与行业资讯",
+    "description": "了解百市生态的最新动态与生物基新材料行业趋势。",
+    "companyTab": "公司新闻",
+    "industryTab": "行业动态",
+    "readMore": "查看详情",
+    "company": [
+      { "date": "2026-01-12", "title": "热烈祝贺百市生态产业链（深圳）有限公司官网上线成功", "excerpt": "百市生态产业链（深圳）有限公司是一家专注于生物基新材料、农林秸秆资源化利用及废弃纸木品循环再生的高科技产业公司，集环境友好、可持续发展的生物基材料及衍生产品的研发、制造和销售为一体，在广州番禹和福建龙岩设立生产基地。" },
+      { "date": "2025-11-13", "title": "中国包联纸塑委走访百市生态产业链（深圳）有限公司", "excerpt": "近日，中国包装联合会纸浆模塑包装专业委员会秘书长黄俊彦、常务副秘书长王卫红、湖南工业大学蒋海云教授、杨励敏老师等一行走访了纸塑委副主任委员单位——百市生态产业链（深圳）有限公司，与公司董事长魏东金等高管进行了深入交流。" },
+      { "date": "2023-12-05", "title": "建造「农业高铁」丨深圳市百事达卓越科技股份有限公司", "excerpt": "深圳市百事达卓越科技股份有限公司于 2005 年成立，工业园坐落在深圳光明新区，占地约 25000 平米，南雄产业基地占地 200 亩、安庆怀宁产业园 200 亩在建。这是一家以「一起让地球更绿」为愿景的国家高新技术企业。" },
+      { "date": "2023-07-06", "title": "圳品工作团队赴百事达调研交流", "excerpt": "7 月 6 日上午，圳品市场运营科技有限公司董事、副总经理英黎明，吉林省人民政府驻深圳办事处副主任冯宇新等一行赴深圳市百事达卓越科技股份有限公司调研交流。" },
+      { "date": "2022-07-27", "title": "从代理商到参编国家标准的国家高新企业", "excerpt": "深圳市光明区官网以「一座正在蝶变的科学新城」为定位。华星光电、星源材质、莱宝高科等高新企业林立。在这片创新沃土上，百市生态从代理商成长为可参编国家标准的高新企业。" },
+      { "date": "2020-03-27", "title": "校友风采 ｜ 魏东金：勇者无畏争上游", "excerpt": "魏东金，香港城市大学工商管理硕士、香港城市大学 EMBA（中文）校友会第二届荣誉主席、深圳市百事达卓越科技股份有限公司董事长，时代风口迎难而上的豪杰。" },
+      { "date": "2017-06-27", "title": "十年砥砺磨一剑 — 深圳市百事达卓越科技股份有限公司", "excerpt": "百事达成立于 2005 年，拥有国家高新企业资质，旗下拥有 8 家子公司。产业涵盖生物基新材料、农产品加工、纸浆模塑、环保餐具等多个领域。" }
+    ],
+    "industry": [
+      { "date": "2026-02-18", "title": "「以竹代塑」政策持续推进，竹纤维应用场景持续扩展", "excerpt": "国家发改委、生态环境部等多部门联合发文，鼓励竹制品替代塑料制品，推动竹纤维在一次性餐具、快递包装等领域的应用。" },
+      { "date": "2025-12-10", "title": "全球禁塑令升级，纸浆模塑包装迎来新机遇", "excerpt": "欧盟 SUP 指令、美国加州 AB 2236 等多地禁塑法规相继落地，全球可降解包装市场预计将以年均 12% 的速度增长。" },
+      { "date": "2025-09-05", "title": "中国生物基新材料市场规模突破 3000 亿元", "excerpt": "据中国生物产业发展报告，2024 年中国生物基新材料市场规模达 3100 亿元，同比增长 18.6%，生物基可降解塑料占比超过 35%。" },
+      { "date": "2025-05-21", "title": "甘蔗渣资源化利用技术取得新突破", "excerpt": "国内首个甘蔗渣纳米纤维素工业化生产线在广西投产，年处理甘蔗渣 5 万吨，可应用于食品包装、医疗敷料等领域。" },
+      { "date": "2024-11-14", "title": "纸浆模塑行业首份团体标准正式发布", "excerpt": "由中国包装联合会牵头制定的《纸浆模塑制品通用技术要求》正式发布，填补了国内纸浆模塑行业标准的空白。" }
+    ]
+  },
+  "certificates": {
+    "label": "// 专利证书",
+    "title": "283 项自主知识产权",
+    "description": "国家高新技术企业，累计获得专利、荣誉、产品认证百余项，覆盖材料、工艺、设备全链条。",
+    "total": "项",
+    "categories": [
+      { "key": "patent", "label": "专利证书" },
+      { "key": "honor", "label": "荣誉证书" },
+      { "key": "product", "label": "产品证书" }
+    ],
+    "items": {
+      "patent": [
+        { "code": "发明专利", "name": "一种甘蔗渣纤维增强生物基复合材料及其制备方法", "img": "h1.jpg" },
+        { "code": "发明专利", "name": "竹纤维/聚乳酸复合可降解材料及其应用", "img": "h2.jpg" },
+        { "code": "实用新型", "name": "一种纸浆模塑成型设备的温控装置", "img": "h3.jpg" },
+        { "code": "实用新型", "name": "一种甘蔗渣浆料脱水成型一体机", "img": "h4.jpg" },
+        { "code": "发明专利", "name": "一种秸秆纤维高强度板材的制备工艺", "img": "h5.jpg" },
+        { "code": "外观设计", "name": "环保可堆肥餐盒（三格）", "img": "h6.jpg" }
+      ],
+      "honor": [
+        { "code": "国家高新", "name": "国家高新技术企业证书", "img": "h7.jpg" },
+        { "code": "省级专精特新", "name": "广东省专精特新中小企业", "img": "h8.jpg" },
+        { "code": "ISO 9001", "name": "质量管理体系认证", "img": "h9.jpg" },
+        { "code": "ISO 14001", "name": "环境管理体系认证", "img": "h10.jpg" },
+        { "code": "FSC", "name": "森林管理委员会认证", "img": "h11.jpg" },
+        { "code": "BRC", "name": "BRC 全球食品安全标准认证", "img": "h12.jpg" }
+      ],
+      "product": [
+        { "code": "FDA", "name": "美国 FDA 食品接触认证", "img": "h1.jpg" },
+        { "code": "LFGB", "name": "德国 LFGB 食品级安全认证", "img": "h2.jpg" },
+        { "code": "OK Compost", "name": "欧盟 OK Compost 可堆肥认证", "img": "h3.jpg" },
+        { "code": "BPI", "name": "北美 BPI 可堆肥认证", "img": "h4.jpg" },
+        { "code": "SGS", "name": "SGS 生物降解测试报告", "img": "h5.jpg" },
+        { "code": "CNAS", "name": "CNAS 实验室检测报告", "img": "h6.jpg" }
+      ]
+    }
   },
   "contact": {
-    "title": "联系我们",
-    "subtitle": "期待与您合作",
+    "label": "// 联系我们",
+    "title": "期待与您合作",
+    "description": "无论产品咨询、合作洽谈还是技术支持，我们都将第一时间为您响应。",
+    "formTitle": "// 在线留言",
     "info": {
-      "contact": "联系人",
       "contactPerson": "李经理",
-      "phone": "手机",
-      "phoneNumber": "19075380186",
-      "email": "邮箱",
-      "emailAddress": "besteco.info@bestinc.com.hk",
-      "address": "地址",
-      "addressText": "广东省深圳市光明区凤凰街道邦凯科技园-4栋A座2301"
+      "phone": "19075380186",
+      "email": "besteco.info@bestinc.com.hk",
+      "address": "广东省深圳市光明区凤凰街道邦凯科技园-4 栋 A 座 2301",
+      "labels": {
+        "contact": "联系人",
+        "phone": "手机",
+        "email": "邮箱",
+        "address": "地址"
+      }
     },
     "form": {
-      "title": "在线留言",
-      "name": "姓名/公司",
+      "name": "姓名 / 公司",
       "phone": "联系电话",
       "email": "电子邮箱",
       "type": "咨询类型",
-      "types": {
-        "product": "产品咨询",
-        "cooperation": "合作洽谈",
-        "support": "技术支持",
-        "other": "其他"
-      },
+      "types": [
+        { "value": "product", "label": "产品咨询" },
+        { "value": "cooperation", "label": "合作洽谈" },
+        { "value": "support", "label": "技术支持" },
+        { "value": "other", "label": "其他" }
+      ],
       "message": "留言内容",
       "submit": "提交留言",
       "success": "提交成功！我们会尽快与您联系。",
+      "error": "发送失败，请直接拨打 19075380186",
+      "sending": "发送中…",
       "placeholder": {
         "name": "请输入您的姓名或公司名称",
         "phone": "请输入您的联系电话",
         "email": "请输入您的电子邮箱",
-        "message": "请输入您想咨询的内容..."
+        "message": "请输入您想咨询的内容……"
       }
-    },
-    "social": {
-      "title": "关注我们",
-      "desc": "获取最新资讯和优惠信息"
     }
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   },
   "footer": {
     "company": "百市生态产业链（深圳）有限公司",

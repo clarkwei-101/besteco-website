@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "三角甘蔗渣杯蓋",
         "desc": "80/90mm規格，100%可降解",
-        "features": ["100%可降解", "可堆肥", "防水防油", "耐高溫"]
+        "features": [
+          "100%可降解",
+          "可堆肥",
+          "防水防油",
+          "耐高溫"
+        ]
       },
       "cup": {
         "name": "甘蔗渣杯子",
         "desc": "8盎司可堆肥甘蔗渣杯子",
-        "features": ["可堆肥", "防滲漏", "保溫性好", "可微波加熱"]
+        "features": [
+          "可堆肥",
+          "防滲漏",
+          "保溫性好",
+          "可微波加熱"
+        ]
       },
       "plate": {
         "name": "3格餐盤",
         "desc": "8.86寸，白/原色可選",
-        "features": ["三格分區", "可堆肥", "堅固耐用", "微波適用"]
+        "features": [
+          "三格分區",
+          "可堆肥",
+          "堅固耐用",
+          "微波適用"
+        ]
       },
       "board": {
         "name": "環保板材",
         "desc": "多種厚度可定制",
-        "features": ["強度高", "防水防潮", "可回收", "支持定制"]
+        "features": [
+          "強度高",
+          "防水防潮",
+          "可回收",
+          "支持定制"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

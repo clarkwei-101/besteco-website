@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "삼각형 바가스 컵 뚜껑",
         "desc": "80/90mm, 100% 생분해성",
-        "features": ["100% 생분해성", "퇴비화 가능", "방수방유", "내열성"]
+        "features": [
+          "100% 생분해성",
+          "퇴비화 가능",
+          "방수방유",
+          "내열성"
+        ]
       },
       "cup": {
         "name": "바가스 컵",
         "desc": "8온스 퇴비화 가능 바가스 컵",
-        "features": ["퇴비화 가능", "누출 방지", "보온성 우수", "전자레인지 사용 가능"]
+        "features": [
+          "퇴비화 가능",
+          "누출 방지",
+          "보온성 우수",
+          "전자레인지 사용 가능"
+        ]
       },
       "plate": {
         "name": "3구 접시",
         "desc": "8.86인치, 흰색/내추럴 선택 가능",
-        "features": ["3구 설계", "퇴비화 가능", "내구성 우수", "전자레인지 사용 가능"]
+        "features": [
+          "3구 설계",
+          "퇴비화 가능",
+          "내구성 우수",
+          "전자레인지 사용 가능"
+        ]
       },
       "board": {
         "name": "친환경 보드",
         "desc": "다양한 두께 커스터마이징 가능",
-        "features": ["높은 강도", "방수방습", "재활용 가능", "커스터마이징 가능"]
+        "features": [
+          "높은 강도",
+          "방수방습",
+          "재활용 가능",
+          "커스터마이징 가능"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }

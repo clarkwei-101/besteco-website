@@ -1,8 +1,9 @@
-export { Navbar } from './Navbar';
-export { Hero } from './Hero';
-export { About } from './About';
-export { Products } from './Products';
-export { Advantages } from './Advantages';
-export { Contact } from './Contact';
-export { Footer } from './Footer';
-export { default as ThreeScene } from './ThreeScene';
+export { default as Hero } from './Hero';
+export { default as About } from './About';
+export { default as Capabilities } from './Capabilities';
+export { default as Advantages } from './Advantages';
+export { default as Contact } from './Contact';
+export { default as FadingVideo } from './FadingVideo';
+export { default as FadingImage } from './FadingImage';
+export { default as BlurText } from './BlurText';
+export { default as LanguageSwitcher } from './LanguageSwitcher';

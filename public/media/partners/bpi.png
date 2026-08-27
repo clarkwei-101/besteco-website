@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html class="fill">
+  <head>
+    <meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  							
+	<title>BPI - BPIWorld</title>
+	<meta name="description" content="Biodegradable Products Institute provides certification services for compostable products. BPI-certified products meet ASTM D6400 or D6868 testing standards to certify they will biodegrade in a managed compost facility." />
+
+	<meta property="fb:app_id" content="">
+	<meta property="og:url" content="https://bpiworld.org/wp-content/uploads/2019/04/BPI-Logo-250.png" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="BPI - BPIWorld" />
+	<meta property="og:image" content="https://storage.googleapis.com/bpiworld-org/transforms/_1200x630_crop_center-center_none/open-graph.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:description" content="Biodegradable Products Institute provides certification services for compostable products. BPI-certified products meet ASTM D6400 or D6868 testing standards to certify they will biodegrade in a managed compost facility." />
+	<meta property="og:site_name" content="BPIWorld" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale:alternate" content="en_US" />
+	
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="" />
+	<meta name="twitter:url" content="https://bpiworld.org/wp-content/uploads/2019/04/BPI-Logo-250.png" />
+	<meta name="twitter:title" content="BPI - BPIWorld" />
+	<meta name="twitter:description" content="Biodegradable Products Institute provides certification services for compostable products. BPI-certified products meet ASTM D6400 or D6868 testing standards to certify they will biodegrade in a managed compost facility." />
+	<meta name="twitter:image" content="https://storage.googleapis.com/bpiworld-org/transforms/_1200x600_crop_center-center_none/open-graph.png" />
+
+	
+	<link rel="home" href="https://bpiworld.org/" />
+	<link rel="canonical" href="https://bpiworld.org/wp-content/uploads/2019/04/BPI-Logo-250.png">
+  <link href="/public/stylesheets/main.css?t=1787817523" rel="stylesheet">
+
+  
+  
+
+ <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T4ZCQMR');</script>
+  <!-- End Google Tag Manager -->
+  
+    </head>
+  <body class="fill">
+        <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4ZCQMR"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+        
+    <section class="not-found-page">
+        <div class="container">
+            <div class="row">
+                <div class="block-8 push-2">
+                    <div class="branding">
+                        <a href="/"><img src="/public/images/horizontal-logo-white.svg" alt="BPIWorld"></a>
+                    </div>
+                    <p>We recently launched a new version of the site and some of the pages from the old site are not live anymore. The good news is that you can find all of that content and more on the new site. Click here to continue to the homepage of the new BPI website.</p>
+                    <p><br/><a href="/" class="btn mint">Go To Homepage</a><br/></p>
+                </div>
+            </div>
+        </div>
+    </section>
+  
+
+        <script type="text/javascript" src="/public/scripts/vendor/jquery-min.js"></script>
+    <script type="text/javascript" src="/public/scripts/main-min.js"></script>
+      </body>
+</html>

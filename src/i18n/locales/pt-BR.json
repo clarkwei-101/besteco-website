@@ -42,22 +42,42 @@
       "cupLid": {
         "name": "Tampa de Copo de Bagaço Triangular",
         "desc": "80/90mm, 100% biodegradável",
-        "features": ["100% Biodegradável", "Compostável", "Impermeável", "Resistente ao Calor"]
+        "features": [
+          "100% Biodegradável",
+          "Compostável",
+          "Impermeável",
+          "Resistente ao Calor"
+        ]
       },
       "cup": {
         "name": "Copo de Bagaço",
         "desc": "8oz compostável",
-        "features": ["Compostável", "Anti-vazamento", "Boa Isolação", "Microondas"]
+        "features": [
+          "Compostável",
+          "Anti-vazamento",
+          "Boa Isolação",
+          "Microondas"
+        ]
       },
       "plate": {
         "name": "Prato de 3 Compartimentos",
         "desc": "8.86 polegadas, branco/natural disponível",
-        "features": ["3 Compartimentos", "Compostável", "Durável", "Microondas"]
+        "features": [
+          "3 Compartimentos",
+          "Compostável",
+          "Durável",
+          "Microondas"
+        ]
       },
       "board": {
         "name": "Placa Ecológica",
         "desc": "Espessura personalizável",
-        "features": ["Alta Resistência", "Impermeável", "Reciclável", "Personalizável"]
+        "features": [
+          "Alta Resistência",
+          "Impermeável",
+          "Reciclável",
+          "Personalizável"
+        ]
       }
     },
     "materials": {
@@ -153,5 +173,30 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "twitter": "Twitter"
+  },
+  "carbon": {
+    "title": "Carbon Footprint Calculator",
+    "subtitle": "Sustainability Tool",
+    "material": "Bio-based Material",
+    "scenario": "Usage Scenario",
+    "quantity": "Quantity",
+    "period": "Time Period",
+    "result": "Carbon Reduction",
+    "savedIn": "CO₂ equivalent saved in",
+    "year": "1 year",
+    "days": " days",
+    "trees": "≈ {trees} trees absorbing CO₂ for 1 year",
+    "learnMore": "Learn More →",
+    "cup": "Disposable Cup Lid",
+    "container": "Takeaway Container",
+    "industrial": "Industrial Packaging",
+    "mat_bagasse": "Sugarcane Bagasse",
+    "mat_bamboo": "Bamboo Fiber",
+    "mat_straw": "Straw Fiber",
+    "mat_recycled": "Recycled Pulp",
+    "period_7": "7 Days",
+    "period_30": "30 Days",
+    "period_90": "90 Days",
+    "period_365": "1 Year"
   }
 }
