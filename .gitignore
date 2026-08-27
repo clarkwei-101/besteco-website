@@ -43,3 +43,7 @@ coverage
 *.tsbuildinfo
 
 .vercel
+
+# Local-only files
+.commit-msg.txt
+
