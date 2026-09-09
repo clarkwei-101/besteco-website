@@ -3,33 +3,25 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight } from './Icons';
 import FadingImage from './FadingImage';
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
 import { SITE } from '@/content';
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
 
 interface CertItem { code: string; name: string; img: string }
 interface Category { key: string; label: string }
 
 const Certificates: React.FC = () => {
   const { t } = useTranslation();
-  const categories = t('certificates.categories', { returnObjects: true }) as Category[];
+  const categories = useTranslationObject<Category[]>('certificates.categories') ?? [];
+  const allItems = useTranslationObject<Record<string, CertItem[]>>('certificates.items') ?? {};
   const [active, setActive] = useState<string>(categories[0]?.key ?? 'patent');
 
-  const items = (t('certificates.items', { returnObjects: true }) as Record<string, CertItem[]>)[active] ?? [];
+  const items = allItems[active] ?? [];
 
-  // Get totals across all categories
-  const allItems = (t('certificates.items', { returnObjects: true }) as Record<string, CertItem[]>);
-  const totalCount = Object.values(allItems).reduce((sum, arr) => sum + (arr?.length ?? 0), 0);
-
-  const categoryDescriptions: Record<string, { icon: string; desc: string }> = {
-    patent: { icon: '✦', desc: '覆盖材料、工艺、设备全链条的自主创新成果' },
-    honor: { icon: '◈', desc: '国家及行业权威机构授予的资质认可' },
-    product: { icon: '◆', desc: '产品符合国际食品安全与环保标准' },
+  const categoryDescriptions: Record<string, { desc: string }> = {
+    patent: { desc: '覆盖材料、工艺、设备全链条的自主创新成果' },
+    honor: { desc: '国家及行业权威机构授予的资质认可' },
+    product: { desc: '产品符合国际食品安全与环保标准' },
   };
 
   return (
@@ -47,20 +39,9 @@ const Certificates: React.FC = () => {
       <div className="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-16 flex flex-col min-h-screen">
         {/* Header */}
         <div className="mb-12">
-          <motion.div
-            {...fadeUp}
-            className="text-sm font-body text-white/80 mb-6 flex items-center gap-3"
-          >
-            <span>{t('certificates.label')}</span>
-            <span className="text-white/40">/</span>
-            <span className="text-white/60">
-              {t('lang.current')} · {totalCount} {t('certificates.total')}
-            </span>
-          </motion.div>
           <motion.h2
             {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.15 }}
-            className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white max-w-4xl"
+            className="display-xl text-white max-w-4xl"
           >
             {t('certificates.title')}
           </motion.h2>
@@ -102,9 +83,6 @@ const Certificates: React.FC = () => {
           transition={{ ...fadeUp.transition, delay: 0.1 }}
           className="liquid-glass rounded-[1.25rem] p-6 mb-8 flex items-center gap-4"
         >
-          <div className="liquid-glass rounded-full w-12 h-12 flex items-center justify-center text-2xl text-white shrink-0">
-            {categoryDescriptions[active]?.icon}
-          </div>
           <div className="flex-1">
             <div className="text-xs text-white/60 font-body tracking-widest uppercase mb-1">
               {categories.find((c) => c.key === active)?.label}
@@ -114,7 +92,7 @@ const Certificates: React.FC = () => {
             </div>
           </div>
           <div className="text-right">
-            <div className="font-heading italic text-4xl md:text-5xl text-white tracking-[-2px] leading-none">
+            <div className="display-num text-white tracking-[-2px]">
               {items.length}
             </div>
             <div className="text-[10px] text-white/60 font-body tracking-widest uppercase mt-1">
@@ -134,7 +112,7 @@ const Certificates: React.FC = () => {
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-white/40 font-heading italic text-base">
+                  <span className="text-white/40 font-display text-base">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span className="text-[10px] text-white/70 font-body tracking-widest uppercase px-2 py-0.5 rounded-full border border-white/20">

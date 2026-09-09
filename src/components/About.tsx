@@ -2,25 +2,20 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import FadingImage from './FadingImage';
 import { ClockIcon, LightbulbIcon, MovieIcon, ImageIcon } from './Icons';
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
 import { SITE } from '@/content';
 
 const PILLAR_ICONS = [ImageIcon, MovieIcon, LightbulbIcon];
 const FEATURE_ICONS = [ClockIcon, LightbulbIcon, MovieIcon, ImageIcon];
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
 
 interface Pillar { label: string; title: string }
 interface FeatureItem { value: string; label: string; desc: string }
 
 const About: React.FC = () => {
   const { t } = useTranslation();
-  const pillars = t('about.pillars', { returnObjects: true }) as Pillar[];
-  const featuresData = t('about.features.items', { returnObjects: true }) as FeatureItem[];
+  const pillars = useTranslationObject<Pillar[]>('about.pillars') ?? [];
+  const featuresData = useTranslationObject<FeatureItem[]>('about.features.items') ?? [];
 
   return (
     <section
@@ -38,16 +33,9 @@ const About: React.FC = () => {
         {/* Split: text + factory image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-16">
           <div className="lg:col-span-7">
-            <motion.div
-              {...fadeUp}
-              className="text-sm font-body text-white/80 mb-6"
-            >
-              {t('about.label')}
-            </motion.div>
             <motion.h2
               {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.15 }}
-              className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white whitespace-pre-line"
+              className="display-xl text-white whitespace-pre-line"
             >
               {t('about.title')}
             </motion.h2>
@@ -79,7 +67,7 @@ const About: React.FC = () => {
                     <div className="text-[10px] text-white/70 font-body tracking-widest uppercase">
                       {t('about.factory.badge')}
                     </div>
-                    <div className="font-heading italic text-2xl text-white tracking-[-1px] mt-1">
+                    <div className="font-display text-2xl text-white tracking-[-0.025em] mt-1 pb-0.5">
                       {t('about.factory.title')}
                     </div>
                   </div>
@@ -111,7 +99,7 @@ const About: React.FC = () => {
                     <Icon size={16} />
                   </div>
                 </div>
-                <h3 className="font-heading italic text-2xl md:text-[1.75rem] tracking-[-1px] leading-tight text-white mt-6">
+                <h3 className="display-md text-white max-w-[40ch]">
                   {p.title}
                 </h3>
               </motion.div>
@@ -136,7 +124,7 @@ const About: React.FC = () => {
               return (
                 <div key={f.label} className="text-left">
                   <Icon size={20} className="text-white/80 mb-3" />
-                  <div className="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none text-white">
+                  <div className="display-num text-white">
                     {f.value}
                   </div>
                   <div className="text-sm text-white font-body font-medium mt-2">

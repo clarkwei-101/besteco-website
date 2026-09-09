@@ -1,21 +1,16 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ImageIcon, MovieIcon, LightbulbIcon, GlobeIcon, ArrowUpRight } from './Icons';
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
 
 const ICONS = [ImageIcon, MovieIcon, LightbulbIcon, GlobeIcon];
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
 
 interface AdvantageItem { title: string; desc: string; tags: string[] }
 
 const Advantages: React.FC = () => {
   const { t } = useTranslation();
-  const items = t('advantages.items', { returnObjects: true }) as AdvantageItem[];
+  const items = useTranslationObject<AdvantageItem[]>('advantages.items') ?? [];
 
   return (
     <section
@@ -33,7 +28,7 @@ const Advantages: React.FC = () => {
           <motion.h2
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.15 }}
-            className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white whitespace-pre-line max-w-4xl"
+            className="display-xl text-white whitespace-pre-line max-w-4xl"
           >
             {t('advantages.title')}
           </motion.h2>
@@ -68,7 +63,7 @@ const Advantages: React.FC = () => {
 
                 <div className="flex-1 mt-6" />
 
-                <h3 className="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none text-white">
+                <h3 className="font-display text-3xl md:text-4xl tracking-[-1px] leading-[1.05] text-white pb-1">
                   {item.title}
                 </h3>
                 <p className="text-sm text-white/85 font-body font-light leading-snug mt-3 max-w-[40ch]">

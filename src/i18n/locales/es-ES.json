@@ -38,80 +38,97 @@
     "title": "Centro de Productos",
     "subtitle": "Productos de Molde de Papel",
     "description": "Fabricados con materiales 100% biodegradables, cumpliendo estándares ambientales internacionales",
-    "items": {
-      "cupLid": {
-        "name": "Tapa de Copa de Bagazo Triangular",
+    "items": [
+      {
+        "title": "Tapa de Copa de Bagazo Triangular",
+        "image": 0,
+        "spec": "",
         "desc": "80/90mm, 100% biodegradable",
-        "features": [
+        "tags": [
           "100% Biodegradable",
           "Compostable",
           "Impermeable",
           "Resistente al Calor"
         ]
       },
-      "cup": {
-        "name": "Copa de Bagazo",
+      {
+        "title": "Copa de Bagazo",
+        "image": 0,
+        "spec": "",
         "desc": "8oz compostable",
-        "features": [
+        "tags": [
           "Compostable",
           "Antifugas",
           "Buen Aislamiento",
           "Apto para Microondas"
         ]
       },
-      "plate": {
-        "name": "Plato de 3 Compartimentos",
+      {
+        "title": "Plato de 3 Compartimentos",
+        "image": 0,
+        "spec": "",
         "desc": "8.86 pulgadas, blanco/natural disponible",
-        "features": [
+        "tags": [
           "3 Compartimentos",
           "Compostable",
           "Durable",
           "Apto para Microondas"
         ]
       },
-      "board": {
-        "name": "Tablero Ecológico",
+      {
+        "title": "Tablero Ecológico",
+        "image": 0,
+        "spec": "",
         "desc": "Grosor personalizable",
-        "features": [
+        "tags": [
           "Alta Resistencia",
           "Impermeable",
           "Reciclable",
           "Personalizable"
         ]
       }
-    },
-    "materials": {
-      "title": "Información de Materiales",
-      "bagasse": "Bagazo",
-      "bagasseDesc": "Residuo después de extraer jugo de caña de azúcar",
-      "bamboo": "Fibra de Bambú",
-      "bambooDesc": "Recurso renovable de crecimiento rápido",
-      "recycled": "Pulpa Reciclada",
-      "recycledDesc": "Reciclaje de papel para reducir deforestación"
-    },
+    ],
+    "materials": [
+      {
+        "title": "Bagazo",
+        "desc": "Residuo después de extraer jugo de caña de azúcar"
+      },
+      {
+        "title": "Fibra de Bambú",
+        "desc": "Recurso renovable de crecimiento rápido"
+      },
+      {
+        "title": "Pulpa Reciclada",
+        "desc": "Reciclaje de papel para reducir deforestación"
+      }
+    ],
     "viewAll": "Ver Todos los Productos"
   },
   "advantages": {
     "title": "Nuestras Ventajas",
     "subtitle": "Por Qué Elegirnos",
-    "items": {
-      "integration": {
+    "items": [
+      {
         "title": "Integración de Cadena Completa",
-        "desc": "Control propio de materias primas a productos terminados"
+        "desc": "Control propio de materias primas a productos terminados",
+        "tags": []
       },
-      "materials": {
+      {
         "title": "Diversidad de Materiales",
-        "desc": "Fibra de bambú, bagazo, pulpa de paja, pulpa de papel reciclado"
+        "desc": "Fibra de bambú, bagazo, pulpa de paja, pulpa de papel reciclado",
+        "tags": []
       },
-      "network": {
+      {
         "title": "100 Ciudades 100 Fábricas",
-        "desc": "Producción y entrega local, reduciendo carbono de transporte"
+        "desc": "Producción y entrega local, reduciendo carbono de transporte",
+        "tags": []
       },
-      "service": {
+      {
         "title": "Servicio OEM/ODM",
-        "desc": "Servicio completo desde evaluación hasta producción en masa"
+        "desc": "Servicio completo desde evaluación hasta producción en masa",
+        "tags": []
       }
-    }
+    ]
   },
   "news": {
     "title": "Noticias",
@@ -140,12 +157,24 @@
       "phone": "Teléfono",
       "email": "Correo Electrónico",
       "type": "Tipo de Consulta",
-      "types": {
-        "product": "Consulta de Producto",
-        "cooperation": "Cooperación Comercial",
-        "support": "Soporte Técnico",
-        "other": "Otro"
-      },
+      "types": [
+        {
+          "value": "product",
+          "label": "Consulta de Producto"
+        },
+        {
+          "value": "cooperation",
+          "label": "Cooperación Comercial"
+        },
+        {
+          "value": "support",
+          "label": "Soporte Técnico"
+        },
+        {
+          "value": "other",
+          "label": "Otro"
+        }
+      ],
       "message": "Mensaje",
       "submit": "Enviar",
       "success": "¡Enviado con éxito! Le contactaremos pronto.",

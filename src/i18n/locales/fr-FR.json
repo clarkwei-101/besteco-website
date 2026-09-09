@@ -38,80 +38,97 @@
     "title": "Centre de Produits",
     "subtitle": "Produits Moulés en Papier",
     "description": "Fabriqués à partir de matériaux 100% biodégradables, conformes aux normes environnementales internationales",
-    "items": {
-      "cupLid": {
-        "name": "Couvercle de Tasse en Bagasse Triangulaire",
+    "items": [
+      {
+        "title": "Couvercle de Tasse en Bagasse Triangulaire",
+        "image": 0,
+        "spec": "",
         "desc": "80/90mm, 100% biodégradable",
-        "features": [
+        "tags": [
           "100% Biodégradable",
           "Compostable",
           "Imperméable",
           "Résistant à la Chaleur"
         ]
       },
-      "cup": {
-        "name": "Tasse en Bagasse",
+      {
+        "title": "Tasse en Bagasse",
+        "image": 0,
+        "spec": "",
         "desc": "8oz compostable",
-        "features": [
+        "tags": [
           "Compostable",
           "Anti-fuites",
           "Bonne Isolation",
           "Micro-ondes"
         ]
       },
-      "plate": {
-        "name": "Assiette à 3 Compartiments",
+      {
+        "title": "Assiette à 3 Compartiments",
+        "image": 0,
+        "spec": "",
         "desc": "8.86 pouces, blanc/naturel disponible",
-        "features": [
+        "tags": [
           "3 Compartiments",
           "Compostable",
           "Durable",
           "Micro-ondes"
         ]
       },
-      "board": {
-        "name": "Panneau Écologique",
+      {
+        "title": "Panneau Écologique",
+        "image": 0,
+        "spec": "",
         "desc": "Épaisseur personnalisable",
-        "features": [
+        "tags": [
           "Haute Résistance",
           "Imperméable",
           "Recyclable",
           "Personnalisable"
         ]
       }
-    },
-    "materials": {
-      "title": "Informations sur les Matériaux",
-      "bagasse": "Bagasse",
-      "bagasseDesc": "Résidu après extraction du jus de canne à sucre",
-      "bamboo": "Fibre de Bambou",
-      "bambooDesc": "Ressource renouvelable à croissance rapide",
-      "recycled": "Pâte Recyclée",
-      "recycledDesc": "Recyclage du papier pour réduire la déforestation"
-    },
+    ],
+    "materials": [
+      {
+        "title": "Bagasse",
+        "desc": "Résidu après extraction du jus de canne à sucre"
+      },
+      {
+        "title": "Fibre de Bambou",
+        "desc": "Ressource renouvelable à croissance rapide"
+      },
+      {
+        "title": "Pâte Recyclée",
+        "desc": "Recyclage du papier pour réduire la déforestation"
+      }
+    ],
     "viewAll": "Voir Tous les Produits"
   },
   "advantages": {
     "title": "Nos Avantages",
     "subtitle": "Pourquoi Nous Choisir",
-    "items": {
-      "integration": {
+    "items": [
+      {
         "title": "Intégration de Chaîne Complète",
-        "desc": "Contrôle autonome des matières premières aux produits finis"
+        "desc": "Contrôle autonome des matières premières aux produits finis",
+        "tags": []
       },
-      "materials": {
+      {
         "title": "Diversité des Matériaux",
-        "desc": "Fibre de bambou, bagasse, pulpe de paille, pulpe de papier recyclé"
+        "desc": "Fibre de bambou, bagasse, pulpe de paille, pulpe de papier recyclé",
+        "tags": []
       },
-      "network": {
+      {
         "title": "100 Villes 100 Usines",
-        "desc": "Production et livraison locales, réduisant le carbone de transport"
+        "desc": "Production et livraison locales, réduisant le carbone de transport",
+        "tags": []
       },
-      "service": {
+      {
         "title": "Service OEM/ODM",
-        "desc": "Service complet de l'évaluation à la production de masse"
+        "desc": "Service complet de l'évaluation à la production de masse",
+        "tags": []
       }
-    }
+    ]
   },
   "news": {
     "title": "Actualités",
@@ -140,12 +157,24 @@
       "phone": "Téléphone",
       "email": "Email",
       "type": "Type de Demande",
-      "types": {
-        "product": "Demande de Produit",
-        "cooperation": "Coopération Commerciale",
-        "support": "Support Technique",
-        "other": "Autre"
-      },
+      "types": [
+        {
+          "value": "product",
+          "label": "Demande de Produit"
+        },
+        {
+          "value": "cooperation",
+          "label": "Coopération Commerciale"
+        },
+        {
+          "value": "support",
+          "label": "Support Technique"
+        },
+        {
+          "value": "other",
+          "label": "Autre"
+        }
+      ],
       "message": "Message",
       "submit": "Envoyer",
       "success": "Envoyé avec succès! Nous vous contacterons bientôt.",

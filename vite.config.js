@@ -14,6 +14,17 @@ export default defineConfig({
     },
     build: {
         outDir: 'dist',
-        sourcemap: true,
+        sourcemap: false,
+        // Split heavy vendor libraries into their own chunks so the initial
+        // bundle stays small and the browser can cache them across deploys.
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    'react-vendor': ['react', 'react-dom'],
+                    'i18n': ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
+                    'motion': ['framer-motion'],
+                },
+            },
+        },
     },
 });

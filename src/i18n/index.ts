@@ -2,41 +2,12 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
+// Default-locale is bundled with the main chunk so the first paint
+// is never blocked by a network round-trip. Other locales are split
+// into separate chunks and loaded only when the user picks them.
 import zhCN from './locales/zh-CN.json';
-import zhTW from './locales/zh-TW.json';
-import enUS from './locales/en-US.json';
-import jaJP from './locales/ja-JP.json';
-import koKR from './locales/ko-KR.json';
-import esES from './locales/es-ES.json';
-import frFR from './locales/fr-FR.json';
-import deDE from './locales/de-DE.json';
-import ptBR from './locales/pt-BR.json';
-import ruRU from './locales/ru-RU.json';
-import arSA from './locales/ar-SA.json';
-import hiIN from './locales/hi-IN.json';
-import thTH from './locales/th-TH.json';
-import viVN from './locales/vi-VN.json';
-import idID from './locales/id-ID.json';
 
-const resources = {
-  'zh-CN': { translation: zhCN },
-  'zh-TW': { translation: zhTW },
-  'en-US': { translation: enUS },
-  'ja-JP': { translation: jaJP },
-  'ko-KR': { translation: koKR },
-  'es-ES': { translation: esES },
-  'fr-FR': { translation: frFR },
-  'de-DE': { translation: deDE },
-  'pt-BR': { translation: ptBR },
-  'ru-RU': { translation: ruRU },
-  'ar-SA': { translation: arSA },
-  'hi-IN': { translation: hiIN },
-  'th-TH': { translation: thTH },
-  'vi-VN': { translation: viVN },
-  'id-ID': { translation: idID },
-};
-
-export const languages = [
+const languages = [
   { code: 'zh-CN', name: '简体中文', nativeName: '简体中文', flag: '🇨🇳', dir: 'ltr' },
   { code: 'zh-TW', name: '繁體中文', nativeName: '繁體中文', flag: '🇭🇰', dir: 'ltr' },
   { code: 'en-US', name: 'English', nativeName: 'English', flag: '🇺🇸', dir: 'ltr' },
@@ -52,7 +23,33 @@ export const languages = [
   { code: 'th-TH', name: 'Thai', nativeName: 'ไทย', flag: '🇹🇭', dir: 'ltr' },
   { code: 'vi-VN', name: 'Vietnamese', nativeName: 'Tiếng Việt', flag: '🇻🇳', dir: 'ltr' },
   { code: 'id-ID', name: 'Indonesian', nativeName: 'Bahasa Indonesia', flag: '🇮🇩', dir: 'ltr' },
-];
+] as const;
+
+export { languages };
+
+export type LanguageCode = (typeof languages)[number]['code'];
+
+// Map locale code → dynamic import (split into separate chunks).
+const lazyLocales: Partial<Record<LanguageCode, () => Promise<{ default: Record<string, unknown> }>>> = {
+  'zh-TW': () => import('./locales/zh-TW.json'),
+  'en-US': () => import('./locales/en-US.json'),
+  'ja-JP': () => import('./locales/ja-JP.json'),
+  'ko-KR': () => import('./locales/ko-KR.json'),
+  'es-ES': () => import('./locales/es-ES.json'),
+  'fr-FR': () => import('./locales/fr-FR.json'),
+  'de-DE': () => import('./locales/de-DE.json'),
+  'pt-BR': () => import('./locales/pt-BR.json'),
+  'ru-RU': () => import('./locales/ru-RU.json'),
+  'ar-SA': () => import('./locales/ar-SA.json'),
+  'hi-IN': () => import('./locales/hi-IN.json'),
+  'th-TH': () => import('./locales/th-TH.json'),
+  'vi-VN': () => import('./locales/vi-VN.json'),
+  'id-ID': () => import('./locales/id-ID.json'),
+};
+
+const resources = {
+  'zh-CN': { translation: zhCN },
+};
 
 i18n
   .use(LanguageDetector)
@@ -60,7 +57,7 @@ i18n
   .init({
     resources,
     fallbackLng: 'zh-CN',
-    supportedLngs: languages.map(l => l.code),
+    supportedLngs: languages.map((l) => l.code),
     interpolation: {
       escapeValue: false,
     },
@@ -70,29 +67,53 @@ i18n
     },
   });
 
-const originalT = i18n.t.bind(i18n);
-i18n.t = function(key: string, options?: any) {
-  if (
-    key.endsWith('pillars') ||
-    key.endsWith('features.items') ||
-    key.endsWith('items') ||
-    key.endsWith('types') ||
-    key.endsWith('trusted') ||
-    key.endsWith('materials') ||
-    key.endsWith('stats') ||
-    key.endsWith('categories') ||
-    key.endsWith('items.patent') ||
-    key.endsWith('items.honor') ||
-    key.endsWith('items.product') ||
-    key.endsWith('items.certification') ||
-    key.endsWith('items.supplier') ||
-    key.endsWith('items.association') ||
-    key.endsWith('company') ||
-    key.endsWith('industry')
-  ) {
-    return originalT(key, { ...options, returnObjects: true } as any);
+/**
+ * Dynamically load a locale chunk and register it with i18next.
+ * Concurrent calls for the same locale share the same Promise so we
+ * never load the same chunk twice.
+ */
+const inFlight = new Map<LanguageCode, Promise<void>>();
+
+export const loadLocale = async (code: LanguageCode): Promise<void> => {
+  if (i18n.hasResourceBundle(code, 'translation')) return;
+  const loader = lazyLocales[code];
+  if (!loader) return;
+  const pending = inFlight.get(code);
+  if (pending) return pending;
+  const p = loader()
+    .then((mod) => {
+      i18n.addResourceBundle(code, 'translation', mod.default, true, true);
+    })
+    .catch((err) => {
+      console.warn(`[i18n] Failed to load locale "${code}":`, err);
+    })
+    .finally(() => {
+      inFlight.delete(code);
+    });
+  inFlight.set(code, p);
+  return p;
+};
+
+// Prefetch the locale the detector picked so we don't show fallback strings
+// for users whose browser language is one of the lazy ones.
+const detected = i18n.language;
+if (detected && detected !== 'zh-CN' && lazyLocales[detected as LanguageCode]) {
+  void loadLocale(detected as LanguageCode);
+}
+
+// Wrap changeLanguage to preload the chunk before switching.
+type ChangeLanguageCallback = (err: unknown, t: unknown) => void;
+const originalChange = i18n.changeLanguage.bind(i18n);
+i18n.changeLanguage = (async (lng?: string, callback?: ChangeLanguageCallback) => {
+  if (lng && lng !== 'zh-CN' && lazyLocales[lng as LanguageCode]) {
+    await loadLocale(lng as LanguageCode);
   }
-  return originalT(key, options);
-} as any;
+  return originalChange(lng, callback as never);
+}) as typeof i18n.changeLanguage;
+
+// Note: previously we monkey-patched `i18n.t` to auto-add `returnObjects: true`
+// for keys with object suffixes. That broke legitimate string-typed keys and
+// masked type errors. Components that need objects should use the dedicated
+// `useTranslationObject` hook which does it explicitly.
 
 export default i18n;

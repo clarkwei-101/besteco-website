@@ -31,7 +31,7 @@ const BlurText: React.FC<BlurTextProps> = ({ text, className = '' }) => {
     <div
       ref={ref}
       className={className}
-      style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: '0.1em' }}
+      style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'inherit', rowGap: '0.1em' }}
     >
       {words.map((word, i) => (
         <motion.span

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { LeafIcon, XIcon } from './Icons';
+import { useBodyScrollLock } from '@/hooks';
 
 interface MaterialOption {
   key: 'bagasse' | 'bamboo' | 'straw' | 'recycled';
@@ -33,6 +35,8 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [days, setDays] = useState(30);
   const [quantity, setQuantity] = useState(SCENARIOS[0].plastic);
 
+  useBodyScrollLock(true);
+
   const factor = MATERIALS[material].factor;
   const co2 = factor * quantity * days;
 
@@ -47,7 +51,7 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[var(--z-toast)] flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
@@ -65,7 +69,7 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             <div className="text-[10px] text-white/50 font-body tracking-widest uppercase">
               {t('carbon.subtitle')}
             </div>
-            <h2 id="carbon-calc-title" className="font-heading italic text-2xl text-white tracking-[-1px]">
+            <h2 id="carbon-calc-title" className="font-display text-2xl text-white tracking-[-0.025em]">
               {t('carbon.title')}
             </h2>
           </div>
@@ -73,9 +77,9 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             type="button"
             onClick={onClose}
             aria-label={t('carbon.subtitle')}
-            className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-white transition-colors text-lg"
+            className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-white transition-colors"
           >
-            ✕
+            <XIcon size={16} />
           </button>
         </div>
 
@@ -187,7 +191,7 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               {t('carbon.result')}
             </div>
             <div className="text-center">
-              <div className="font-heading italic text-4xl text-white tracking-[-2px]">
+              <div className="display-num text-white tracking-[-2px]">
                 {formatKg(co2)}
               </div>
               <div className="text-xs text-white/50 font-body mt-1">
@@ -195,7 +199,7 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </div>
             </div>
             <div className="mt-4 flex items-center justify-center gap-2 bg-black/20 rounded-xl py-2.5">
-              <span className="text-lg" aria-hidden="true">🌱</span>
+              <span className="text-lg" aria-hidden="true"><LeafIcon size={18} /></span>
               <span className="text-sm text-[#6dbd6d] font-body font-medium">
                 {t('carbon.trees', { trees })}
               </span>

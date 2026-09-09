@@ -1,13 +1,8 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
 
 interface PartnerItem { name: string; logo: string; desc: string }
 interface PartnerCategory { key: string; label: string }
@@ -76,23 +71,23 @@ const LogoDisplay: React.FC<LogoDisplayProps> = ({ partner, index }) => {
 
 const Partners: React.FC = () => {
   const { t } = useTranslation();
-  const categories = t('partners.categories', { returnObjects: true }) as PartnerCategory[];
+  const categories = useTranslationObject<PartnerCategory[]>('partners.categories') ?? [];
+  const allItems = useTranslationObject<Record<string, PartnerItem[]>>('partners.items') ?? {};
   const [active, setActive] = useState<string>(categories[0]?.key ?? 'certification');
 
-  const allItems = (t('partners.items', { returnObjects: true }) as Record<string, PartnerItem[]>);
   const items = allItems[active] ?? [];
 
-  const categoryDescriptions: Record<string, { icon: string; desc: string }> = {
-    certification: { icon: '✦', desc: '国际权威认证机构，确保产品符合全球最高安全与环保标准' },
-    supplier: { icon: '◈', desc: '优质原料供应商，保障原材料的稳定性、可追溯性与可持续性' },
-    association: { icon: '◆', desc: '行业协会与学术机构，推动技术创新与产业协同发展' },
+  const categoryDescriptions: Record<string, { desc: string }> = {
+    certification: { desc: '国际权威认证机构，确保产品符合全球最高安全与环保标准' },
+    supplier: { desc: '优质原料供应商，保障原材料的稳定性、可追溯性与可持续性' },
+    association: { desc: '行业协会与学术机构，推动技术创新与产业协同发展' },
   };
 
-  const categoryCounts: Record<string, number> = {
+  const categoryCounts = useMemo<Record<string, number>>(() => ({
     certification: allItems.certification?.length ?? 0,
     supplier: allItems.supplier?.length ?? 0,
     association: allItems.association?.length ?? 0,
-  };
+  }), [allItems]);
 
   return (
     <section
@@ -103,16 +98,9 @@ const Partners: React.FC = () => {
         {/* Header */}
         <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <motion.div
-              {...fadeUp}
-              className="text-sm font-body text-white/80 mb-6"
-            >
-              {t('partners.label')}
-            </motion.div>
             <motion.h2
               {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.15 }}
-              className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white whitespace-pre-line"
+              className="display-xl text-white whitespace-pre-line"
             >
               {t('partners.title')}
             </motion.h2>
@@ -155,9 +143,6 @@ const Partners: React.FC = () => {
           transition={{ ...fadeUp.transition, delay: 0.1 }}
           className="liquid-glass rounded-[1.25rem] p-5 mb-6 flex items-center gap-4"
         >
-          <div className="liquid-glass rounded-full w-11 h-11 flex items-center justify-center text-xl text-white shrink-0">
-            {categoryDescriptions[active]?.icon}
-          </div>
           <div className="flex-1">
             <div className="text-xs text-white/60 font-body tracking-widest uppercase mb-1">
               {categories.find((c) => c.key === active)?.label}
@@ -167,7 +152,7 @@ const Partners: React.FC = () => {
             </div>
           </div>
           <div className="text-right hidden sm:block">
-            <div className="font-heading italic text-3xl text-white tracking-[-1px] leading-none">
+            <div className="display-num text-white tracking-[-1px]">
               {categoryCounts[active]}
             </div>
             <div className="text-[10px] text-white/60 font-body tracking-widest uppercase mt-0.5">

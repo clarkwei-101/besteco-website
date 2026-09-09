@@ -38,80 +38,97 @@
     "title": "產品中心",
     "subtitle": "紙模塑產品",
     "description": "採用100%可降解材料製成，符合國際環保標準",
-    "items": {
-      "cupLid": {
-        "name": "三角甘蔗渣杯蓋",
+    "items": [
+      {
+        "title": "三角甘蔗渣杯蓋",
+        "image": 0,
+        "spec": "",
         "desc": "80/90mm規格，100%可降解",
-        "features": [
+        "tags": [
           "100%可降解",
           "可堆肥",
           "防水防油",
           "耐高溫"
         ]
       },
-      "cup": {
-        "name": "甘蔗渣杯子",
+      {
+        "title": "甘蔗渣杯子",
+        "image": 0,
+        "spec": "",
         "desc": "8盎司可堆肥甘蔗渣杯子",
-        "features": [
+        "tags": [
           "可堆肥",
           "防滲漏",
           "保溫性好",
           "可微波加熱"
         ]
       },
-      "plate": {
-        "name": "3格餐盤",
+      {
+        "title": "3格餐盤",
+        "image": 0,
+        "spec": "",
         "desc": "8.86寸，白/原色可選",
-        "features": [
+        "tags": [
           "三格分區",
           "可堆肥",
           "堅固耐用",
           "微波適用"
         ]
       },
-      "board": {
-        "name": "環保板材",
+      {
+        "title": "環保板材",
+        "image": 0,
+        "spec": "",
         "desc": "多種厚度可定制",
-        "features": [
+        "tags": [
           "強度高",
           "防水防潮",
           "可回收",
           "支持定制"
         ]
       }
-    },
-    "materials": {
-      "title": "材料說明",
-      "bagasse": "甘蔗渣",
-      "bagasseDesc": "甘蔗榨汁後的殘渣，資源化利用變廢為寶",
-      "bamboo": "竹纖維",
-      "bambooDesc": "快速生長的可再生資源，天然抗菌性能",
-      "recycled": "再生紙漿",
-      "recycledDesc": "廢紙回收再利用，減少森林砍伐"
-    },
+    ],
+    "materials": [
+      {
+        "title": "甘蔗渣",
+        "desc": "甘蔗榨汁後的殘渣，資源化利用變廢為寶"
+      },
+      {
+        "title": "竹纖維",
+        "desc": "快速生長的可再生資源，天然抗菌性能"
+      },
+      {
+        "title": "再生紙漿",
+        "desc": "廢紙回收再利用，減少森林砍伐"
+      }
+    ],
     "viewAll": "查看全部產品"
   },
   "advantages": {
     "title": "我們的優勢",
     "subtitle": "為什麼選擇我們",
-    "items": {
-      "integration": {
+    "items": [
+      {
         "title": "全鏈路一體化",
-        "desc": "從原料到成品全部自控"
+        "desc": "從原料到成品全部自控",
+        "tags": []
       },
-      "materials": {
+      {
         "title": "材料多樣性",
-        "desc": "竹纖維、甘蔗渣、秸稈漿、再生紙漿"
+        "desc": "竹纖維、甘蔗渣、秸稈漿、再生紙漿",
+        "tags": []
       },
-      "network": {
+      {
         "title": "百城百廠",
-        "desc": "就近生產交付，降低運輸碳排"
+        "desc": "就近生產交付，降低運輸碳排",
+        "tags": []
       },
-      "service": {
+      {
         "title": "OEM/ODM服務",
-        "desc": "方案評估、打樣到批量供貨全程陪跑"
+        "desc": "方案評估、打樣到批量供貨全程陪跑",
+        "tags": []
       }
-    }
+    ]
   },
   "news": {
     "title": "新聞資訊",
@@ -140,12 +157,24 @@
       "phone": "聯繫電話",
       "email": "電子郵箱",
       "type": "咨詢類型",
-      "types": {
-        "product": "產品咨詢",
-        "cooperation": "合作洽談",
-        "support": "技術支持",
-        "other": "其他"
-      },
+      "types": [
+        {
+          "value": "product",
+          "label": "產品咨詢"
+        },
+        {
+          "value": "cooperation",
+          "label": "合作洽談"
+        },
+        {
+          "value": "support",
+          "label": "技術支持"
+        },
+        {
+          "value": "other",
+          "label": "其他"
+        }
+      ],
       "message": "留言內容",
       "submit": "提交留言",
       "success": "提交成功！我們會盡快與您聯繫。",

@@ -2,13 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight, QuoteIcon } from './Icons';
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
 
 interface NewsItem { date: string; title: string; excerpt: string }
 
@@ -16,8 +11,8 @@ const News: React.FC = () => {
   const { t } = useTranslation();
   const [tab, setTab] = useState<'company' | 'industry'>('company');
 
-  const company = t('news.company', { returnObjects: true }) as NewsItem[];
-  const industry = t('news.industry', { returnObjects: true }) as NewsItem[];
+  const company = useTranslationObject<NewsItem[]>('news.company') ?? [];
+  const industry = useTranslationObject<NewsItem[]>('news.industry') ?? [];
   const items = tab === 'company' ? company : industry;
 
   return (
@@ -38,7 +33,7 @@ const News: React.FC = () => {
             <motion.h2
               {...fadeUp}
               transition={{ ...fadeUp.transition, delay: 0.15 }}
-              className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white max-w-3xl"
+              className="display-xl text-white whitespace-pre-line max-w-3xl"
             >
               {t('news.title')}
             </motion.h2>
@@ -99,7 +94,7 @@ const News: React.FC = () => {
               </div>
               <div className="flex-1">
                 <QuoteIcon size={28} className="text-white/40 mb-4" />
-                <h3 className="font-heading italic text-3xl md:text-4xl lg:text-5xl tracking-[-1px] leading-[0.95] text-white max-w-3xl">
+                <h3 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-[-1px] leading-[1.05] text-white max-w-3xl pb-1">
                   {items[0]?.title}
                 </h3>
                 <p className="mt-5 text-sm md:text-base text-white/85 font-body font-light leading-relaxed max-w-2xl">
@@ -133,7 +128,7 @@ const News: React.FC = () => {
                       className="text-white/40 group-hover:text-white transition-colors"
                     />
                   </div>
-                  <h4 className="font-heading italic text-xl md:text-2xl tracking-[-0.5px] leading-tight text-white">
+                  <h4 className="font-display text-xl md:text-2xl tracking-[-0.5px] leading-tight text-white pb-0.5">
                     {n.title}
                   </h4>
                   <p className="text-xs md:text-sm text-white/75 font-body font-light leading-snug mt-2 line-clamp-3">

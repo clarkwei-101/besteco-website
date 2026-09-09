@@ -2,27 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================================
+   Design tokens
+   - Tinted off-black instead of pure #000 (anti-slop audit)
+   - Single accent (--accent) instead of two-color gradient
+   - Z-index scale replaces arbitrary 9999 values
+   - Focus ring token for accessibility
+   ========================================================================= */
+:root {
+  --accent: #6dbd6d;
+  --accent-soft: rgba(109, 189, 109, 0.18);
+  --accent-hue-shadow: rgba(109, 189, 109, 0.15);
+  --focus-ring: rgba(109, 189, 109, 0.55);
+
+  --shadow-tint: rgba(2, 8, 4, 0.55);
+
+  /* Z-index scale (small + intentional) */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-dropdown: 50;
+  --z-modal: 80;
+  --z-toast: 100;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  background: #000;
+html,
+body {
+  background: #0a0a0a;
   color: #fff;
   font-family: 'Barlow', sans-serif;
   overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+}
+
+/* Display headlines should balance gracefully across lines */
+h1, h2, h3, .font-heading {
+  text-wrap: balance;
+}
+
+/* Body paragraphs cap at ~65ch for readability */
+p, li {
+  max-width: 65ch;
+}
+
+/* Visible, branded focus ring for keyboard users */
+:where(a, button, [role='button'], input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* When Lenis is active it sets html.lenis, html.lenis-smooth etc.
+   Override the native smooth scrolling so Lenis owns the gesture. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 /* CSS Variables for Light/Dark Theme */
 :root,
 html[data-theme='dark'] {
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.65);
   --glass-bg: rgba(255, 255, 255, 0.04);
@@ -38,13 +98,102 @@ html[data-theme='light'] {
   --glass-border: rgba(0, 0, 0, 0.08);
 }
 
+/* -----------------------------------------------------------------------------
+   Typography scale
+   - .font-display : Cabinet Grotesk sans, weight-driven hierarchy (no italic)
+   - .font-body    : Barlow grotesque (unchanged)
+   - .font-mono    : JetBrains Mono for numbers / spec sheets
+   The old .font-heading class is preserved as an alias for backward compatibility
+   but now maps to the sans display family instead of the banned italic serif.
+   ----------------------------------------------------------------------------- */
+.font-display,
 .font-heading {
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 .font-body {
   font-family: 'Barlow', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Descender clearance — applied to any display headline.
+   Without it, letters like g/y/p clip at tight leading. */
+.headline-safe {
+  line-height: 1.05;
+  padding-bottom: 0.08em;
+}
+
+/* Section-label: small uppercase tracking label, sans (NOT italic lowercase).
+   Per taste-skill §4.7 — max 1 eyebrow per 3 sections; use sparingly. */
+.section-label {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme='light'] .section-label {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* Display hierarchy tokens — weight + tracking, no italic */
+.display-xl {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw + 1rem, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  padding-bottom: 0.06em;
+}
+
+.display-lg {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.5vw + 0.5rem, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  padding-bottom: 0.06em;
+}
+
+.display-md {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.8vw + 0.5rem, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  padding-bottom: 0.05em;
+}
+
+.display-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle global grain — kills flat-design sterility without being noisy.
+   pointer-events: none so it never blocks interaction. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 /* Liquid Glass - Subtle (Dark mode) */
@@ -120,7 +269,7 @@ html[data-theme='dark'] .liquid-glass-strong {
   backdrop-filter: blur(50px);
   -webkit-backdrop-filter: blur(50px);
   box-shadow:
-    4px 4px 4px rgba(0, 0, 0, 0.05),
+    4px 4px 12px var(--shadow-tint),
     inset 0 1px 1px rgba(255, 255, 255, 0.15);
   position: relative;
   overflow: hidden;
@@ -184,6 +333,133 @@ html[data-theme='light'] .liquid-glass-strong::before {
 ::selection {
   background: rgba(255, 255, 255, 0.2);
   color: #fff;
+}
+
+/* ---------- Section labels (sans uppercase, tracked) ----------
+   Defined in the typography block above. Kept here for theme-variant override. */
+html[data-theme='light'] .section-label {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Navigation surface ---------- */
+.nav-glass {
+  background: rgba(10, 10, 14, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='light'] .nav-glass {
+  background: rgba(248, 246, 241, 0.7);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Dropdown / menu card surface ---------- */
+.glass-card {
+  background: rgba(20, 20, 28, 0.85);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px var(--shadow-tint), 0 0 0 1px rgba(109, 189, 109, 0.04);
+}
+
+html[data-theme='light'] .glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Language selector button ---------- */
+.lang-selector {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.lang-selector:hover,
+.lang-selector:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.lang-selector .chev {
+  transition: transform 200ms ease;
+}
+
+.lang-selector[aria-expanded='true'] .chev {
+  transform: rotate(180deg);
+}
+
+html[data-theme='light'] .lang-selector {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #1a1a1a;
+}
+
+/* ---------- Liquid CTA button (used by Navbar "Contact" link) ---------- */
+.btn-liquid {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.btn-liquid:hover,
+.btn-liquid:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+html[data-theme='light'] .btn-liquid {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+}
+
+html[data-theme='light'] .btn-liquid:hover {
+  background: #000;
+  border-color: #000;
+}
+
+/* ---------- Dropdown / menu entrance animation ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 180ms ease-out both;
+  transform-origin: top right;
 }
 
 /* Respect users who prefer reduced motion */

@@ -38,80 +38,97 @@
     "title": "Produktzentrum",
     "subtitle": "Papiergeformte Produkte",
     "description": "Hergestellt aus 100% biologisch abbaubaren Materialien, entspricht internationalen Umweltstandards",
-    "items": {
-      "cupLid": {
-        "name": "Triangularer Bagasse Becherdeckel",
+    "items": [
+      {
+        "title": "Triangularer Bagasse Becherdeckel",
+        "image": 0,
+        "spec": "",
         "desc": "80/90mm, 100% biologisch abbaubar",
-        "features": [
+        "tags": [
           "100% Biologisch Abbaubar",
           "Kompostierbar",
           "Wasser- & Ölabweisend",
           "Hitzebeständig"
         ]
       },
-      "cup": {
-        "name": "Bagasse Becher",
+      {
+        "title": "Bagasse Becher",
+        "image": 0,
+        "spec": "",
         "desc": "8oz kompostierbar",
-        "features": [
+        "tags": [
           "Kompostierbar",
           "Auslaufsicher",
           "Gute Isolierung",
           "Mikrowellen Geeignet"
         ]
       },
-      "plate": {
-        "name": "3-Fach Teller",
+      {
+        "title": "3-Fach Teller",
+        "image": 0,
+        "spec": "",
         "desc": "8.86 Zoll, weiß/natur verfügbar",
-        "features": [
+        "tags": [
           "3-Fach",
           "Kompostierbar",
           "Langlebig",
           "Mikrowellen Geeignet"
         ]
       },
-      "board": {
-        "name": "Öko-Board",
+      {
+        "title": "Öko-Board",
+        "image": 0,
+        "spec": "",
         "desc": "Anpassbare Dicke",
-        "features": [
+        "tags": [
           "Hohe Festigkeit",
           "Wasserfest",
           "Recycelbar",
           "Anpassbar"
         ]
       }
-    },
-    "materials": {
-      "title": "Materialinformationen",
-      "bagasse": "Bagasse",
-      "bagasseDesc": "Rückstand nach Zuckerrohrsaftextraktion",
-      "bamboo": "Bambusfaser",
-      "bambooDesc": "Schnell wachsende erneuerbare Ressource",
-      "recycled": "Recycling-Zellstoff",
-      "recycledDesc": "Papier-Recycling zur Reduzierung von Abholzung"
-    },
+    ],
+    "materials": [
+      {
+        "title": "Bagasse",
+        "desc": "Rückstand nach Zuckerrohrsaftextraktion"
+      },
+      {
+        "title": "Bambusfaser",
+        "desc": "Schnell wachsende erneuerbare Ressource"
+      },
+      {
+        "title": "Recycling-Zellstoff",
+        "desc": "Papier-Recycling zur Reduzierung von Abholzung"
+      }
+    ],
     "viewAll": "Alle Produkte Ansehen"
   },
   "advantages": {
     "title": "Unsere Vorteile",
     "subtitle": "Warum Uns Wählen",
-    "items": {
-      "integration": {
+    "items": [
+      {
         "title": "Vollkettenteilung",
-        "desc": "Eigene Kontrolle von Rohstoffen bis Fertigprodukten"
+        "desc": "Eigene Kontrolle von Rohstoffen bis Fertigprodukten",
+        "tags": []
       },
-      "materials": {
+      {
         "title": "Materialvielfalt",
-        "desc": "Bambusfaser, Bagasse, Strohzellstoff, Recyclingpapierzellstoff"
+        "desc": "Bambusfaser, Bagasse, Strohzellstoff, Recyclingpapierzellstoff",
+        "tags": []
       },
-      "network": {
+      {
         "title": "100 Städte 100 Fabriken",
-        "desc": "Lokale Produktion und Lieferung, reduziert Transportkohlenstoff"
+        "desc": "Lokale Produktion und Lieferung, reduziert Transportkohlenstoff",
+        "tags": []
       },
-      "service": {
+      {
         "title": "OEM/ODM Service",
-        "desc": "Vollservice von Bewertung bis Massenproduktion"
+        "desc": "Vollservice von Bewertung bis Massenproduktion",
+        "tags": []
       }
-    }
+    ]
   },
   "news": {
     "title": "Nachrichten",
@@ -140,12 +157,24 @@
       "phone": "Telefonnummer",
       "email": "E-Mail",
       "type": "Anfrageart",
-      "types": {
-        "product": "Produktanfrage",
-        "cooperation": "Geschäftszusammenarbeit",
-        "support": "Technischer Support",
-        "other": "Andere"
-      },
+      "types": [
+        {
+          "value": "product",
+          "label": "Produktanfrage"
+        },
+        {
+          "value": "cooperation",
+          "label": "Geschäftszusammenarbeit"
+        },
+        {
+          "value": "support",
+          "label": "Technischer Support"
+        },
+        {
+          "value": "other",
+          "label": "Andere"
+        }
+      ],
       "message": "Nachricht",
       "submit": "Absenden",
       "success": "Erfolgreich gesendet! Wir kontaktieren Sie bald.",

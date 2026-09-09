@@ -1,3 +1,7 @@
+/** Shared hero video URL — used by both the Hero and Contact sections. */
+export const HERO_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4';
+
 export const SITE = {
   brand: {
     name: '百市生态',

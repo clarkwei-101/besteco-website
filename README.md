@@ -8,11 +8,10 @@
 
 - **前端框架**: React 18 + TypeScript + Vite
 - **样式**: Tailwind CSS + 自定义 CSS 效果
-- **动画**: GSAP + Three.js
-- **3D效果**: @react-three/fiber + @react-three/drei
+- **动画**: Framer Motion
 - **平滑滚动**: Lenis
-- **多语言**: i18next (支持15种语言)
-- **动画库**: Framer Motion
+- **多语言**: i18next (支持15种语言，按需懒加载)
+- **SEO**: react-helmet-async
 
 ## 目录结构
 
@@ -23,18 +22,22 @@ besteco-website/
 │   │   ├── Navbar.tsx       # 导航栏
 │   │   ├── Hero.tsx         # 首屏区域
 │   │   ├── About.tsx        # 关于我们
-│   │   ├── Products.tsx     # 产品中心
-│   │   ├── Advantages.tsx    # 核心优势
+│   │   ├── Capabilities.tsx # 产品中心
+│   │   ├── Advantages.tsx   # 核心优势
+│   │   ├── Partners.tsx     # 合作伙伴
+│   │   ├── News.tsx         # 新闻资讯
+│   │   ├── CaseStudies.tsx  # 案例研究
+│   │   ├── Certificates.tsx # 专利证书
+│   │   ├── FAQ.tsx          # 常见问题
 │   │   ├── Contact.tsx      # 联系方式
 │   │   ├── Footer.tsx       # 页脚
-│   │   └── ThreeScene.tsx   # Three.js 3D 场景
+│   │   ├── LiveChat.tsx     # 在线聊天
+│   │   └── SeoMeta.tsx      # SEO 元信息
 │   ├── hooks/          # 自定义 Hooks
 │   ├── i18n/           # 多语言配置
-│   │   └── locales/    # 语言文件
-│   │       ├── zh-CN.json   # 简体中文
-│   │       ├── zh-TW.json   # 繁体中文
-│   │       ├── en-US.json   # 英语
-│   │       └── ...          # 其他语言
+│   │   └── locales/    # 语言文件 (zh-CN 内联，其余懒加载)
+│   ├── lib/            # 共享工具 (motion presets)
+│   ├── context/        # React Context (主题)
 │   └── App.tsx         # 主应用
 ├── public/             # 静态资源
 ├── STAGING_RULES.md    # 测试服工作流规则
@@ -113,8 +116,7 @@ npm run preview
 - 悬浮高亮效果
 
 ### 动态效果
-- Three.js 3D 粒子背景
-- GSAP 滚动动画
+- Framer Motion 滚动入场动画
 - 悬浮 3D 变换效果
 - 液态流动 blob 背景
 
@@ -126,10 +128,10 @@ npm run preview
 ## 项目状态
 
 - [x] 项目结构搭建
-- [x] 多语言支持 (15种语言)
+- [x] 多语言支持 (15种语言，按需懒加载)
 - [x] 液态玻璃 UI 框架
-- [x] GSAP 动画集成
-- [x] Three.js 3D 场景
+- [x] Framer Motion 动画集成
+- [x] Lenis 平滑滚动
 - [x] 响应式设计
 - [x] 测试服工作流
 - [ ] 实际部署

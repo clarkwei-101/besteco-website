@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useBodyScrollLock } from '@/hooks';
+import { ChatBubbleIcon, XIcon, CheckIcon } from './Icons';
 
 interface ChatMessage { role: 'user' | 'bot'; text: string; time: string }
 
@@ -26,6 +28,8 @@ const LiveChat: React.FC = () => {
   const [email, setEmail] = useState('');
   const [emailSent, setEmailSent] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useBodyScrollLock(open);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -66,11 +70,11 @@ const LiveChat: React.FC = () => {
       {/* Chat button */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-[90] w-14 h-14 bg-white text-black rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-105 transition-transform"
+        className="fixed bottom-6 right-6 z-[var(--z-modal)] w-14 h-14 bg-white text-black rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-105 transition-transform"
         title="Live Chat"
         style={{ display: open ? 'none' : 'flex' }}
       >
-        💬
+        <ChatBubbleIcon size={24} />
       </button>
 
       {/* Chat panel */}
@@ -80,20 +84,22 @@ const LiveChat: React.FC = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-[90] w-80 sm:w-96 bg-[#0d0d0d] border border-white/10 rounded-3xl shadow-2xl flex flex-col overflow-hidden"
+            className="fixed bottom-6 right-6 z-[var(--z-modal)] w-80 sm:w-96 bg-[#0d0d0d] border border-white/10 rounded-3xl shadow-2xl flex flex-col overflow-hidden"
             style={{ maxHeight: '80vh' }}
           >
             {/* Header */}
             <div className="bg-white text-black px-5 py-4 flex items-center justify-between shrink-0">
               <div>
-                <div className="font-body font-medium text-sm">💬 BestEco Live</div>
+                <div className="font-body font-medium text-sm flex items-center gap-2">
+                  BestEco Live
+                </div>
                 <div className="text-[10px] text-black/50 font-body">besteco.info@bestinc.com.hk</div>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-black/60 hover:text-black transition-colors"
               >
-                ✕
+                <XIcon size={14} />
               </button>
             </div>
 
@@ -158,8 +164,9 @@ const LiveChat: React.FC = () => {
               </div>
             )}
             {emailSent && (
-              <div className="px-4 pb-4 shrink-0 text-center text-[10px] text-green-400 font-body">
-                ✓ {isEn ? 'Email sent! We\'ll be in touch soon.' : '已发送，我们会尽快联系您！'}
+              <div className="px-4 pb-4 shrink-0 text-center text-[10px] text-[#6dbd6d] font-body flex items-center justify-center gap-1.5">
+                <CheckIcon size={12} />
+                {isEn ? 'Email sent! We\'ll be in touch soon.' : '已发送，我们会尽快联系您！'}
               </div>
             )}
           </motion.div>

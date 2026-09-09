@@ -38,80 +38,97 @@
     "title": "Pusat Produk",
     "subtitle": "Produk Cetakan Kertas",
     "description": "Terbuat dari bahan 100% terbiodegradasi, memenuhi standar lingkungan internasional",
-    "items": {
-      "cupLid": {
-        "name": "Tutup Gelas Ampas Tebu Segitiga",
+    "items": [
+      {
+        "title": "Tutup Gelas Ampas Tebu Segitiga",
+        "image": 0,
+        "spec": "",
         "desc": "80/90mm, 100% terbiodegradasi",
-        "features": [
+        "tags": [
           "100% Terbiodegradasi",
           "Dapat Dikompos",
           "Tahan Air & Minyak",
           "Tahan Panas"
         ]
       },
-      "cup": {
-        "name": "Gelas Ampas Tebu",
+      {
+        "title": "Gelas Ampas Tebu",
+        "image": 0,
+        "spec": "",
         "desc": "8oz dapat dikompos",
-        "features": [
+        "tags": [
           "Dapat Dikompos",
           "Anti Bocor",
           "Isolasi Baik",
           "Aman Microwave"
         ]
       },
-      "plate": {
-        "name": "Piring 3 Kompartemen",
+      {
+        "title": "Piring 3 Kompartemen",
+        "image": 0,
+        "spec": "",
         "desc": "8.86 inci, putih/natural tersedia",
-        "features": [
+        "tags": [
           "3 Kompartemen",
           "Dapat Dikompos",
           "Tahan Lama",
           "Aman Microwave"
         ]
       },
-      "board": {
-        "name": "Papan Ekologis",
+      {
+        "title": "Papan Ekologis",
+        "image": 0,
+        "spec": "",
         "desc": "Ketebalan dapat disesuaikan",
-        "features": [
+        "tags": [
           "Kekuatan Tinggi",
           "Tahan Air",
           "Dapat Didaur Ulang",
           "Dapat Disesuaikan"
         ]
       }
-    },
-    "materials": {
-      "title": "Informasi Bahan",
-      "bagasse": "Amplas Tebu",
-      "bagasseDesc": "Sisa setelah ekstraksi jus tebu",
-      "bamboo": "Serat Bambu",
-      "bambooDesc": "Sumber daya terbarukan yang tumbuh cepat",
-      "recycled": "Pulp Daur Ulang",
-      "recycledDesc": "Daur ulang kertas untuk mengurangi deforestasi"
-    },
+    ],
+    "materials": [
+      {
+        "title": "Amplas Tebu",
+        "desc": "Sisa setelah ekstraksi jus tebu"
+      },
+      {
+        "title": "Serat Bambu",
+        "desc": "Sumber daya terbarukan yang tumbuh cepat"
+      },
+      {
+        "title": "Pulp Daur Ulang",
+        "desc": "Daur ulang kertas untuk mengurangi deforestasi"
+      }
+    ],
     "viewAll": "Lihat Semua Produk"
   },
   "advantages": {
     "title": "Keunggulan Kami",
     "subtitle": "Mengapa Memilih Kami",
-    "items": {
-      "integration": {
+    "items": [
+      {
         "title": "Integrasi Rantai Penuh",
-        "desc": "Kontrol mandiri dari bahan baku hingga produk jadi"
+        "desc": "Kontrol mandiri dari bahan baku hingga produk jadi",
+        "tags": []
       },
-      "materials": {
+      {
         "title": "Keragaman Bahan",
-        "desc": "Serat bambu, amplas tebu, pulp jerami, pulp kertas daur ulang"
+        "desc": "Serat bambu, amplas tebu, pulp jerami, pulp kertas daur ulang",
+        "tags": []
       },
-      "network": {
+      {
         "title": "100 Kota 100 Pabrik",
-        "desc": "Produksi dan pengiriman lokal, mengurangi karbon transportasi"
+        "desc": "Produksi dan pengiriman lokal, mengurangi karbon transportasi",
+        "tags": []
       },
-      "service": {
+      {
         "title": "Layanan OEM/ODM",
-        "desc": "Layanan lengkap dari evaluasi hingga produksi massal"
+        "desc": "Layanan lengkap dari evaluasi hingga produksi massal",
+        "tags": []
       }
-    }
+    ]
   },
   "news": {
     "title": "Berita",
@@ -140,12 +157,24 @@
       "phone": "Nomor Telepon",
       "email": "Email",
       "type": "Jenis Permintaan",
-      "types": {
-        "product": "Permintaan Produk",
-        "cooperation": "Kerja Sama Bisnis",
-        "support": "Dukungan Teknis",
-        "other": "Lainnya"
-      },
+      "types": [
+        {
+          "value": "product",
+          "label": "Permintaan Produk"
+        },
+        {
+          "value": "cooperation",
+          "label": "Kerja Sama Bisnis"
+        },
+        {
+          "value": "support",
+          "label": "Dukungan Teknis"
+        },
+        {
+          "value": "other",
+          "label": "Lainnya"
+        }
+      ],
       "message": "Pesan",
       "submit": "Kirim",
       "success": "Berhasil dikirim! Kami akan segera menghubungi Anda.",

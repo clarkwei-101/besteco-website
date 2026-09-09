@@ -1,14 +1,9 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight } from './Icons';
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
 import { SITE } from '@/content';
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
 
 interface ProductItem { title: string; spec: string; desc: string; tags: string[] }
 interface MaterialItem { title: string; desc: string }
@@ -59,7 +54,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         <ArrowUpRight size={16} className="text-white/60 group-hover:text-white transition-colors" />
       </div>
 
-      <h3 className="font-heading italic text-2xl md:text-[1.75rem] tracking-[-1px] leading-tight text-white">
+      <h3 className="font-display text-2xl md:text-[1.75rem] tracking-[-1px] leading-tight text-white">
         {title}
       </h3>
 
@@ -83,8 +78,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
 const Capabilities: React.FC = () => {
   const { t } = useTranslation();
-  const items = t('products.items', { returnObjects: true }) as ProductItem[];
-  const materials = t('products.materials', { returnObjects: true }) as MaterialItem[];
+  const items = useTranslationObject<ProductItem[]>('products.items') ?? [];
+  const materials = useTranslationObject<MaterialItem[]>('products.materials') ?? [];
 
   return (
     <section
@@ -94,16 +89,9 @@ const Capabilities: React.FC = () => {
       <div className="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-16 flex flex-col min-h-screen">
         <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <motion.div
-              {...fadeUp}
-              className="text-sm font-body text-white/80 mb-6"
-            >
-              {t('products.label')}
-            </motion.div>
             <motion.h2
               {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.15 }}
-              className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white whitespace-pre-line max-w-3xl"
+              className="display-xl text-white whitespace-pre-line max-w-3xl"
             >
               {t('products.title')}
             </motion.h2>
@@ -150,7 +138,7 @@ const Capabilities: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
             {materials.map((m) => (
               <div key={m.title} className="text-left">
-                <div className="font-heading italic text-2xl tracking-[-1px] text-white">
+                <div className="font-display text-2xl tracking-[-1px] text-white">
                   {m.title}
                 </div>
                 <div className="text-xs text-white/80 font-body font-light mt-1.5 leading-snug">

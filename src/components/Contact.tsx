@@ -1,19 +1,11 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import FadingVideo from './FadingVideo';
 import { ArrowUpRight } from './Icons';
-import { SITE } from '@/content';
-
-const HERO_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4';
-
-const fadeUp = {
-  initial: { filter: 'blur(10px)', opacity: 0, y: 20 },
-  whileInView: { filter: 'blur(0px)', opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.8, ease: 'easeOut' as const },
-};
+import { fadeUp } from '@/lib/motion';
+import { useTranslationObject } from '@/hooks';
+import { SITE, HERO_VIDEO } from '@/content';
 
 interface InquiryType { value: string; label: string }
 
@@ -27,7 +19,17 @@ interface FormState {
 
 const Contact: React.FC = () => {
   const { t } = useTranslation();
-  const types = t('contact.form.types', { returnObjects: true }) as InquiryType[];
+  const rawTypes = useTranslationObject<unknown>('contact.form.types') ?? [];
+  const types = useMemo<InquiryType[]>(() => {
+    if (Array.isArray(rawTypes)) return rawTypes as InquiryType[];
+    if (rawTypes && typeof rawTypes === 'object') {
+      return Object.entries(rawTypes as Record<string, string>).map(([value, label]) => ({
+        value,
+        label,
+      }));
+    }
+    return [];
+  }, [rawTypes]);
 
   const [form, setForm] = useState<FormState>({
     name: '',
@@ -88,7 +90,7 @@ const Contact: React.FC = () => {
           <motion.h2
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.15 }}
-            className="font-heading italic text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-3px] text-white max-w-3xl"
+            className="display-xl text-white max-w-3xl"
           >
             {t('contact.title')}
           </motion.h2>
@@ -125,7 +127,7 @@ const Contact: React.FC = () => {
               </div>
               <a
                 href={`tel:${SITE.contact.info.phone}`}
-                className="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none text-white hover:text-white/80 transition-colors"
+                className="display-num text-white hover:text-white/80 transition-colors"
               >
                 {SITE.contact.info.phone}
               </a>
@@ -286,7 +288,7 @@ const Contact: React.FC = () => {
         >
           <div className="liquid-glass rounded-[1.25rem] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-              <div className="font-heading italic text-2xl md:text-3xl tracking-[-1px] text-white">
+              <div className="font-display text-2xl md:text-3xl tracking-[-1px] text-white">
                 {t('footer.company')}
               </div>
               <div className="text-xs text-white/70 font-body font-light mt-1">

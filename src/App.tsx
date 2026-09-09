@@ -14,22 +14,34 @@ import LiveChat from '@/components/LiveChat';
 import SeoMeta from '@/components/SeoMeta';
 import AppErrorBoundary from './AppErrorBoundary';
 
+const SkipLink: React.FC = () => (
+  <a
+    href="#main"
+    className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[var(--z-toast)] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-black"
+  >
+    Skip to main content
+  </a>
+);
+
 const App: React.FC = () => {
   return (
     <AppErrorBoundary>
       <SeoMeta />
+      <SkipLink />
       <Navbar />
-      <div id="top" className="bg-black text-white">
-        <Hero />
-        <About />
-        <Capabilities />
-        <Advantages />
-        <Partners />
-        <News />
-        <CaseStudies />
-        <Certificates />
-        <FAQ />
-        <Contact />
+      <div className="bg-black text-white">
+        <main id="main">
+          <Hero />
+          <About />
+          <Capabilities />
+          <Advantages />
+          <Partners />
+          <News />
+          <CaseStudies />
+          <Certificates />
+          <FAQ />
+          <Contact />
+        </main>
         <Footer />
         <LiveChat />
       </div>

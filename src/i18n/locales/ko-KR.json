@@ -38,80 +38,97 @@
     "title": "제품 센터",
     "subtitle": "지관형 제품",
     "description": "100% 생분해성 소재로 제작, 국제 환경 표준 충족",
-    "items": {
-      "cupLid": {
-        "name": "삼각형 바가스 컵 뚜껑",
+    "items": [
+      {
+        "title": "삼각형 바가스 컵 뚜껑",
+        "image": 0,
+        "spec": "",
         "desc": "80/90mm, 100% 생분해성",
-        "features": [
+        "tags": [
           "100% 생분해성",
           "퇴비화 가능",
           "방수방유",
           "내열성"
         ]
       },
-      "cup": {
-        "name": "바가스 컵",
+      {
+        "title": "바가스 컵",
+        "image": 0,
+        "spec": "",
         "desc": "8온스 퇴비화 가능 바가스 컵",
-        "features": [
+        "tags": [
           "퇴비화 가능",
           "누출 방지",
           "보온성 우수",
           "전자레인지 사용 가능"
         ]
       },
-      "plate": {
-        "name": "3구 접시",
+      {
+        "title": "3구 접시",
+        "image": 0,
+        "spec": "",
         "desc": "8.86인치, 흰색/내추럴 선택 가능",
-        "features": [
+        "tags": [
           "3구 설계",
           "퇴비화 가능",
           "내구성 우수",
           "전자레인지 사용 가능"
         ]
       },
-      "board": {
-        "name": "친환경 보드",
+      {
+        "title": "친환경 보드",
+        "image": 0,
+        "spec": "",
         "desc": "다양한 두께 커스터마이징 가능",
-        "features": [
+        "tags": [
           "높은 강도",
           "방수방습",
           "재활용 가능",
           "커스터마이징 가능"
         ]
       }
-    },
-    "materials": {
-      "title": "소재 정보",
-      "bagasse": "바가스",
-      "bagasseDesc": "사탕수수를 착즙한 후의 잔渣, 자원화하여废物에서 가치를 창출",
-      "bamboo": "대나무 섬유",
-      "bambooDesc": "빠르게 성장하는 재생 가능 자원으로 천연 항균 특성 보유",
-      "recycled": "재활용 펄프",
-      "recycledDesc": "폐지 재활용으로 산림 벌채 감소"
-    },
+    ],
+    "materials": [
+      {
+        "title": "바가스",
+        "desc": "사탕수수를 착즙한 후의 잔渣, 자원화하여废物에서 가치를 창출"
+      },
+      {
+        "title": "대나무 섬유",
+        "desc": "빠르게 성장하는 재생 가능 자원으로 천연 항균 특성 보유"
+      },
+      {
+        "title": "재활용 펄프",
+        "desc": "폐지 재활용으로 산림 벌채 감소"
+      }
+    ],
     "viewAll": "모든 제품 보기"
   },
   "advantages": {
     "title": "우리의 우위",
     "subtitle": "왜 우리를 선택하는가",
-    "items": {
-      "integration": {
+    "items": [
+      {
         "title": "풀체인 통합",
-        "desc": "원자재에서 완제품까지 전 과정 자사 관리"
+        "desc": "원자재에서 완제품까지 전 과정 자사 관리",
+        "tags": []
       },
-      "materials": {
+      {
         "title": "소재 다양성",
-        "desc": "대나무 섬유, 바가스, straw 펄프, 재활용지 펄프"
+        "desc": "대나무 섬유, 바가스, straw 펄프, 재활용지 펄프",
+        "tags": []
       },
-      "network": {
+      {
         "title": "100개 도시 100개 공장",
-        "desc": "지역 생산 및 배송, 운송 탄소 배출 감소"
+        "desc": "지역 생산 및 배송, 운송 탄소 배출 감소",
+        "tags": []
       },
-      "service": {
+      {
         "title": "OEM/ODM 서비스",
-        "desc": "평가에서 샘플, 양산까지 전 과정 지원"
+        "desc": "평가에서 샘플, 양산까지 전 과정 지원",
+        "tags": []
       }
-    }
+    ]
   },
   "news": {
     "title": "뉴스",
@@ -140,12 +157,24 @@
       "phone": "전화번호",
       "email": "이메일",
       "type": "문의 유형",
-      "types": {
-        "product": "제품 문의",
-        "cooperation": "비즈니스 협력",
-        "support": "기술 지원",
-        "other": "기타"
-      },
+      "types": [
+        {
+          "value": "product",
+          "label": "제품 문의"
+        },
+        {
+          "value": "cooperation",
+          "label": "비즈니스 협력"
+        },
+        {
+          "value": "support",
+          "label": "기술 지원"
+        },
+        {
+          "value": "other",
+          "label": "기타"
+        }
+      ],
       "message": "메시지",
       "submit": "제출",
       "success": "제출 완료! 곧 연락드리겠습니다.",
