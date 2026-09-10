@@ -666,17 +666,20 @@
     "title": "283 项自主知识产权",
     "description": "国家高新技术企业，累计获得专利、荣誉、产品认证百余项，覆盖材料、工艺、设备全链条。",
     "total": "项",
-    "categories": {
-      "0": {
-        "label": "專利證書"
+    "categories": [
+      {
+        "label": "專利證書",
+        "key": "patent"
       },
-      "1": {
-        "label": "榮譽證書"
+      {
+        "label": "榮譽證書",
+        "key": "honor"
       },
-      "2": {
-        "label": "產品證書"
+      {
+        "label": "產品證書",
+        "key": "product"
       }
-    },
+    ],
     "items": {
       "patent": [
         {
