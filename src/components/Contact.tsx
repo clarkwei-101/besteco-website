@@ -204,6 +204,17 @@ const Contact: React.FC = () => {
                 >
                   {SITE.contact.info.email}
                 </a>
+                {SITE.contact.info.secondEmail && (
+                  <>
+                    <br />
+                    <a
+                      href={`mailto:${SITE.contact.info.secondEmail}`}
+                      className="text-base md:text-lg text-forest-950 font-body hover:text-sage-700 transition-colors break-all"
+                    >
+                      {SITE.contact.info.secondEmail}
+                    </a>
+                  </>
+                )}
               </div>
               <div className="py-5 border-b border-forest-800/15">
                 <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-1">

@@ -26,7 +26,7 @@ const navItems = [
 const LANGUAGE_GROUPS: { label: string; codes: string[] }[] = [
   {
     label: '中文',
-    codes: ['zh-CN', 'zh-TW'],
+    codes: ['zh-CN', 'zh-HK'],
   },
   {
     label: 'English',

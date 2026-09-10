@@ -254,11 +254,11 @@
         "spec": "10 in"
       },
       {
-        "label": "Burger Box",
+        "label": "Takeout Lock Box",
         "spec": "Burger"
       },
       {
-        "label": "8.86\" 3-Compartment Plate",
+        "label": "Chinese Soup Spoon",
         "spec": "3-grid"
       },
       {
@@ -768,7 +768,7 @@
     "formTitle": "// Leave a Message",
     "replyWindow": "Reply window: under 48 hours, working days.",
     "info": {
-      "contactPerson": "Mr. Li",
+      "contactPerson": "Sales Mrs Li",
       "phone": "19075380186",
       "email": "besteco.info@bestinc.com.hk",
       "address": "Unit 2301, Block A, Bldg 4, Bangkai Tech Park, Fenghuang St., Guangming District, Shenzhen, Guangdong, China",

@@ -80,6 +80,14 @@ export const Footer: React.FC = () => {
                   {SITE.contact.info.email}
                 </a>
               </li>
+              {SITE.contact.info.secondEmail && (
+                <li className="flex items-start gap-3">
+                  <MailIcon size={16} className="shrink-0 mt-0.5 text-sage-500" />
+                  <a href={`mailto:${SITE.contact.info.secondEmail}`} className="break-all hover:text-sage-400 transition-colors">
+                    {SITE.contact.info.secondEmail}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <PinIcon size={16} className="shrink-0 mt-0.5 text-sage-500" />
                 <span className="leading-snug">{t('contact.info.address')}</span>

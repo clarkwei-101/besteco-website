@@ -146,6 +146,7 @@ export const SITE = {
     info: {
       phone: '19075380186',
       email: 'besteco.info@bestinc.com.hk',
+      secondEmail: 'lena.li@bestinc.com.hk',
     },
   },
   socialLinks: [

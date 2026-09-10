@@ -7,7 +7,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 // uncompressed size of all 15 locales is ~494 KB (~148 KB gzipped), which
 // is an acceptable trade-off for instant, reliable language switching.
 import zhCN from './locales/zh-CN.json';
-import zhTW from './locales/zh-TW.json';
+import zhHK from './locales/zh-HK.json';
 import enUS from './locales/en-US.json';
 import jaJP from './locales/ja-JP.json';
 import koKR from './locales/ko-KR.json';
@@ -24,7 +24,7 @@ import idID from './locales/id-ID.json';
 
 export const languages = [
   { code: 'zh-CN', name: '简体中文', nativeName: '简体中文', flag: '🇨🇳', dir: 'ltr' },
-  { code: 'zh-TW', name: '繁體中文', nativeName: '繁體中文', flag: '🇭🇰', dir: 'ltr' },
+  { code: 'zh-HK', name: '繁體中文', nativeName: '繁體中文', flag: '🇭🇰', dir: 'ltr' },
   { code: 'en-US', name: 'English',    nativeName: 'English',    flag: '🇺🇸', dir: 'ltr' },
   { code: 'ja-JP', name: 'Japanese',   nativeName: '日本語',     flag: '🇯🇵', dir: 'ltr' },
   { code: 'ko-KR', name: 'Korean',     nativeName: '한국어',     flag: '🇰🇷', dir: 'ltr' },
@@ -44,7 +44,7 @@ export type LanguageCode = (typeof languages)[number]['code'];
 
 const resources = {
   'zh-CN': { translation: zhCN },
-  'zh-TW': { translation: zhTW },
+  'zh-HK': { translation: zhHK },
   'en-US': { translation: enUS },
   'ja-JP': { translation: jaJP },
   'ko-KR': { translation: koKR },

@@ -254,11 +254,11 @@
         "spec": "10 in"
       },
       {
-        "label": "汉堡盒",
+        "label": "外卖锁盒",
         "spec": "Burger"
       },
       {
-        "label": "8.86 寸 3 格餐盘",
+        "label": "中华勺",
         "spec": "3-grid"
       },
       {
@@ -768,7 +768,7 @@
     "formTitle": "// 在线留言",
     "replyWindow": "响应时间：48 小时内（工作日）",
     "info": {
-      "contactPerson": "李经理",
+      "contactPerson": "销售李经理（Mrs）",
       "phone": "19075380186",
       "email": "besteco.info@bestinc.com.hk",
       "address": "广东省深圳市光明区凤凰街道邦凯科技园-4 栋 A 座 2301",

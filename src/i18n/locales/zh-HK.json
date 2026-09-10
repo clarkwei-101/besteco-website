@@ -250,11 +250,11 @@
         "spec": "10 in"
       },
       {
-        "label": "漢堡盒",
+        "label": "外賣鎖盒",
         "spec": "Burger"
       },
       {
-        "label": "8.86 寸 3 格餐盤",
+        "label": "中華勺",
         "spec": "3-grid"
       },
       {
@@ -377,7 +377,7 @@
   "contact": {
     "title": "聯繫我們",
     "info": {
-      "contactPerson": "李經理",
+      "contactPerson": "銷售李經理（Mrs）",
       "phone": "手機",
       "email": "郵箱",
       "address": "地址",

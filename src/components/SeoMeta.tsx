@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 const LANGUAGES = [
   { code: 'zh-CN', locale: 'zh_CN' },
-  { code: 'zh-TW', locale: 'zh_TW' },
+  { code: 'zh-HK', locale: 'zh_HK' },
   { code: 'en-US', locale: 'en_US' },
   { code: 'ja-JP', locale: 'ja_JP' },
   { code: 'ko-KR', locale: 'ko_KR' },

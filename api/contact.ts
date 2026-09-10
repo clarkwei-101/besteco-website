@@ -18,6 +18,7 @@ import { Resend } from 'resend';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const TO_EMAIL = process.env.TO_EMAIL || 'besteco.info@bestinc.com.hk';
+const TO_EMAIL_2 = process.env.TO_EMAIL_2 || 'lena.li@bestinc.com.hk';
 const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@besteco.com.hk';
 
 interface Payload {
@@ -137,7 +138,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const { data, error } = await resend.emails.send({
       from: FROM_EMAIL,
-      to: [TO_EMAIL],
+      to: [TO_EMAIL, TO_EMAIL_2],
       replyTo: emailStr,
       subject,
       html,
