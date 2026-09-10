@@ -71,6 +71,11 @@ const Contact: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>(
     'idle'
   );
+  const [lastResult, setLastResult] = useState<{
+    recipients: string[];
+    previewUrl: string | null;
+    transport: string;
+  } | null>(null);
 
   const onChange = (
     e: React.ChangeEvent<
@@ -89,6 +94,7 @@ const Contact: React.FC = () => {
       return;
     }
     setStatus('sending');
+    setLastResult(null);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -104,6 +110,11 @@ const Contact: React.FC = () => {
       const data = await res.json().catch(() => ({ ok: false }));
       if (res.ok && data.ok) {
         setStatus('success');
+        setLastResult({
+          recipients: data.recipients ?? [],
+          previewUrl: data.previewUrl ?? null,
+          transport: data.transport ?? 'smtp',
+        });
         setForm({ name: '', phone: '', email: '', type: types[0]?.value ?? 'product', message: '' });
       } else {
         setStatus('error');
@@ -407,16 +418,54 @@ const Contact: React.FC = () => {
                   <ArrowUpRight size={16} />
                 </button>
                 {status === 'success' && (
-                  <motion.span
-                    role="status"
-                    aria-live="polite"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="font-mono text-xs uppercase tracking-eyebrow text-sage-700 inline-flex items-center gap-2"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-sage-600 text-white text-[10px] inline-flex items-center justify-center">✓</span>
-                    {t('contact.form.success')}
-                  </motion.span>
+                  <div role="status" aria-live="polite" className="w-full">
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="font-mono text-xs uppercase tracking-eyebrow text-sage-700 inline-flex items-center gap-2"
+                    >
+                      <span className="w-5 h-5 rounded-full bg-sage-600 text-white text-[10px] inline-flex items-center justify-center">✓</span>
+                      {t('contact.form.success')}
+                    </motion.div>
+                    {lastResult && (
+                      <div className="mt-3 text-xs font-body text-forest-900/70 space-y-2">
+                        <div>
+                          <span className="font-mono uppercase tracking-eyebrow text-sage-600 mr-2">
+                            {t('contact.form.sentTo', { defaultValue: 'Sent to' })}
+                          </span>
+                          {lastResult.recipients.map((r, i) => (
+                            <span key={r} className="mr-2">
+                              <a href={`mailto:${r}`} className="underline underline-offset-2 hover:text-sage-700">{r}</a>
+                              {i < lastResult.recipients.length - 1 ? ',' : ''}
+                            </span>
+                          ))}
+                        </div>
+                        {lastResult.previewUrl && (
+                          <div>
+                            <span className="font-mono uppercase tracking-eyebrow text-sage-600 mr-2">
+                              {t('contact.form.preview', { defaultValue: 'Preview' })}
+                            </span>
+                            <a
+                              href={lastResult.previewUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-forest-950 underline underline-offset-2 hover:text-sage-700 break-all"
+                            >
+                              {lastResult.previewUrl}
+                            </a>
+                          </div>
+                        )}
+                        {lastResult.transport === 'ethereal' && (
+                          <div className="text-forest-900/55 italic">
+                            {t('contact.form.previewNote', {
+                              defaultValue:
+                                'Live preview (no SMTP configured yet). To deliver to real inboxes, set SMTP_HOST / SMTP_USER / SMTP_PASS env vars on Vercel.',
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 )}
                 {status === 'error' && (
                   <span role="alert" className="text-sm text-red-700 font-body inline-flex items-center gap-3 flex-wrap">
