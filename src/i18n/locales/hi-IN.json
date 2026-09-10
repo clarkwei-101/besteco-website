@@ -196,72 +196,72 @@
     "fiberStreams": "{n} फाइबर स्रोत",
     "catalogue": "उत्पाद सूची",
     "realSamples": "वास्तविक उत्पादन नमूने",
-    "extended": {
-      "0": {
+    "extended": [
+      {
         "label": "90 मिमी त्रिकोणीय ढक्कन",
         "spec": "STARBUCKS"
       },
-      "1": {
+      {
         "label": "90 मिमी गोल ढक्कन",
         "spec": "90 मिमी"
       },
-      "2": {
+      {
         "label": "CAUTION ढक्कन",
         "spec": "90 मिमी"
       },
-      "3": {
+      {
         "label": "100% कम्पोस्टेबल ढक्कन",
         "spec": "BPI"
       },
-      "4": {
+      {
         "label": "खाद्य-संपर्क ढक्कन",
         "spec": "LFGB"
       },
-      "5": {
+      {
         "label": "कम्पोस्टेबल ढक्कन",
         "spec": "COMPOSTABLE"
       },
-      "6": {
+      {
         "label": "BPI प्रमाणित ढक्कन",
         "spec": "BPI"
       },
-      "7": {
+      {
         "label": "A02 मिनिमल ढक्कन",
         "spec": "OEM"
       },
-      "8": {
+      {
         "label": "8 oz बागास कप",
         "spec": "8 oz"
       },
-      "9": {
+      {
         "label": "12 oz बागास कप",
         "spec": "12 oz"
       },
-      "10": {
+      {
         "label": "वर्गाकार भोजन बॉक्स",
         "spec": "वर्ग"
       },
-      "11": {
+      {
         "label": "छोटा बागास कटोरा",
         "spec": "कटोरा"
       },
-      "12": {
+      {
         "label": "प्राकृतिक बागास प्लेट",
         "spec": "10 इंच"
       },
-      "13": {
+      {
         "label": "बर्गर बॉक्स",
         "spec": "बर्गर"
       },
-      "14": {
+      {
         "label": "8.86\" 3-कक्ष प्लेट",
         "spec": "3-कक्ष"
       },
-      "15": {
+      {
         "label": "आउटडोर बर्गर उपयोग",
         "spec": "उपयोग में"
       }
-    },
+    ],
     "catalogueSubtitle": "16 वास्तविक उत्पाद",
     "catalogueTitle": "उत्पाद सूची"
   },
@@ -889,7 +889,69 @@
     "label": "// FAQ",
     "title": "अक्सर पूछे\nजाने वाले प्रश्न",
     "description": "हमारी सामग्रियों, प्रमाणन, विनिर्माण और स्थिरता प्रथाओं के बारे में वह सब कुछ जो आपको जानना चाहिए।",
-    "bottomCta": "अभी भी प्रश्न हैं? हमारी टीम 24 घंटों में उत्तर देती है।"
+    "bottomCta": "अभी भी प्रश्न हैं? हमारी टीम 24 घंटों में उत्तर देती है।",
+    "items": [
+      {
+        "category": "Materials",
+        "q": "What materials do you use in your products?",
+        "a": "We work with bagasse (sugarcane fiber), bamboo fiber, straw pulp, and recycled paper pulp. All materials are FSC chain-of-custody certified where applicable and are 100% biodegradable and compostable under industrial composting conditions."
+      },
+      {
+        "category": "Materials",
+        "q": "Are your products food-safe?",
+        "a": "Yes. Our bagasse and bamboo fiber products meet FDA, EU LFGB, and GB food-contact safety standards. We provide food-grade test reports with every production batch on request."
+      },
+      {
+        "category": "Materials",
+        "q": "How long do your products take to break down?",
+        "a": "Under industrial composting conditions (58°C, controlled humidity), our products fully decompose within 60–90 days. In home composting or landfill conditions, the timeline is 90–180 days depending on temperature and moisture."
+      },
+      {
+        "category": "Certifications",
+        "q": "What certifications do you hold?",
+        "a": "We hold 283+ patents and certifications including FDA, EU LFGB, BPI compostability, FSC chain-of-custody, ISO 9001, ISO 14001, and BRCGS packaging. Specific certifications by product line are listed in the Certificates section."
+      },
+      {
+        "category": "Certifications",
+        "q": "Are your products internationally compliant?",
+        "a": "Yes. Our materials comply with FDA (US), EU 10/2011 food-contact, LFGB (Germany), GB 4806 (China), and JFSL (Japan). Documentation is available for each destination market."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "Where are your factories located?",
+        "a": "Our vertically-integrated production base is in Longyan, Fujian and Panyu, Guangdong, China. We run 100+ city-level manufacturing partnerships across China for distributed delivery."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "What is your minimum order quantity (MOQ)?",
+        "a": "Standard catalog products: MOQ is 50,000 pieces. Custom OEM/ODM products: MOQ starts at 100,000 pieces depending on tooling. Sample orders can be as low as 1,000 pieces for prototyping."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "How long does production take?",
+        "a": "Standard products: 15–25 days from order confirmation. Custom OEM products: 30–45 days including tooling. Sample/prototype delivery: 7–10 days."
+      },
+      {
+        "category": "Sustainability",
+        "q": "How do you ensure sustainable sourcing?",
+        "a": "Our bagasse comes from a 5,000-acre contracted feedstock base with FSC chain-of-custody certification. Our bamboo is sourced from Moso bamboo forests with 3–5 year harvest cycles, ensuring regrowth."
+      },
+      {
+        "category": "Sustainability",
+        "q": "What is your carbon footprint vs plastic?",
+        "a": "Our bagasse products have roughly 65% lower cradle-to-gate carbon emissions compared to PP plastic equivalents, and our bamboo products roughly 78% lower. Detailed LCA reports are available on request."
+      },
+      {
+        "category": "Logistics",
+        "q": "Which countries do you ship to?",
+        "a": "We ship to 60+ countries via regional hubs in NA, EU, APAC, LATAM, MEA, and Oceania. Direct freight contracts and FOB/CIF/DDP terms are supported."
+      },
+      {
+        "category": "Logistics",
+        "q": "Can you handle custom packaging and branding?",
+        "a": "Yes. We offer full OEM/ODM service including custom colors, densities, embossed logos, retail-ready packaging, and multi-language inserts."
+      }
+    ]
   },
   "liveChat": {
     "greeting": "नमस्ते! BestEco से संपर्क करने के लिए धन्यवाद। मैं कैसे मदद कर सकता हूँ?",

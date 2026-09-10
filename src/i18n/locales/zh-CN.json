@@ -200,72 +200,72 @@
     "fiberStreams": "{n} 种纤维来源",
     "catalogue": "产品目录",
     "realSamples": "真实生产样品",
-    "extended": {
-      "0": {
+    "extended": [
+      {
         "label": "90mm 三角杯盖",
         "spec": "STARBUCKS"
       },
-      "1": {
+      {
         "label": "90mm 圆杯盖",
         "spec": "90 mm"
       },
-      "2": {
+      {
         "label": "CAUTION 杯盖",
         "spec": "90 mm"
       },
-      "3": {
+      {
         "label": "100% 可堆肥杯盖",
         "spec": "BPI"
       },
-      "4": {
+      {
         "label": "食品级杯盖",
         "spec": "LFGB"
       },
-      "5": {
+      {
         "label": "可堆肥杯盖",
         "spec": "COMPOSTABLE"
       },
-      "6": {
+      {
         "label": "BPI 认证杯盖",
         "spec": "BPI"
       },
-      "7": {
+      {
         "label": "A02 简洁杯盖",
         "spec": "OEM"
       },
-      "8": {
+      {
         "label": "8oz 甘蔗渣杯",
         "spec": "8 oz"
       },
-      "9": {
+      {
         "label": "12oz 甘蔗渣杯",
         "spec": "12 oz"
       },
-      "10": {
+      {
         "label": "方形餐盒",
         "spec": "Square"
       },
-      "11": {
+      {
         "label": "甘蔗渣小碗",
         "spec": "Bowl"
       },
-      "12": {
+      {
         "label": "原色甘蔗渣餐盘",
         "spec": "10 in"
       },
-      "13": {
+      {
         "label": "汉堡盒",
         "spec": "Burger"
       },
-      "14": {
+      {
         "label": "8.86 寸 3 格餐盘",
         "spec": "3-grid"
       },
-      "15": {
+      {
         "label": "户外汉堡应用",
         "spec": "In use"
       }
-    },
+    ],
     "catalogueSubtitle": "16 款真实生产样品",
     "catalogueTitle": "产品目录"
   },
@@ -908,7 +908,69 @@
     "label": "// 常见问题",
     "title": "常见问题\n一一解答",
     "description": "关于材料、认证、生产工艺和可持续实践的所有信息。",
-    "bottomCta": "还有问题？我们的团队 24 小时内回复。"
+    "bottomCta": "还有问题？我们的团队 24 小时内回复。",
+    "items": [
+      {
+        "category": "Materials",
+        "q": "What materials do you use in your products?",
+        "a": "We work with bagasse (sugarcane fiber), bamboo fiber, straw pulp, and recycled paper pulp. All materials are FSC chain-of-custody certified where applicable and are 100% biodegradable and compostable under industrial composting conditions."
+      },
+      {
+        "category": "Materials",
+        "q": "Are your products food-safe?",
+        "a": "Yes. Our bagasse and bamboo fiber products meet FDA, EU LFGB, and GB food-contact safety standards. We provide food-grade test reports with every production batch on request."
+      },
+      {
+        "category": "Materials",
+        "q": "How long do your products take to break down?",
+        "a": "Under industrial composting conditions (58°C, controlled humidity), our products fully decompose within 60–90 days. In home composting or landfill conditions, the timeline is 90–180 days depending on temperature and moisture."
+      },
+      {
+        "category": "Certifications",
+        "q": "What certifications do you hold?",
+        "a": "We hold 283+ patents and certifications including FDA, EU LFGB, BPI compostability, FSC chain-of-custody, ISO 9001, ISO 14001, and BRCGS packaging. Specific certifications by product line are listed in the Certificates section."
+      },
+      {
+        "category": "Certifications",
+        "q": "Are your products internationally compliant?",
+        "a": "Yes. Our materials comply with FDA (US), EU 10/2011 food-contact, LFGB (Germany), GB 4806 (China), and JFSL (Japan). Documentation is available for each destination market."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "Where are your factories located?",
+        "a": "Our vertically-integrated production base is in Longyan, Fujian and Panyu, Guangdong, China. We run 100+ city-level manufacturing partnerships across China for distributed delivery."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "What is your minimum order quantity (MOQ)?",
+        "a": "Standard catalog products: MOQ is 50,000 pieces. Custom OEM/ODM products: MOQ starts at 100,000 pieces depending on tooling. Sample orders can be as low as 1,000 pieces for prototyping."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "How long does production take?",
+        "a": "Standard products: 15–25 days from order confirmation. Custom OEM products: 30–45 days including tooling. Sample/prototype delivery: 7–10 days."
+      },
+      {
+        "category": "Sustainability",
+        "q": "How do you ensure sustainable sourcing?",
+        "a": "Our bagasse comes from a 5,000-acre contracted feedstock base with FSC chain-of-custody certification. Our bamboo is sourced from Moso bamboo forests with 3–5 year harvest cycles, ensuring regrowth."
+      },
+      {
+        "category": "Sustainability",
+        "q": "What is your carbon footprint vs plastic?",
+        "a": "Our bagasse products have roughly 65% lower cradle-to-gate carbon emissions compared to PP plastic equivalents, and our bamboo products roughly 78% lower. Detailed LCA reports are available on request."
+      },
+      {
+        "category": "Logistics",
+        "q": "Which countries do you ship to?",
+        "a": "We ship to 60+ countries via regional hubs in NA, EU, APAC, LATAM, MEA, and Oceania. Direct freight contracts and FOB/CIF/DDP terms are supported."
+      },
+      {
+        "category": "Logistics",
+        "q": "Can you handle custom packaging and branding?",
+        "a": "Yes. We offer full OEM/ODM service including custom colors, densities, embossed logos, retail-ready packaging, and multi-language inserts."
+      }
+    ]
   },
   "liveChat": {
     "greeting": "您好！感谢您对百市生态的兴趣。请问有什么可以帮助您的？",

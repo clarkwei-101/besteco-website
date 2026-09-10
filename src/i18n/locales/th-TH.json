@@ -196,72 +196,72 @@
     "fiberStreams": "{n} สายไฟเบอร์",
     "catalogue": "แคตตาล็อกสินค้า",
     "realSamples": "ตัวอย่างการผลิตจริง",
-    "extended": {
-      "0": {
+    "extended": [
+      {
         "label": "ฝาสามเหลี่ยม 90 มม.",
         "spec": "STARBUCKS"
       },
-      "1": {
+      {
         "label": "ฝากลม 90 มม.",
         "spec": "90 มม."
       },
-      "2": {
+      {
         "label": "ฝา CAUTION",
         "spec": "90 มม."
       },
-      "3": {
+      {
         "label": "ฝาย่อยสลายได้ 100%",
         "spec": "BPI"
       },
-      "4": {
+      {
         "label": "ฝาเกรดสัมผัสอาหาร",
         "spec": "LFGB"
       },
-      "5": {
+      {
         "label": "ฝาย่อยสลายได้",
         "spec": "COMPOSTABLE"
       },
-      "6": {
+      {
         "label": "ฝารับรอง BPI",
         "spec": "BPI"
       },
-      "7": {
+      {
         "label": "ฝามินิมอล A02",
         "spec": "OEM"
       },
-      "8": {
+      {
         "label": "แก้วชานอ้อย 8 ออนซ์",
         "spec": "8 ออนซ์"
       },
-      "9": {
+      {
         "label": "แก้วชานอ้อย 12 ออนซ์",
         "spec": "12 ออนซ์"
       },
-      "10": {
+      {
         "label": "กล่องอาหารสี่เหลี่ยม",
         "spec": "สี่เหลี่ยม"
       },
-      "11": {
+      {
         "label": "ชามชานอ้อยเล็ก",
         "spec": "ชาม"
       },
-      "12": {
+      {
         "label": "จานชานอ้อยธรรมชาติ",
         "spec": "10 นิ้ว"
       },
-      "13": {
+      {
         "label": "กล่องเบอร์เกอร์",
         "spec": "เบอร์เกอร์"
       },
-      "14": {
+      {
         "label": "จาน 3 ช่อง 8.86\"",
         "spec": "3-ช่อง"
       },
-      "15": {
+      {
         "label": "ใช้เบอร์เกอร์นอกอาคาร",
         "spec": "กำลังใช้"
       }
-    },
+    ],
     "catalogueSubtitle": "16 ผลิตภัณฑ์จริง",
     "catalogueTitle": "แคตตาล็อกสินค้า"
   },
@@ -889,7 +889,69 @@
     "label": "// FAQ",
     "title": "คำถามที่พบบ่อย\nพร้อมคำตอบ",
     "description": "ทุกสิ่งที่คุณต้องรู้เกี่ยวกับวัสดุ การรับรอง กระบวนการผลิต และแนวปฏิบัติด้านความยั่งยืนของเรา",
-    "bottomCta": "ยังมีคำถามอยู่หรือไม่? ทีมของเราตอบกลับภายใน 24 ชั่วโมง"
+    "bottomCta": "ยังมีคำถามอยู่หรือไม่? ทีมของเราตอบกลับภายใน 24 ชั่วโมง",
+    "items": [
+      {
+        "category": "Materials",
+        "q": "What materials do you use in your products?",
+        "a": "We work with bagasse (sugarcane fiber), bamboo fiber, straw pulp, and recycled paper pulp. All materials are FSC chain-of-custody certified where applicable and are 100% biodegradable and compostable under industrial composting conditions."
+      },
+      {
+        "category": "Materials",
+        "q": "Are your products food-safe?",
+        "a": "Yes. Our bagasse and bamboo fiber products meet FDA, EU LFGB, and GB food-contact safety standards. We provide food-grade test reports with every production batch on request."
+      },
+      {
+        "category": "Materials",
+        "q": "How long do your products take to break down?",
+        "a": "Under industrial composting conditions (58°C, controlled humidity), our products fully decompose within 60–90 days. In home composting or landfill conditions, the timeline is 90–180 days depending on temperature and moisture."
+      },
+      {
+        "category": "Certifications",
+        "q": "What certifications do you hold?",
+        "a": "We hold 283+ patents and certifications including FDA, EU LFGB, BPI compostability, FSC chain-of-custody, ISO 9001, ISO 14001, and BRCGS packaging. Specific certifications by product line are listed in the Certificates section."
+      },
+      {
+        "category": "Certifications",
+        "q": "Are your products internationally compliant?",
+        "a": "Yes. Our materials comply with FDA (US), EU 10/2011 food-contact, LFGB (Germany), GB 4806 (China), and JFSL (Japan). Documentation is available for each destination market."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "Where are your factories located?",
+        "a": "Our vertically-integrated production base is in Longyan, Fujian and Panyu, Guangdong, China. We run 100+ city-level manufacturing partnerships across China for distributed delivery."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "What is your minimum order quantity (MOQ)?",
+        "a": "Standard catalog products: MOQ is 50,000 pieces. Custom OEM/ODM products: MOQ starts at 100,000 pieces depending on tooling. Sample orders can be as low as 1,000 pieces for prototyping."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "How long does production take?",
+        "a": "Standard products: 15–25 days from order confirmation. Custom OEM products: 30–45 days including tooling. Sample/prototype delivery: 7–10 days."
+      },
+      {
+        "category": "Sustainability",
+        "q": "How do you ensure sustainable sourcing?",
+        "a": "Our bagasse comes from a 5,000-acre contracted feedstock base with FSC chain-of-custody certification. Our bamboo is sourced from Moso bamboo forests with 3–5 year harvest cycles, ensuring regrowth."
+      },
+      {
+        "category": "Sustainability",
+        "q": "What is your carbon footprint vs plastic?",
+        "a": "Our bagasse products have roughly 65% lower cradle-to-gate carbon emissions compared to PP plastic equivalents, and our bamboo products roughly 78% lower. Detailed LCA reports are available on request."
+      },
+      {
+        "category": "Logistics",
+        "q": "Which countries do you ship to?",
+        "a": "We ship to 60+ countries via regional hubs in NA, EU, APAC, LATAM, MEA, and Oceania. Direct freight contracts and FOB/CIF/DDP terms are supported."
+      },
+      {
+        "category": "Logistics",
+        "q": "Can you handle custom packaging and branding?",
+        "a": "Yes. We offer full OEM/ODM service including custom colors, densities, embossed logos, retail-ready packaging, and multi-language inserts."
+      }
+    ]
   },
   "liveChat": {
     "greeting": "สวัสดี! ขอบคุณที่ติดต่อ BestEco มีอะไรให้ช่วยไหม?",

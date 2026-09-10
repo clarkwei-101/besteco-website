@@ -87,20 +87,20 @@
     },
     "label": "// 关于我们",
     "sectionLabel": "01 / 关于我们",
-    "pillars": {
-      "0": {
+    "pillars": [
+      {
         "label": "企業使命",
         "title": "一起讓地球更綠"
       },
-      "1": {
+      {
         "label": "企業願景",
         "title": "全球領先的生物基新材料供應商"
       },
-      "2": {
+      {
         "label": "發展戰略",
         "title": "踐行「以竹代塑」國家戰略"
       }
-    },
+    ],
     "pillarsTitle": "核心支柱",
     "ipLabel": "自主知识产权",
     "itemsUnit": "项",
@@ -196,72 +196,72 @@
     "fiberStreams": "{n} 种纤维来源",
     "catalogue": "产品目录",
     "realSamples": "真实生产样品",
-    "extended": {
-      "0": {
+    "extended": [
+      {
         "label": "90mm 三角杯蓋",
         "spec": "STARBUCKS"
       },
-      "1": {
+      {
         "label": "90mm 圓杯蓋",
         "spec": "90 mm"
       },
-      "2": {
+      {
         "label": "CAUTION 杯蓋",
         "spec": "90 mm"
       },
-      "3": {
+      {
         "label": "100% 可堆肥杯蓋",
         "spec": "BPI"
       },
-      "4": {
+      {
         "label": "食品級杯蓋",
         "spec": "LFGB"
       },
-      "5": {
+      {
         "label": "可堆肥杯蓋",
         "spec": "COMPOSTABLE"
       },
-      "6": {
+      {
         "label": "BPI 認證杯蓋",
         "spec": "BPI"
       },
-      "7": {
+      {
         "label": "A02 簡潔杯蓋",
         "spec": "OEM"
       },
-      "8": {
+      {
         "label": "8oz 甘蔗渣杯",
         "spec": "8 oz"
       },
-      "9": {
+      {
         "label": "12oz 甘蔗渣杯",
         "spec": "12 oz"
       },
-      "10": {
+      {
         "label": "方形餐盒",
         "spec": "Square"
       },
-      "11": {
+      {
         "label": "甘蔗渣小碗",
         "spec": "Bowl"
       },
-      "12": {
+      {
         "label": "原色甘蔗渣餐盤",
         "spec": "10 in"
       },
-      "13": {
+      {
         "label": "漢堡盒",
         "spec": "Burger"
       },
-      "14": {
+      {
         "label": "8.86 寸 3 格餐盤",
         "spec": "3-grid"
       },
-      "15": {
+      {
         "label": "戶外漢堡應用",
         "spec": "In use"
       }
-    },
+    ],
     "catalogueSubtitle": "16 款真實生產樣品",
     "catalogueTitle": "產品目錄"
   },
@@ -886,7 +886,69 @@
     "label": "// 常見問題",
     "title": "常見問題\n一一解答",
     "description": "關於材料、認證、生產工藝和可持續實踐的所有資訊。",
-    "bottomCta": "還有問題？我們的團隊 24 小時內回覆。"
+    "bottomCta": "還有問題？我們的團隊 24 小時內回覆。",
+    "items": [
+      {
+        "category": "Materials",
+        "q": "What materials do you use in your products?",
+        "a": "We work with bagasse (sugarcane fiber), bamboo fiber, straw pulp, and recycled paper pulp. All materials are FSC chain-of-custody certified where applicable and are 100% biodegradable and compostable under industrial composting conditions."
+      },
+      {
+        "category": "Materials",
+        "q": "Are your products food-safe?",
+        "a": "Yes. Our bagasse and bamboo fiber products meet FDA, EU LFGB, and GB food-contact safety standards. We provide food-grade test reports with every production batch on request."
+      },
+      {
+        "category": "Materials",
+        "q": "How long do your products take to break down?",
+        "a": "Under industrial composting conditions (58°C, controlled humidity), our products fully decompose within 60–90 days. In home composting or landfill conditions, the timeline is 90–180 days depending on temperature and moisture."
+      },
+      {
+        "category": "Certifications",
+        "q": "What certifications do you hold?",
+        "a": "We hold 283+ patents and certifications including FDA, EU LFGB, BPI compostability, FSC chain-of-custody, ISO 9001, ISO 14001, and BRCGS packaging. Specific certifications by product line are listed in the Certificates section."
+      },
+      {
+        "category": "Certifications",
+        "q": "Are your products internationally compliant?",
+        "a": "Yes. Our materials comply with FDA (US), EU 10/2011 food-contact, LFGB (Germany), GB 4806 (China), and JFSL (Japan). Documentation is available for each destination market."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "Where are your factories located?",
+        "a": "Our vertically-integrated production base is in Longyan, Fujian and Panyu, Guangdong, China. We run 100+ city-level manufacturing partnerships across China for distributed delivery."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "What is your minimum order quantity (MOQ)?",
+        "a": "Standard catalog products: MOQ is 50,000 pieces. Custom OEM/ODM products: MOQ starts at 100,000 pieces depending on tooling. Sample orders can be as low as 1,000 pieces for prototyping."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "How long does production take?",
+        "a": "Standard products: 15–25 days from order confirmation. Custom OEM products: 30–45 days including tooling. Sample/prototype delivery: 7–10 days."
+      },
+      {
+        "category": "Sustainability",
+        "q": "How do you ensure sustainable sourcing?",
+        "a": "Our bagasse comes from a 5,000-acre contracted feedstock base with FSC chain-of-custody certification. Our bamboo is sourced from Moso bamboo forests with 3–5 year harvest cycles, ensuring regrowth."
+      },
+      {
+        "category": "Sustainability",
+        "q": "What is your carbon footprint vs plastic?",
+        "a": "Our bagasse products have roughly 65% lower cradle-to-gate carbon emissions compared to PP plastic equivalents, and our bamboo products roughly 78% lower. Detailed LCA reports are available on request."
+      },
+      {
+        "category": "Logistics",
+        "q": "Which countries do you ship to?",
+        "a": "We ship to 60+ countries via regional hubs in NA, EU, APAC, LATAM, MEA, and Oceania. Direct freight contracts and FOB/CIF/DDP terms are supported."
+      },
+      {
+        "category": "Logistics",
+        "q": "Can you handle custom packaging and branding?",
+        "a": "Yes. We offer full OEM/ODM service including custom colors, densities, embossed logos, retail-ready packaging, and multi-language inserts."
+      }
+    ]
   },
   "liveChat": {
     "greeting": "您好！感謝您對百市生態的興趣。請問有什麼可以幫助您的？",

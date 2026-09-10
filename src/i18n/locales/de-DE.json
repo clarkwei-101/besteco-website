@@ -197,72 +197,72 @@
     "catalogue": "Katalog",
     "realSamples": "echte Produktionsmuster",
     "fibreStreams": "{n} Faserquellen",
-    "extended": {
-      "0": {
+    "extended": [
+      {
         "label": "90 mm Dreiecksdeckel",
         "spec": "STARBUCKS"
       },
-      "1": {
+      {
         "label": "90 mm Runddeckel",
         "spec": "90 mm"
       },
-      "2": {
+      {
         "label": "CAUTION-Deckel",
         "spec": "90 mm"
       },
-      "3": {
+      {
         "label": "100 % kompostierbarer Deckel",
         "spec": "BPI"
       },
-      "4": {
+      {
         "label": "Lebensmittelechter Deckel",
         "spec": "LFGB"
       },
-      "5": {
+      {
         "label": "Kompostierbarer Deckel",
         "spec": "COMPOSTABLE"
       },
-      "6": {
+      {
         "label": "BPI-zertifizierter Deckel",
         "spec": "BPI"
       },
-      "7": {
+      {
         "label": "A02 schlichter Deckel",
         "spec": "OEM"
       },
-      "8": {
+      {
         "label": "8 oz Bagassebecher",
         "spec": "8 oz"
       },
-      "9": {
+      {
         "label": "12 oz Bagassebecher",
         "spec": "12 oz"
       },
-      "10": {
+      {
         "label": "Quadratische Menübox",
         "spec": "Quadratisch"
       },
-      "11": {
+      {
         "label": "Kleine Bagasse-Schale",
         "spec": "Schale"
       },
-      "12": {
+      {
         "label": "Bagasse-Teller, natur",
         "spec": "10 in"
       },
-      "13": {
+      {
         "label": "Burgerbox",
         "spec": "Burger"
       },
-      "14": {
+      {
         "label": "8,86\" 3-Fächer-Teller",
         "spec": "3-Fach"
       },
-      "15": {
+      {
         "label": "Outdoor-Burger-Einsatz",
         "spec": "Im Einsatz"
       }
-    },
+    ],
     "catalogueSubtitle": "16 echte Produkte",
     "catalogueTitle": "Produktkatalog"
   },
@@ -394,20 +394,20 @@
       "phone": "Telefonnummer",
       "email": "E-Mail",
       "type": "Anfrageart",
-      "types": {
-        "0": {
+      "types": [
+        {
           "label": "Produkt"
         },
-        "1": {
+        {
           "label": "Kooperation"
         },
-        "2": {
+        {
           "label": "Support"
         },
-        "3": {
+        {
           "label": "Sonstiges"
         }
-      },
+      ],
       "message": "Nachricht",
       "submit": "Absenden",
       "success": "Erfolgreich gesendet! Wir kontaktieren Sie bald.",
@@ -883,7 +883,69 @@
     "label": "// FAQ",
     "title": "Häufige Fragen\nbeantwortet",
     "description": "Alles, was Sie über unsere Materialien, Zertifizierungen, Fertigung und Nachhaltigkeitspraktiken wissen müssen.",
-    "bottomCta": "Noch Fragen? Unser Team antwortet innerhalb von 24 Stunden."
+    "bottomCta": "Noch Fragen? Unser Team antwortet innerhalb von 24 Stunden.",
+    "items": [
+      {
+        "category": "Materials",
+        "q": "What materials do you use in your products?",
+        "a": "We work with bagasse (sugarcane fiber), bamboo fiber, straw pulp, and recycled paper pulp. All materials are FSC chain-of-custody certified where applicable and are 100% biodegradable and compostable under industrial composting conditions."
+      },
+      {
+        "category": "Materials",
+        "q": "Are your products food-safe?",
+        "a": "Yes. Our bagasse and bamboo fiber products meet FDA, EU LFGB, and GB food-contact safety standards. We provide food-grade test reports with every production batch on request."
+      },
+      {
+        "category": "Materials",
+        "q": "How long do your products take to break down?",
+        "a": "Under industrial composting conditions (58°C, controlled humidity), our products fully decompose within 60–90 days. In home composting or landfill conditions, the timeline is 90–180 days depending on temperature and moisture."
+      },
+      {
+        "category": "Certifications",
+        "q": "What certifications do you hold?",
+        "a": "We hold 283+ patents and certifications including FDA, EU LFGB, BPI compostability, FSC chain-of-custody, ISO 9001, ISO 14001, and BRCGS packaging. Specific certifications by product line are listed in the Certificates section."
+      },
+      {
+        "category": "Certifications",
+        "q": "Are your products internationally compliant?",
+        "a": "Yes. Our materials comply with FDA (US), EU 10/2011 food-contact, LFGB (Germany), GB 4806 (China), and JFSL (Japan). Documentation is available for each destination market."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "Where are your factories located?",
+        "a": "Our vertically-integrated production base is in Longyan, Fujian and Panyu, Guangdong, China. We run 100+ city-level manufacturing partnerships across China for distributed delivery."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "What is your minimum order quantity (MOQ)?",
+        "a": "Standard catalog products: MOQ is 50,000 pieces. Custom OEM/ODM products: MOQ starts at 100,000 pieces depending on tooling. Sample orders can be as low as 1,000 pieces for prototyping."
+      },
+      {
+        "category": "Manufacturing",
+        "q": "How long does production take?",
+        "a": "Standard products: 15–25 days from order confirmation. Custom OEM products: 30–45 days including tooling. Sample/prototype delivery: 7–10 days."
+      },
+      {
+        "category": "Sustainability",
+        "q": "How do you ensure sustainable sourcing?",
+        "a": "Our bagasse comes from a 5,000-acre contracted feedstock base with FSC chain-of-custody certification. Our bamboo is sourced from Moso bamboo forests with 3–5 year harvest cycles, ensuring regrowth."
+      },
+      {
+        "category": "Sustainability",
+        "q": "What is your carbon footprint vs plastic?",
+        "a": "Our bagasse products have roughly 65% lower cradle-to-gate carbon emissions compared to PP plastic equivalents, and our bamboo products roughly 78% lower. Detailed LCA reports are available on request."
+      },
+      {
+        "category": "Logistics",
+        "q": "Which countries do you ship to?",
+        "a": "We ship to 60+ countries via regional hubs in NA, EU, APAC, LATAM, MEA, and Oceania. Direct freight contracts and FOB/CIF/DDP terms are supported."
+      },
+      {
+        "category": "Logistics",
+        "q": "Can you handle custom packaging and branding?",
+        "a": "Yes. We offer full OEM/ODM service including custom colors, densities, embossed logos, retail-ready packaging, and multi-language inserts."
+      }
+    ]
   },
   "liveChat": {
     "greeting": "Hallo! Danke für Ihre Kontaktaufnahme mit BestEco. Wie kann ich Ihnen helfen?",
