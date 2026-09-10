@@ -1,25 +1,32 @@
 /**
- * Serverless function: contact form → email delivery via Resend
- * Deploy: Vercel Serverless Function (Node runtime)
- * Required env var: RESEND_API_KEY
- * Optional: TO_EMAIL (defaults to besteco.info@bestinc.com.hk)
+ * Serverless function: contact form → email delivery
  *
- * Hardening applied:
- *  - Per-IP rate limit (5 req / 10 min) via an in-memory bucket
- *    (resets on cold start — sufficient for moderate traffic; upgrade
- *    to Upstash/Redis if traffic grows).
+ * Transport priority (first one with all required env vars wins):
+ *   1. SMTP_*       — generic SMTP (Gmail, Brevo, Mailjet, etc.)
+ *   2. Ethereal     — auto-generated test SMTP (no signup, no delivery
+ *                     to real inboxes; returns a preview URL instead so
+ *                     the form is still useful for demos)
+ *
+ * Required env vars for production SMTP:
+ *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM
+ * Optional:
+ *   TO_EMAIL       (default besteco.info@bestinc.com.hk)
+ *   TO_EMAIL_2     (default lena.li@bestinc.com.hk)
+ *   TO_EMAIL_TEST  (default Zihongwei99@gmail.com — test recipient)
+ *
+ * Hardening:
+ *  - Per-IP rate limit (5 req / 10 min) via in-memory bucket.
  *  - Honeypot field — bots that fill every input get a fake 200.
  *  - Stricter input validation (length caps, regex for phone/email).
  *  - HTML escaping of every interpolated field.
- *  - Constant-time error responses to avoid timing oracles.
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { Resend } from 'resend';
+import nodemailer, { Transporter } from 'nodemailer';
 
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const TO_EMAIL = process.env.TO_EMAIL || 'besteco.info@bestinc.com.hk';
 const TO_EMAIL_2 = process.env.TO_EMAIL_2 || 'lena.li@bestinc.com.hk';
-const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@besteco.com.hk';
+const TO_EMAIL_TEST = process.env.TO_EMAIL_TEST || 'Zihongwei99@gmail.com';
+const FROM_EMAIL = process.env.SMTP_FROM || process.env.FROM_EMAIL || 'noreply@besteco.com.hk';
 
 interface Payload {
   name?: string;
@@ -58,6 +65,41 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec?: number 
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[\d\s+\-()]{6,20}$/;
+
+let cachedTransport: Transporter | null = null;
+let cachedTransportKind: 'smtp' | 'ethereal' | null = null;
+let cachedPreviewUrl: string | null = null;
+
+async function getTransport(): Promise<Transporter> {
+  if (cachedTransport) return cachedTransport;
+
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  if (SMTP_HOST && SMTP_PORT && SMTP_USER && SMTP_PASS) {
+    cachedTransport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port: Number(SMTP_PORT),
+      secure: Number(SMTP_PORT) === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+    });
+    cachedTransportKind = 'smtp';
+    console.log('[api/contact] Using SMTP transport:', SMTP_HOST);
+    return cachedTransport;
+  }
+
+  // Fall back to Ethereal — generates an ephemeral inbox per process boot
+  // and returns a preview URL for each sent email. No signup, no real
+  // delivery. Ideal for demos and previews.
+  const testAccount = await nodemailer.createTestAccount();
+  cachedTransport = nodemailer.createTransport({
+    host: testAccount.smtp.host,
+    port: testAccount.smtp.port,
+    secure: testAccount.smtp.secure,
+    auth: { user: testAccount.user, pass: testAccount.pass },
+  });
+  cachedTransportKind = 'ethereal';
+  console.log('[api/contact] Using Ethereal (auto-test) transport. Preview URL returned per send.');
+  return cachedTransport;
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // CORS — same-origin / Vercel preview origins only
@@ -129,29 +171,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   `;
   const text = `New inquiry\nName: ${nameStr}\nPhone: ${phoneStr}\nEmail: ${emailStr}\nType: ${typeStr || 'Unspecified'}\n\n${messageStr}`;
 
-  if (!resend) {
-    console.warn('[api/contact] RESEND_API_KEY not set — running in dry-run mode.');
-    console.log({ subject, text, ip });
-    return res.status(200).json({ ok: true, dryRun: true });
-  }
+  // Build recipient list (de-duped)
+  const recipients = Array.from(new Set([TO_EMAIL, TO_EMAIL_2, TO_EMAIL_TEST]));
 
   try {
-    const { data, error } = await resend.emails.send({
+    const transport = await getTransport();
+    const info = await transport.sendMail({
       from: FROM_EMAIL,
-      to: [TO_EMAIL, TO_EMAIL_2],
+      to: recipients,
       replyTo: emailStr,
       subject,
       html,
       text,
     });
-    if (error) {
-      console.error('[api/contact] Resend error', error);
-      return res.status(500).json({ ok: false, error: 'Email delivery failed' });
-    }
-    return res.status(200).json({ ok: true, id: data?.id });
+    const previewUrl = nodemailer.getTestMessageUrl(info) || null;
+    cachedPreviewUrl = previewUrl;
+    console.log('[api/contact] Sent', info.messageId, '→', recipients.join(', '), previewUrl ? `preview=${previewUrl}` : '');
+    return res.status(200).json({
+      ok: true,
+      id: info.messageId,
+      transport: cachedTransportKind,
+      recipients,
+      previewUrl,
+    });
   } catch (err) {
-    console.error('[api/contact] Unexpected error', err);
-    return res.status(500).json({ ok: false, error: 'Unexpected server error' });
+    console.error('[api/contact] Send error', err);
+    return res.status(500).json({ ok: false, error: 'Email delivery failed', detail: String(err) });
   }
 }
 
