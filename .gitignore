@@ -57,4 +57,3 @@ scripts/__pycache__/
 VERCEL_OIDC_TOKEN
 **/secrets.json
 
-.github/
