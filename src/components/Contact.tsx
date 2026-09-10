@@ -1,11 +1,18 @@
 import { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import FadingVideo from './FadingVideo';
-import { ArrowUpRight } from './Icons';
+import {
+  ArrowUpRight,
+  YouTubeIcon,
+  TikTokIcon,
+  FacebookIcon,
+  LinkedInIcon,
+  ParentSiteIcon,
+} from './Icons';
 import { fadeUp } from '@/lib/motion';
 import { useTranslationObject } from '@/hooks';
-import { SITE, HERO_VIDEO } from '@/content';
+import { SITE } from '@/content';
 
 interface InquiryType { value: string; label: string }
 
@@ -17,8 +24,27 @@ interface FormState {
   message: string;
 }
 
+/**
+ * Contact — editorial split with mono info card on left, form on right
+ * - Top: section number + headline + subline
+ * - Split: info card with hairline rows (left, 5 cols) + form (right, 7 cols)
+ * - Sage accents throughout
+ * - Real factory photo as background
+ */
 const Contact: React.FC = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const pathMap: Record<string, string> = {
+    about: '/about',
+    capabilities: '/products',
+    advantages: '/advantages',
+    team: '/team',
+    showcase: '/showcase',
+    partners: '/partners',
+    news: '/news',
+    certificates: '/certificates',
+    contact: '/contact',
+  };
   const rawTypes = useTranslationObject<unknown>('contact.form.types') ?? [];
   const types = useMemo<InquiryType[]>(() => {
     if (Array.isArray(rawTypes)) return rawTypes as InquiryType[];
@@ -38,6 +64,10 @@ const Contact: React.FC = () => {
     type: types[0]?.value ?? 'product',
     message: '',
   });
+  // Honeypot field: real users will leave this empty, bots typically fill
+  // every input they see. The component renders it as `tabIndex={-1}`,
+  // `autoComplete="off"`, and visually hidden so screen readers skip it.
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>(
     'idle'
   );
@@ -50,18 +80,36 @@ const Contact: React.FC = () => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
-    const subject = encodeURIComponent(`[Inquiry · ${form.type}] ${form.name}`);
-    const body = encodeURIComponent(
-      `Name/Company: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nType: ${form.type}\n\n${form.message}`
-    );
-    try {
-      window.location.href = `mailto:${SITE.contact.info.email}?subject=${subject}&body=${body}`;
+    // If the honeypot was filled, silently "succeed" without doing
+    // anything — bots see a success page, real users never trip it.
+    if (honeypot) {
       setStatus('success');
-      setForm({ name: '', phone: '', email: '', type: types[0]?.value ?? 'product', message: '' });
-    } catch {
+      return;
+    }
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          type: form.type,
+          message: form.message,
+        }),
+      });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (res.ok && data.ok) {
+        setStatus('success');
+        setForm({ name: '', phone: '', email: '', type: types[0]?.value ?? 'product', message: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch (err) {
+      console.error('[Contact form] submit failed', err);
       setStatus('error');
     }
   };
@@ -69,94 +117,167 @@ const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="min-h-screen overflow-hidden bg-black relative scroll-mt-20"
+      className="relative min-h-screen overflow-hidden scroll-mt-20"
+      style={{ background: 'var(--paper)' }}
     >
-      {/* Hero video background */}
-      <FadingVideo
-        src={HERO_VIDEO}
-        className="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0"
-        style={{ width: '120%', height: '120%' }}
-      />
-      <div className="absolute inset-0 bg-black/65 z-0" />
+      {/* Real bamboo forest photo as background — eco forest theme */}
+      <div className="absolute inset-0 opacity-30 pointer-events-none">
+        <img
+          src={SITE.about.bambooForest}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-br from-paper/90 via-paper/75 to-paper/90 pointer-events-none" />
+      <div className="absolute inset-0 eco-veins opacity-50 pointer-events-none" style={{ filter: 'invert(1)' }} />
 
-      <div className="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-16 flex flex-col min-h-screen">
-        <div className="mb-12">
-          <motion.div
-            {...fadeUp}
-            className="text-sm font-body text-white/80 mb-6"
-          >
-            {t('contact.label')}
-          </motion.div>
+      <div className="relative z-10 px-6 md:px-10 lg:px-16 pt-24 md:pt-32 pb-16 md:pb-24">
+        {/* Header */}
+        <motion.div
+          {...fadeUp}
+          className="flex items-center gap-3 mb-8"
+        >
+          <span className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 flex items-center gap-2">
+            <span className="eco-leaf-icon" />
+            {t('contact.sectionLabel')}
+          </span>
+          <span className="h-px flex-1 max-w-[80px] bg-forest-800/20" />
+          <span className="font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/45">
+            {t('contact.locales')}
+          </span>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 items-end mb-12 md:mb-16">
           <motion.h2
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.15 }}
-            className="display-xl text-white max-w-3xl"
+            className="lg:col-span-8 text-[clamp(2rem,5.5vw,5rem)] font-display text-forest-950 tracking-[-0.04em] leading-[0.92] headline-safe whitespace-pre-line max-w-[14ch]"
           >
             {t('contact.title')}
           </motion.h2>
+
           <motion.p
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.3 }}
-            className="mt-6 text-sm md:text-base text-white/85 font-body font-light max-w-2xl leading-snug"
+            className="lg:col-span-4 lg:pl-6 lg:border-l lg:border-forest-800/15 text-sm md:text-base text-forest-900/80 font-body font-light leading-snug max-w-[44ch] self-end"
           >
             {t('contact.description')}
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-          {/* Info */}
+        {/* Split: info (5 cols) + form (7 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-10">
+          {/* Info — editorial card with hairline rows */}
           <motion.div
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.4 }}
-            className="liquid-glass rounded-[1.25rem] p-6 md:p-8 flex flex-col gap-5"
+            className="lg:col-span-5"
           >
-            <div>
-              <div className="text-xs text-white/70 font-body tracking-wide mb-1">
-                {t('contact.info.labels.contact')}
+            <div className="border-t border-forest-800/20">
+              <div className="py-5 border-b border-forest-800/15">
+                <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-1 flex items-center gap-2">
+                  <span className="eco-leaf-icon" />
+                  {t('contact.info.labels.contact')}
+                </div>
+                <div className="text-xl md:text-2xl font-display text-forest-950 tracking-[-0.02em]">
+                  {t('contact.info.contactPerson')}
+                </div>
               </div>
-              <div className="text-lg text-white font-body font-medium">
-                {t('contact.info.contactPerson')}
+              <div className="py-5 border-b border-forest-800/15">
+                <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-1">
+                  {t('contact.info.labels.phone')}
+                </div>
+                <a
+                  href={`tel:${SITE.contact.info.phone}`}
+                  className="font-mono text-2xl md:text-3xl text-forest-950 tabular-nums tracking-[-0.02em] hover:text-sage-700 transition-colors"
+                >
+                  {SITE.contact.info.phone}
+                </a>
               </div>
-            </div>
-
-            <div className="h-px bg-white/10" />
-
-            <div>
-              <div className="text-xs text-white/70 font-body tracking-wide mb-1">
-                {t('contact.info.labels.phone')}
+              <div className="py-5 border-b border-forest-800/15">
+                <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-1">
+                  {t('contact.info.labels.email')}
+                </div>
+                <a
+                  href={`mailto:${SITE.contact.info.email}`}
+                  className="text-base md:text-lg text-forest-950 font-body hover:text-sage-700 transition-colors break-all"
+                >
+                  {SITE.contact.info.email}
+                </a>
               </div>
-              <a
-                href={`tel:${SITE.contact.info.phone}`}
-                className="display-num text-white hover:text-white/80 transition-colors"
-              >
-                {SITE.contact.info.phone}
-              </a>
-            </div>
-
-            <div className="h-px bg-white/10" />
-
-            <div>
-              <div className="text-xs text-white/70 font-body tracking-wide mb-1">
-                {t('contact.info.labels.email')}
-              </div>
-              <a
-                href={`mailto:${SITE.contact.info.email}`}
-                className="text-base md:text-lg text-white font-body hover:text-white/80 transition-colors break-all"
-              >
-                {SITE.contact.info.email}
-              </a>
-            </div>
-
-            <div className="h-px bg-white/10" />
-
-            <div>
-              <div className="text-xs text-white/70 font-body tracking-wide mb-1">
-                {t('contact.info.labels.address')}
-              </div>
-              <div className="text-sm md:text-base text-white font-body font-light leading-relaxed">
-                {t('contact.info.address')}
+              <div className="py-5 border-b border-forest-800/15">
+                <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-1">
+                  {t('contact.info.labels.address')}
+                </div>
+                <div className="text-sm md:text-base text-forest-900/85 font-body font-light leading-snug max-w-[40ch]">
+                  {t('contact.info.address')}
+                </div>
               </div>
             </div>
+
+            {/* Social media + parent site — icon row */}
+            <motion.div
+              {...fadeUp}
+              transition={{ ...fadeUp.transition, delay: 0.55 }}
+              className="mt-8"
+            >
+              <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-3 flex items-center gap-2">
+                <span className="eco-leaf-icon" />
+                {t('contact.followUs')}
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://www.youtube.com/@besteco"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('social.youtube')}
+                  className="w-10 h-10 rounded-full border border-forest-800/20 flex items-center justify-center text-forest-800 hover:bg-sage-500 hover:text-forest-950 hover:border-sage-500 transition-colors"
+                >
+                  <YouTubeIcon size={18} />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@bestecolena?_r=1&_t=ZP-93gWmcf5aBz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('social.tiktok')}
+                  className="w-10 h-10 rounded-full border border-forest-800/20 flex items-center justify-center text-forest-800 hover:bg-sage-500 hover:text-forest-950 hover:border-sage-500 transition-colors"
+                >
+                  <TikTokIcon size={18} />
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61583636902449"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('social.facebook')}
+                  className="w-10 h-10 rounded-full border border-forest-800/20 flex items-center justify-center text-forest-800 hover:bg-sage-500 hover:text-forest-950 hover:border-sage-500 transition-colors"
+                >
+                  <FacebookIcon size={18} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/notifications/?filter=all"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('social.linkedin')}
+                  className="w-10 h-10 rounded-full border border-forest-800/20 flex items-center justify-center text-forest-800 hover:bg-sage-500 hover:text-forest-950 hover:border-sage-500 transition-colors"
+                >
+                  <LinkedInIcon size={18} />
+                </a>
+                <a
+                  href="http://www.bestinc.com.hk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('social.parent')}
+                  className="w-10 h-10 rounded-full border border-forest-800/20 flex items-center justify-center text-forest-800 hover:bg-sage-500 hover:text-forest-950 hover:border-sage-500 transition-colors"
+                >
+                  <ParentSiteIcon size={18} />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Closing editorial line */}
+            <p className="mt-8 text-lg md:text-xl font-display text-forest-950 tracking-[-0.025em] leading-snug max-w-[36ch]">
+              {t('contact.replyWindow')}
+            </p>
           </motion.div>
 
           {/* Form */}
@@ -164,15 +285,16 @@ const Contact: React.FC = () => {
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.55 }}
             onSubmit={onSubmit}
-            className="liquid-glass rounded-[1.25rem] p-6 md:p-8 flex flex-col gap-4"
+            className="lg:col-span-7 lg:pl-8 lg:border-l lg:border-forest-800/15"
           >
-            <div className="text-sm font-body text-white/80 mb-2">
+            <div className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-600 mb-6 flex items-center gap-2">
+              <span className="eco-leaf-icon" />
               {t('contact.formTitle')}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-5">
               <div>
-                <label className="text-xs text-white/70 font-body tracking-wide block mb-1.5">
+                <label className="font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/55 block mb-2">
                   {t('contact.form.name')}
                 </label>
                 <input
@@ -182,101 +304,123 @@ const Contact: React.FC = () => {
                   value={form.name}
                   onChange={onChange}
                   placeholder={t('contact.form.placeholder.name')}
-                  className="w-full liquid-glass rounded-full px-4 py-2.5 text-sm font-body font-light text-white placeholder-white/40 outline-none focus:bg-white/10 transition-colors"
+                  className="w-full bg-transparent border-b border-forest-800/25 focus:border-sage-600 py-2.5 text-base text-forest-950 font-body font-light placeholder-forest-800/35 outline-none transition-colors"
                 />
               </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className="font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/55 block mb-2">
+                    {t('contact.form.phone')}
+                  </label>
+                  <input
+                    name="phone"
+                    type="tel"
+                    required
+                    value={form.phone}
+                    onChange={onChange}
+                    placeholder={t('contact.form.placeholder.phone')}
+                    className="w-full bg-transparent border-b border-forest-800/25 focus:border-sage-600 py-2.5 text-base text-forest-950 font-body font-light placeholder-forest-800/35 outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/55 block mb-2">
+                    {t('contact.form.email')}
+                  </label>
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={onChange}
+                    placeholder={t('contact.form.placeholder.email')}
+                    className="w-full bg-transparent border-b border-forest-800/25 focus:border-sage-600 py-2.5 text-base text-forest-950 font-body font-light placeholder-forest-800/35 outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="text-xs text-white/70 font-body tracking-wide block mb-1.5">
-                  {t('contact.form.phone')}
+                <label className="font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/55 block mb-2">
+                  {t('contact.form.type')}
                 </label>
-                <input
-                  name="phone"
-                  type="tel"
-                  required
-                  value={form.phone}
+                <select
+                  name="type"
+                  value={form.type}
                   onChange={onChange}
-                  placeholder={t('contact.form.placeholder.phone')}
-                  className="w-full liquid-glass rounded-full px-4 py-2.5 text-sm font-body font-light text-white placeholder-white/40 outline-none focus:bg-white/10 transition-colors"
+                  className="w-full bg-transparent border-b border-forest-800/25 focus:border-sage-600 py-2.5 text-base text-forest-950 font-body font-light outline-none transition-colors appearance-none cursor-pointer"
+                >
+                  {types.map((tt) => (
+                    <option key={tt.value} value={tt.value}>
+                      {tt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/55 block mb-2">
+                  {t('contact.form.message')}
+                </label>
+                <textarea
+                  name="message"
+                  required
+                  rows={4}
+                  value={form.message}
+                  onChange={onChange}
+                  placeholder={t('contact.form.placeholder.message')}
+                  className="w-full bg-transparent border-b border-forest-800/25 focus:border-sage-600 py-2.5 text-base text-forest-950 font-body font-light placeholder-forest-800/35 outline-none transition-colors resize-none"
                 />
               </div>
-            </div>
 
-            <div>
-              <label className="text-xs text-white/70 font-body tracking-wide block mb-1.5">
-                {t('contact.form.email')}
-              </label>
-              <input
-                name="email"
-                type="email"
-                required
-                value={form.email}
-                onChange={onChange}
-                placeholder={t('contact.form.placeholder.email')}
-                className="w-full liquid-glass rounded-full px-4 py-2.5 text-sm font-body font-light text-white placeholder-white/40 outline-none focus:bg-white/10 transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs text-white/70 font-body tracking-wide block mb-1.5">
-                {t('contact.form.type')}
-              </label>
-              <select
-                name="type"
-                value={form.type}
-                onChange={onChange}
-                className="w-full liquid-glass rounded-full px-4 py-2.5 text-sm font-body font-light text-white outline-none appearance-none"
-                style={{ backgroundColor: 'rgba(20, 20, 20, 0.6)' }}
-              >
-                {types.map((tt) => (
-                  <option
-                    key={tt.value}
-                    value={tt.value}
-                    style={{ background: '#111', color: '#fff' }}
-                  >
-                    {tt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="text-xs text-white/70 font-body tracking-wide block mb-1.5">
-                {t('contact.form.message')}
-              </label>
-              <textarea
-                name="message"
-                required
-                rows={4}
-                value={form.message}
-                onChange={onChange}
-                placeholder={t('contact.form.placeholder.message')}
-                className="w-full liquid-glass rounded-2xl px-4 py-3 text-sm font-body font-light text-white placeholder-white/40 outline-none focus:bg-white/10 transition-colors resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === 'sending'}
-              className="liquid-glass-strong rounded-full px-6 py-3 inline-flex items-center justify-center gap-2 text-white text-sm font-body font-medium hover:bg-white/10 transition-colors disabled:opacity-50"
-            >
-              {status === 'sending' ? t('contact.form.sending') : t('contact.form.submit')}
-              <ArrowUpRight size={16} />
-            </button>
-
-            {status === 'success' && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="liquid-glass rounded-full px-4 py-2 text-center text-sm text-white font-body"
-              >
-                {t('contact.form.success')}
-              </motion.div>
-            )}
-            {status === 'error' && (
-              <div className="text-sm text-red-300 font-body text-center">
-                {t('contact.form.error')}
+              {/* Honeypot — hidden from real users, fills in to trap bots. */}
+              <div className="absolute opacity-0 pointer-events-none -left-[10000px]" aria-hidden="true">
+                <label htmlFor="website">Website (leave empty)</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
               </div>
-            )}
+
+              <div className="pt-3 flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="inline-flex items-center gap-2 rounded-full bg-sage-500 text-forest-950 px-7 py-3 font-body font-semibold hover:bg-sage-400 active:scale-[0.98] transition-all disabled:opacity-50"
+                >
+                  {status === 'sending' ? t('contact.form.sending') : t('contact.form.submit')}
+                  <ArrowUpRight size={16} />
+                </button>
+                {status === 'success' && (
+                  <motion.span
+                    role="status"
+                    aria-live="polite"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="font-mono text-xs uppercase tracking-eyebrow text-sage-700 inline-flex items-center gap-2"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-sage-600 text-white text-[10px] inline-flex items-center justify-center">✓</span>
+                    {t('contact.form.success')}
+                  </motion.span>
+                )}
+                {status === 'error' && (
+                  <span role="alert" className="text-sm text-red-700 font-body inline-flex items-center gap-3 flex-wrap">
+                    {t('contact.form.error')}
+                    <button
+                      type="button"
+                      onClick={() => setStatus('idle')}
+                      className="text-xs underline underline-offset-2 hover:text-red-800"
+                    >
+                      {t('contact.form.retry', { defaultValue: 'Try again' })}
+                    </button>
+                  </span>
+                )}
+              </div>
+            </div>
           </motion.form>
         </div>
 
@@ -284,34 +428,24 @@ const Contact: React.FC = () => {
         <motion.div
           {...fadeUp}
           transition={{ ...fadeUp.transition, delay: 0.7 }}
-          className="mt-auto pt-12"
+          className="mt-16 md:mt-24 pt-8 border-t border-forest-800/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-eyebrow text-forest-800/55"
         >
-          <div className="liquid-glass rounded-[1.25rem] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <div className="font-display text-2xl md:text-3xl tracking-[-1px] text-white">
-                {t('footer.company')}
-              </div>
-              <div className="text-xs text-white/70 font-body font-light mt-1">
-                {t('footer.copyright')} · {t('footer.rights')}
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {SITE.nav.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() =>
-                    document
-                      .getElementById(item.id)
-                      ?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                  className="liquid-glass rounded-full px-4 py-2 text-sm text-white/90 font-body hover:text-white hover:bg-white/10 transition-colors"
-                >
-                  {t(item.labelKey)}
-                </button>
-              ))}
-            </div>
-          </div>
+          <span className="flex items-center gap-2">
+            <span className="eco-leaf-icon text-sage-600" />
+            © {new Date().getFullYear()} {t('footer.company')} · {t('footer.rights')}
+          </span>
+          <span className="flex items-center gap-3 flex-wrap">
+            {SITE.nav.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(pathMap[item.id] ?? `/${item.id}`)}
+                className="text-forest-800/65 hover:text-sage-700 transition-colors"
+              >
+                {t(item.labelKey)}
+              </button>
+            ))}
+          </span>
         </motion.div>
       </div>
     </section>

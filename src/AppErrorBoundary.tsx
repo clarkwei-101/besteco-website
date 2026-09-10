@@ -29,8 +29,8 @@ export class AppErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div style={{padding: 40, color: '#fff', background: '#0f172a', minHeight: '100vh', fontFamily: 'sans-serif'}}>
-          <h1 style={{color: '#ef4444'}}>页面加载出错</h1>
-          <p>{this.state.error?.message || '未知错误'}</p>
+          <h1 style={{color: '#ef4444'}}>Page failed to load</h1>
+          <p>{this.state.error?.message || 'Unknown error'}</p>
           <pre style={{background: '#1e293b', padding: 16, borderRadius: 8, overflow: 'auto', fontSize: 12}}>
             {this.state.error?.stack}
           </pre>

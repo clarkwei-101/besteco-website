@@ -4,39 +4,122 @@
     "products": "Sản Phẩm",
     "news": "Tin Tức",
     "certificates": "Chứng Nhận",
-    "contact": "Liên Hệ"
+    "contact": "Liên Hệ",
+    "team": "Team",
+    "showcase": "Showcase",
+    "advantages": "Lợi thế",
+    "partners": "Đối tác",
+    "faq": "FAQ"
   },
   "hero": {
     "title": "Cùng Nhau Làm Trái Đất Xanh Hơn",
     "subtitle": "Tập trung vào vật liệu mới sinh học, thay thế nhựa bằng tre, thúc đẩy kinh tế tuần hoàn",
     "cta": "Tìm Hiểu Thêm",
-    "watchVideo": "Xem Video"
+    "watchVideo": "Xem Video",
+    "badge": "2026 Q3 — Đặt chỗ công suất",
+    "ctaPrimary": "Liên hệ",
+    "ctaSecondary": "Liên hệ",
+    "issue": "Số 26 · Q3",
+    "scroll": "Cuộn",
+    "bioMaterials": "Sợi tre\nBã mía\nBột giấy tái chế",
+    "carbonCalculator": "Máy tính carbon",
+    "bioBasedCo": "Công ty vật liệu sinh học",
+    "index": "00 / Mục lục — Trái Đất, xanh hơn",
+    "trusted": [
+      "甘蔗渣模塑",
+      "竹纤维制品",
+      "再生纸浆",
+      "秸秆板材",
+      "OEM/ODM"
+    ],
+    "stats": {
+      "ip": {
+        "value": "283",
+        "unit": "mục",
+        "label": "Quyền sở hữu trí tuệ độc lập"
+      },
+      "bio": {
+        "value": "100",
+        "unit": "%",
+        "label": "Vật liệu phân hủy sinh học"
+      },
+      "brands": {
+        "value": "140+",
+        "unit": "",
+        "label": "Thương hiệu đối tác"
+      },
+      "lead": {
+        "value": "6",
+        "unit": "tuần",
+        "label": "Thời gian giao hàng trung bình"
+      }
+    },
+    "languagesLine": "CN · EN · DE · VI",
+    "factoryAlt": "Cơ sở sản xuất Longyan, Phúc Kiến"
   },
   "about": {
     "title": "Về Chúng Tôi",
-    "subtitle": "BestEco Chuỗi Công Nghiệp (Thâm Quyến) Công Ty TNHH",
     "description": "BestEco Chuỗi Công Nghiệp (Thâm Quyến) Công Ty TNHH là doanh nghiệp công nghệ cao chuyên về vật liệu mới sinh học, tận dụng tài nguyên phế phẩm nông lâm nghiệp và tái chế chất thải giấy gỗ.",
-    "mission": "Sứ Mệnh",
-    "missionText": "Cùng Nhau Làm Trái Đất Xanh Hơn",
-    "vision": "Tầm Nhìn",
-    "visionText": "Trở thành nhà cung cấp vật liệu sinh học hàng đầu thế giới",
-    "strategy": "Chiến Lược Phát Triển",
-    "strategyText": "Thực hiện chiến lược quốc gia 'Thay thế nhựa bằng tre'",
     "features": {
       "title": "Lợi Thế Cốt Lõi",
-      "tech": "Công Nghệ Tiên Tiến",
-      "techDesc": "283 Quyền sở hữu trí tuệ độc lập",
-      "quality": "Đảm Bảo Chất Lượng",
-      "qualityDesc": "Doanh nghiệp công nghệ cao quốc gia",
-      "green": "Thân Thiện Môi Trường",
-      "greenDesc": "Vật liệu phân hủy sinh học 100%",
-      "service": "Dịch Vụ Chuyên Nghiệp",
-      "serviceDesc": "Dịch vụ OEM/ODM một cửa"
-    }
+      "items": [
+        {
+          "value": "283",
+          "label": "项自主知识产权",
+          "desc": "技术领先"
+        },
+        {
+          "value": "100%",
+          "label": "可降解材料",
+          "desc": "绿色环保"
+        },
+        {
+          "value": "OEM",
+          "label": "ODM 一站式服务",
+          "desc": "服务专业"
+        },
+        {
+          "value": "高新",
+          "label": "国家高新技术企业",
+          "desc": "品质保证"
+        }
+      ]
+    },
+    "label": "// Giới thiệu",
+    "sectionLabel": "01 / Giới thiệu",
+    "pillars": [
+      {
+        "label": "Sứ mệnh",
+        "title": "Cùng nhau, hãy làm Trái Đất xanh hơn"
+      },
+      {
+        "label": "Tầm nhìn",
+        "title": "Người dẫn đầu toàn cầu về vật liệu mới gốc sinh học"
+      },
+      {
+        "label": "Chiến lược",
+        "title": "Thực hiện chính sách \"Tre thay nhựa\""
+      }
+    ],
+    "pillarsTitle": "Trụ cột cốt lõi",
+    "ipLabel": "Sở hữu trí tuệ độc lập",
+    "itemsUnit": "mục",
+    "nationalStandards": "Tiêu chuẩn quốc gia soạn thảo",
+    "manufacturingHubs": "Cơ sở sản xuất",
+    "biodegradable": "Phân hủy sinh học",
+    "factory": {
+      "badge": "Nhà máy",
+      "title": "100 Thành phố · 100 Nhà máy",
+      "tag": "CN · 2026",
+      "location": "Thâm Quyến · Phiên Ngung · Long Nham",
+      "region": "Longyan, Phúc Kiến"
+    },
+    "rawMaterial": "Vật liệu rơm rạ nông nghiệp",
+    "productionLine": "Tích hợp toàn chuỗi — từ sợi đến thành phẩm",
+    "integrated": "Tích hợp hoàn toàn"
   },
   "products": {
     "title": "Trung Tâm Sản Phẩm",
-    "subtitle": "Sản Phẩm Ép Giấy",
     "description": "Được làm từ vật liệu phân hủy sinh học 100%, đáp ứng tiêu chuẩn môi trường quốc tế",
     "items": [
       {
@@ -102,11 +185,88 @@
         "desc": "Tái chế giấy để giảm phá rừng"
       }
     ],
-    "viewAll": "Xem Tất Cả Sản Phẩm"
+    "label": "// Sản phẩm",
+    "sectionLabel": "02 / Sản phẩm",
+    "materialsLabel": "Bã mía · Tre · Bột giấy tái chế",
+    "footerTag": "100% phân hủy sinh học · có thể ủ · an toàn lò vi sóng",
+    "productLibrary": "Thư viện sản phẩm",
+    "lids": "Nắp · Cốc · Khay · Tấm · Hộp · Dao thìa",
+    "browse": "Xem danh mục",
+    "materialsIndex": "Chỉ mục vật liệu",
+    "fiberStreams": "{n} dòng sợi",
+    "catalogue": "Danh mục sản phẩm",
+    "realSamples": "mẫu sản xuất thực",
+    "extended": {
+      "0": {
+        "label": "Nắp tam giác 90 mm",
+        "spec": "STARBUCKS"
+      },
+      "1": {
+        "label": "Nắp tròn 90 mm",
+        "spec": "90 mm"
+      },
+      "2": {
+        "label": "Nắp CAUTION",
+        "spec": "90 mm"
+      },
+      "3": {
+        "label": "Nắp phân hủy 100%",
+        "spec": "BPI"
+      },
+      "4": {
+        "label": "Nắp cấp thực phẩm",
+        "spec": "LFGB"
+      },
+      "5": {
+        "label": "Nắp phân hủy",
+        "spec": "COMPOSTABLE"
+      },
+      "6": {
+        "label": "Nắp chứng nhận BPI",
+        "spec": "BPI"
+      },
+      "7": {
+        "label": "Nắp tối giản A02",
+        "spec": "OEM"
+      },
+      "8": {
+        "label": "Cốc bã mía 8 oz",
+        "spec": "8 oz"
+      },
+      "9": {
+        "label": "Cốc bã mía 12 oz",
+        "spec": "12 oz"
+      },
+      "10": {
+        "label": "Hộp cơm vuông",
+        "spec": "Vuông"
+      },
+      "11": {
+        "label": "Chén bã mía nhỏ",
+        "spec": "Chén"
+      },
+      "12": {
+        "label": "Đĩa bã mía tự nhiên",
+        "spec": "10 in"
+      },
+      "13": {
+        "label": "Hộp burger",
+        "spec": "Burger"
+      },
+      "14": {
+        "label": "Đĩa 3 ngăn 8,86\"",
+        "spec": "3-ngăn"
+      },
+      "15": {
+        "label": "Burger ngoài trời",
+        "spec": "Đang dùng"
+      }
+    },
+    "catalogueSubtitle": "16 sản phẩm thực",
+    "catalogueTitle": "Danh mục sản phẩm"
   },
   "advantages": {
     "title": "Lợi Thế Của Chúng Tôi",
-    "subtitle": "Tại Sao Chọn Chúng Tôi",
     "items": [
       {
         "title": "Tích Hợp Chuỗi Đầy Đủ",
@@ -128,31 +288,107 @@
         "desc": "Dịch vụ toàn diện từ đánh giá đến sản xuất hàng loạt",
         "tags": []
       }
-    ]
+    ],
+    "label": "// Lợi thế",
+    "description": "Tích hợp toàn chuỗi từ nguyên liệu đến thành phẩm — thiết kế, nguyên mẫu, sản xuất hàng loạt và giao hàng.",
+    "sectionLabel": "03 / Lợi thế",
+    "subtitle": "Tại sao chúng tôi",
+    "endOfAdvantages": "Hết lợi thế",
+    "nextSection": "04 / Đối tác ↓"
   },
   "news": {
     "title": "Tin Tức",
-    "subtitle": "Cập Nhật Tin Mới",
-    "companyNews": "Tin Công Ty",
-    "industryNews": "Tin Ngành",
     "readMore": "Đọc Thêm",
-    "viewAll": "Xem Tất Cả"
+    "label": "// Tin tức",
+    "description": "Cập nhật các phát triển mới nhất của BestEco và xu hướng ngành vật liệu gốc sinh học.",
+    "companyTab": "Công ty",
+    "industryTab": "Ngành",
+    "company": [
+      {
+        "date": "2026-01-12",
+        "title": "BestEco Industrial Chain (Thâm Quyến) chính thức ra mắt trang web",
+        "excerpt": "Công ty công nghệ cao chuyên về vật liệu mới gốc sinh học, tận dụng rơm rạ nông nghiệp và tái chế giấy-gỗ thải. Cơ sở sản xuất tại Phiên Ngung (Quảng Châu) và Long Nham (Phúc Kiến)."
+      },
+      {
+        "date": "2025-11-13",
+        "title": "Ủy ban đúc bột giấy của Hiệp hội Bao bì Trung Quốc thăm BestEco",
+        "excerpt": "Tổng thư ký Huang Junyan và Phó tổng thư ký Wang Weihong đã đến thăm BestEco."
+      },
+      {
+        "date": "2023-12-05",
+        "title": "Xây dựng \"Đường sắt cao tốc nông nghiệp\" — Shenzhen Baishida",
+        "excerpt": "Thành lập năm 2005, trụ sở tại Quận Guangming mới của Thâm Quyến."
+      },
+      {
+        "date": "2023-07-06",
+        "title": "Đội làm việc Zhenpin thăm Baishida",
+        "excerpt": "Sáng ngày 6 tháng 7, đội Zhenpin Market Operation Technology đã đến thăm Shenzhen Baishida Technology."
+      },
+      {
+        "date": "2022-07-27",
+        "title": "Từ đại lý đến người đặt tiêu chuẩn quốc gia",
+        "excerpt": "Quận Guangming định vị mình là \"thành phố khoa học đang chuyển hóa\"."
+      },
+      {
+        "date": "2020-03-27",
+        "title": "Tiêu điểm cựu sinh viên — Wei Dongjin",
+        "excerpt": "Wei Dongjin, MBA từ City University of Hong Kong, Chủ tịch Shenzhen Baishida."
+      },
+      {
+        "date": "2017-06-27",
+        "title": "Mười năm tinh luyện — Shenzhen Baishida",
+        "excerpt": "Thành lập năm 2005, doanh nghiệp công nghệ cao quốc gia với 8 công ty con."
+      }
+    ],
+    "industry": [
+      {
+        "date": "2026-02-18",
+        "title": "Mở rộng chính sách Tre thay nhựa, ứng dụng sợi tre tăng",
+        "excerpt": "Hướng dẫn chung của NDRC và MEE Trung Quốc khuyến khích sản phẩm tre thay thế nhựa."
+      },
+      {
+        "date": "2025-12-10",
+        "title": "Lệnh cấm nhựa toàn cầu siết chặt — cơ hội đúc bột giấy tăng",
+        "excerpt": "Chỉ thị SUP của EU, AB 2236 của California và các quy định khác thúc đẩy thị trường bao bì phân hủy sinh học toàn cầu."
+      },
+      {
+        "date": "2025-09-05",
+        "title": "Thị trường vật liệu mới gốc sinh học Trung Quốc vượt 300 tỷ RMB",
+        "excerpt": "Theo Báo cáo Phát triển Công nghiệp Sinh học Trung Quốc, thị trường đạt 310 tỷ RMB năm 2024 (+18,6% YoY)."
+      },
+      {
+        "date": "2025-05-21",
+        "title": "Sử dụng tài nguyên bã mía đạt bước đột phá mới",
+        "excerpt": "Dây chuyền công nghiệp nano-cellulose từ bã mía đầu tiên của Trung Quốc ra mắt tại Quảng Tây."
+      },
+      {
+        "date": "2024-11-14",
+        "title": "Tiêu chuẩn nhóm ngành đúc bột giấy đầu tiên được công bố",
+        "excerpt": "Yêu cầu kỹ thuật chung cho sản phẩm đúc bột giấy lấp đầy khoảng trống tiêu chuẩn."
+      }
+    ],
+    "sectionLabel": "06 / Tin tức",
+    "featured": "Nổi bật ·",
+    "realScene": "Cảnh thực ·",
+    "entriesCount": "{n} mục",
+    "endOfNews": "Hết tin",
+    "nextSection": "07 / Chứng nhận ↓"
   },
   "contact": {
     "title": "Liên Hệ",
-    "subtitle": "Rất Hân Hạnh Hợp Tác",
     "info": {
-      "contact": "Người Liên Hệ",
       "contactPerson": "Ông Lý",
       "phone": "Điện Thoại",
-      "phoneNumber": "19075380186",
       "email": "Email",
-      "emailAddress": "besteco.info@bestinc.com.hk",
       "address": "Địa Chỉ",
-      "addressText": "Phòng 2301, Khối A, Tòa Nhà 4, Công Viên Công Nghệ Bang Kai, Đường Phượng Hoàng, Quận Quang Minh, Thâm Quyến, Quảng Đông, Trung Quốc"
+      "labels": {
+        "contact": "Liên hệ",
+        "phone": "Điện thoại",
+        "email": "Email",
+        "address": "Địa chỉ"
+      }
     },
     "form": {
-      "title": "Gửi Tin Nhắn",
       "name": "Tên/Công Ty",
       "phone": "Số Điện Thoại",
       "email": "Email",
@@ -183,17 +419,27 @@
         "phone": "Vui lòng nhập số điện thoại của bạn",
         "email": "Vui lòng nhập địa chỉ email của bạn",
         "message": "Vui lòng nhập yêu cầu của bạn..."
-      }
+      },
+      "error": "Gửi thất bại. Vui lòng gọi 19075380186 hoặc gửi email đến besteco.info@bestinc.com.hk.",
+      "sending": "Đang gửi…",
+      "retry": "Thử lại"
     },
-    "social": {
-      "title": "Theo Dõi Chúng Tôi",
-      "desc": "Nhận tin tức và ưu đãi mới nhất"
-    }
+    "label": "// Liên hệ",
+    "sectionLabel": "07 / Liên hệ",
+    "description": "Liên hệ với chúng tôi để hỏi về sản phẩm, hợp tác kinh doanh hoặc hỗ trợ kỹ thuật — chúng tôi sẽ phản hồi nhanh nhất có thể.",
+    "formTitle": "// Để lại tin nhắn",
+    "replyWindow": "Thời gian phản hồi: dưới 48 giờ vào ngày làm việc.",
+    "followUs": "Theo dõi",
+    "locales": "CN · EN · DE · AR"
   },
   "footer": {
     "company": "BestEco Chuỗi Công Nghiệp (Thâm Quyến) Công Ty TNHH",
     "copyright": "Bản Quyền",
-    "rights": "Mọi Quyền Được Bảo Lưu"
+    "rights": "Mọi Quyền Được Bảo Lưu",
+    "quickLinks": "Liên kết nhanh",
+    "privacyPolicy": "Chính sách bảo mật",
+    "termsOfService": "Điều khoản dịch vụ",
+    "madeWith": "Vì một hành tinh xanh hơn"
   },
   "social": {
     "wechat": "WeChat",
@@ -201,7 +447,11 @@
     "linkedin": "LinkedIn",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "twitter": "Twitter"
+    "twitter": "Twitter",
+    "youtube": "YouTube",
+    "xiaohongshu": "Xiaohongshu",
+    "tiktok": "TikTok",
+    "parent": "Công ty mẹ"
   },
   "carbon": {
     "title": "Carbon Footprint Calculator",
@@ -227,5 +477,502 @@
     "period_30": "30 Days",
     "period_90": "90 Days",
     "period_365": "1 Year"
+  },
+  "lang": {
+    "switch": "Ngôn ngữ",
+    "current": "Tiếng Việt"
+  },
+  "partners": {
+    "label": "// Đối tác",
+    "title": "Cùng xây\ntương lai xanh",
+    "description": "Chúng tôi đã thiết lập quan hệ đối tác chiến lược lâu dài với các nhà cung cấp chất lượng, tổ chức chứng nhận và tổ chức ngành trên toàn thế giới.",
+    "categories": [
+      {
+        "key": "certification",
+        "label": "认证机构"
+      },
+      {
+        "key": "supplier",
+        "label": "原料供应商"
+      },
+      {
+        "key": "association",
+        "label": "行业伙伴"
+      }
+    ],
+    "items": {
+      "certification": [
+        {
+          "name": "FSC 森林管理委员会",
+          "logo": "h11.jpg",
+          "desc": "森林可持续管理认证"
+        },
+        {
+          "name": "BRC 全球食品安全标准",
+          "logo": "h12.jpg",
+          "desc": "食品安全管理体系认证"
+        },
+        {
+          "name": "FDA 美国食品药品管理局",
+          "logo": "h1.jpg",
+          "desc": "食品接触材料认证"
+        },
+        {
+          "name": "SGS 瑞士通用公证行",
+          "logo": "h5.jpg",
+          "desc": "全球检测认证服务"
+        }
+      ],
+      "supplier": [
+        {
+          "name": "中国包装联合会",
+          "logo": "h7.jpg",
+          "desc": "纸浆模塑包装专业委员会"
+        },
+        {
+          "name": "福建龙岩甘蔗产业基地",
+          "logo": "h8.jpg",
+          "desc": "甘蔗渣原料供应"
+        },
+        {
+          "name": "湖南工业大学",
+          "logo": "h9.jpg",
+          "desc": "产学研合作单位"
+        },
+        {
+          "name": "圳品市场运营科技",
+          "logo": "h10.jpg",
+          "desc": "市场运营战略合作"
+        }
+      ],
+      "association": [
+        {
+          "name": "广东省专精特新企业联盟",
+          "logo": "h7.jpg",
+          "desc": "中小企业创新发展平台"
+        },
+        {
+          "name": "深圳市高新企业协会",
+          "logo": "h8.jpg",
+          "desc": "高新技术企业交流合作"
+        },
+        {
+          "name": "光明区科技创新中心",
+          "logo": "h9.jpg",
+          "desc": "区域科技创新载体"
+        },
+        {
+          "name": "香港城市大学 EMBA 校友会",
+          "logo": "h10.jpg",
+          "desc": "高端人才资源对接"
+        }
+      ]
+    },
+    "brands": {
+      "certLogos": [
+        {
+          "name": "Starbucks"
+        },
+        {
+          "name": "McDonald's"
+        },
+        {
+          "name": "Nestlé"
+        },
+        {
+          "name": "Burger King"
+        },
+        {
+          "name": "Pizza Hut"
+        },
+        {
+          "name": "Costco"
+        },
+        {
+          "name": "Hema"
+        },
+        {
+          "name": "Zespri"
+        },
+        {
+          "name": "Tim Hortons"
+        },
+        {
+          "name": "HEYTEA"
+        },
+        {
+          "name": "Nayuki"
+        },
+        {
+          "name": "McCafé"
+        },
+        {
+          "name": "Maxim's Cakes"
+        },
+        {
+          "name": "Walmart"
+        },
+        {
+          "name": "luckin coffee"
+        },
+        {
+          "name": "Meituan Waimai"
+        }
+      ],
+      "supplierLogos": [
+        {
+          "name": "Yonghui"
+        },
+        {
+          "name": "World Centric"
+        },
+        {
+          "name": "Huhtamaki"
+        },
+        {
+          "name": "Footprint"
+        },
+        {
+          "name": "Guming"
+        }
+      ]
+    },
+    "sectionLabel": "05 / Đối tác",
+    "subtitle": "Thương hiệu thật · Chuỗi cung ứng thật",
+    "brandPartners": "Đối tác thương hiệu",
+    "brandPartnersCount": "thương hiệu toàn cầu",
+    "supplyTitle": "Đối tác cung ứng & ngành",
+    "supplyCount": "liên minh",
+    "networkTitle": "Phạm vi mạng lưới",
+    "endOfPartners": "Hết đối tác",
+    "brandRow": {
+      "label": "01 — Thương hiệu",
+      "count": "16 thương hiệu",
+      "names": "Starbucks · McDonald's · Costco · Walmart",
+      "desc": "Thương hiệu Tier-1 trong dịch vụ ăn uống, bán lẻ và khách sạn — cung cấp hơn 3 năm."
+    },
+    "supplyRow": {
+      "label": "02 — Cung ứng",
+      "count": "5 đối tác",
+      "names": "Yonghui · World Centric · Huhtamaki",
+      "desc": "Dây chuyền đóng gói liên doanh, phát triển ODM và dòng sợi truy xuất nguồn gốc."
+    },
+    "reachRow": {
+      "label": "03 — Phạm vi",
+      "count": "6 châu lục",
+      "names": "NA · EU · APAC · LATAM · MEA · OCE",
+      "desc": "Phân phối tại hơn 60 quốc gia qua các hub khu vực và hợp đồng vận tải trực tiếp."
+    }
+  },
+  "certificates": {
+    "label": "// Chứng nhận",
+    "title": "283 Quyền sở hữu trí tuệ độc lập",
+    "description": "Doanh nghiệp công nghệ cao quốc gia với hơn một trăm bằng sáng chế, danh hiệu và chứng nhận sản phẩm — bao gồm vật liệu, quy trình và thiết bị toàn diện.",
+    "total": "mục",
+    "categories": [
+      {
+        "key": "patent",
+        "label": "Bằng sáng chế"
+      },
+      {
+        "key": "honor",
+        "label": "Danh hiệu"
+      },
+      {
+        "key": "product",
+        "label": "Sản phẩm"
+      }
+    ],
+    "items": {
+      "patent": [
+        {
+          "code": "Sáng chế",
+          "name": "Vật liệu composite gốc sinh học gia cố sợi bã mía và phương pháp",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "Sáng chế",
+          "name": "Vật liệu composite phân hủy sinh học sợi tre / PLA và ứng dụng",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "Kiểu dáng công nghiệp",
+          "name": "Thiết bị điều khiển nhiệt độ cho máy đúc bột giấy",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "Kiểu dáng công nghiệp",
+          "name": "Máy tách nước và đúc bột giấy bã mía tích hợp",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "Sáng chế",
+          "name": "Quy trình sản xuất tấm sợi rơm cường độ cao",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "Kiểu dáng",
+          "name": "Khay thực phẩm có thể ủ (3 ngăn)",
+          "img": "h6.jpg"
+        }
+      ],
+      "honor": [
+        {
+          "code": "Hi-Tech",
+          "name": "Chứng nhận Doanh nghiệp Công nghệ cao Quốc gia",
+          "img": "h7.jpg"
+        },
+        {
+          "code": "SME",
+          "name": "SME chuyên biệt và tinh vi Quảng Đông",
+          "img": "h8.jpg"
+        },
+        {
+          "code": "ISO 9001",
+          "name": "Hệ thống Quản lý Chất lượng",
+          "img": "h9.jpg"
+        },
+        {
+          "code": "ISO 14001",
+          "name": "Hệ thống Quản lý Môi trường",
+          "img": "h10.jpg"
+        },
+        {
+          "code": "FSC",
+          "name": "Chứng nhận Hội đồng Quản lý Rừng",
+          "img": "h11.jpg"
+        },
+        {
+          "code": "BRC",
+          "name": "Tiêu chuẩn An toàn Thực phẩm Toàn cầu BRC",
+          "img": "h12.jpg"
+        }
+      ],
+      "product": [
+        {
+          "code": "FDA",
+          "name": "Chứng nhận tiếp xúc thực phẩm FDA Hoa Kỳ",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "LFGB",
+          "name": "An toàn thực phẩm LFGB Đức",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "OK Compost",
+          "name": "Chứng nhận OK Compost EU",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "BPI",
+          "name": "BPI Bắc Mỹ có thể ủ",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "SGS",
+          "name": "Báo cáo kiểm tra phân hủy sinh học SGS",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "CNAS",
+          "name": "Báo cáo kiểm tra phòng thí nghiệm CNAS",
+          "img": "h6.jpg"
+        }
+      ]
+    },
+    "sectionLabel": "06 / Chứng nhận",
+    "subtitle": "283 mục IP",
+    "viewItem": "Xem →",
+    "entriesIn": "{n} mục trong {cat}",
+    "nextSection": "07 / Liên hệ ↓"
+  },
+  "showcase": {
+    "sectionLabel": "04 / Trưng bày",
+    "realLabel": "Địa điểm thực · Con người thực",
+    "title": "Từ ruộng mía\nđến kệ hàng toàn cầu",
+    "description": "Mỗi sản phẩm bắt đầu từ một cánh đồng thực. BestEco vận hành sản xuất tích hợp theo chiều dọc từ phụ phẩm nông nghiệp ở Phúc Kiến và Quảng Đông đến bao bì thương hiệu trên sáu châu lục.",
+    "source": "01 / Nguồn",
+    "location": "Long Nham, Phúc Kiến",
+    "headline": "5.000 mẫu bã mía\nnguyên liệu theo hợp đồng",
+    "fibre": "02 / Sợi",
+    "bambooPulp": "Bột giấy tre · Sợi tự nhiên",
+    "fscChain": "Tre moso từ rừng bền vững · FSC chain-of-custody",
+    "material": "03 / Vật liệu",
+    "formulae": "6 công thức · 9–18mm",
+    "customColour": "Màu sắc và mật độ tùy chỉnh theo yêu cầu OEM",
+    "reach": "04 / Phạm vi",
+    "continents": "6 châu lục · 60+ nhà phân phối",
+    "regions": "NA · EU · APAC\nLATAM · MEA · OCE",
+    "community": "05 / Cộng đồng",
+    "ecoLiteracy": "Chương trình giáo dục sinh thái tại 12 trường",
+    "students": "Hơn 3.200 học sinh tiếp cận",
+    "fibreDetail": "06 / Chi tiết sợi",
+    "bagasseFibre": "Sợi bã mía"
+  },
+  "team": {
+    "sectionLabel": "02.5 / Đội ngũ",
+    "subtitle": "Đội ngũ cốt lõi",
+    "title": "Bộ não đằng sau\n283 bằng sáng chế",
+    "description": "Đội ngũ đa chức năng gồm các nhà khoa học vật liệu sinh học, các chuyên gia chuỗi cung ứng và chuyên gia tiêu chuẩn — cùng nhau thúc đẩy lĩnh vực bã mía và bột giấy tre.",
+    "worldBrands": "Đối tác thương hiệu toàn cầu",
+    "trustedBy": "thương hiệu toàn cầu tin tưởng BestEco",
+    "members": [
+      {
+        "tag": "P.01",
+        "name": "TS. Qiu Chengfeng",
+        "role": "Người hướng dẫn Tiến sĩ Khoa học Vật liệu, Đại học Xi'an Jiaotong\nChuyên gia \"Chương trình Ngàn Tài năng\" · Nhà khoa học trưởng"
+      },
+      {
+        "tag": "P.02",
+        "name": "TS. Xu Ming",
+        "role": "Tiến sĩ, Đại học Lâm nghiệp Bắc Kinh\nTrưởng phụ trách Kỹ thuật Dự án"
+      },
+      {
+        "tag": "P.03",
+        "name": "Wei Dongjin, Thạc sĩ kép",
+        "role": "City University of Hong Kong · CKGSB · Đại học Bắc Kinh · HKU\nThạc sĩ kép Tài chính & Quản trị Kinh doanh"
+      },
+      {
+        "tag": "P.04",
+        "name": "TS. Feng Wenying",
+        "role": "Tiến sĩ Kỹ thuật Bột giấy & Giấy, Đại học Khoa học & Công nghệ Thiên Tân\nNữ Tiến sĩ đầu tiên trong ngành giấy Trung Quốc · Được lãnh đạo nhà nước tiếp nhiều lần"
+      },
+      {
+        "tag": "P.05",
+        "name": "TS. Wen Biao",
+        "role": "Tiến sĩ Kỹ thuật Hóa học Nhẹ, Đại học Công nghệ Hoa Nam"
+      }
+    ]
+  },
+  "caseStudies": {
+    "sectionLabel": "03.6 / Nghiên cứu điển hình",
+    "realLabel": "Thương hiệu thực · Tác động thực",
+    "title": "Lựa chọn của\ncác thương hiệu dẫn đầu",
+    "realApplication": "Ứng dụng thực tế",
+    "stats": {
+      "material": "Vật liệu",
+      "volume": "Sản lượng/Tháng",
+      "co2": "CO₂ tiết kiệm"
+    },
+    "cases": [
+      {
+        "id": "eu-brand",
+        "company": "Chuỗi thức ăn nhanh châu Âu",
+        "industry": "Dịch vụ ăn uống",
+        "material": "Nắp + khay bã mía",
+        "volume": "500K cái/tháng",
+        "co2": "120 t/tháng",
+        "quote": "Chuyển sang nắp bã mía của BestEco đã giảm 35% chi phí tuân thủ EU. Chất lượng ổn định, giao hàng luôn đúng hẹn."
+      },
+      {
+        "id": "us-brand",
+        "company": "Nhà đóng gói thương mại điện tử Bắc Mỹ",
+        "industry": "Thương mại điện tử",
+        "material": "Khay đệm sợi tre",
+        "volume": "2M cái/tháng",
+        "co2": "380 t/tháng",
+        "quote": "Khay tre phân hủy sinh học giúp chúng tôi đạt cam kết bao bì tái chế 100%. Điểm hài lòng của khách hàng tăng rõ rệt."
+      },
+      {
+        "id": "apac-brand",
+        "company": "Tập đoàn khách sạn châu Á - Thái Bình Dương",
+        "industry": "Khách sạn",
+        "material": "Bộ đồ ăn bằng bột giấy đúc đầy đủ",
+        "volume": "800K cái/tháng",
+        "co2": "95 t/tháng",
+        "quote": "Báo cáo ESG của chúng tôi đạt điểm cao nhất hai năm liên tiếp. Công nghệ được cấp bằng sáng chế và nguồn cung đáng tin cậy của BestEco là yếu tố quyết định."
+      }
+    ]
+  },
+  "faq": {
+    "label": "// FAQ",
+    "title": "Câu hỏi\nthường gặp",
+    "description": "Mọi thứ bạn cần biết về vật liệu, chứng nhận, sản xuất và thực tiễn bền vững của chúng tôi.",
+    "bottomCta": "Vẫn còn thắc mắc? Đội ngũ chúng tôi phản hồi trong vòng 24 giờ."
+  },
+  "liveChat": {
+    "greeting": "Xin chào! Cảm ơn bạn đã liên hệ BestEco. Tôi có thể giúp gì?",
+    "quickReplies": [
+      {
+        "label": "Báo giá sản phẩm"
+      },
+      {
+        "label": "Hợp tác"
+      },
+      {
+        "label": "Yêu cầu mẫu"
+      },
+      {
+        "label": "Câu hỏi kỹ thuật"
+      }
+    ],
+    "botReply": "Cảm ơn bạn đã nhắn! Đội ngũ chúng tôi sẽ phản hồi trong 24 giờ. Bạn cũng có thể email trực tiếp đến besteco.info@bestinc.com.hk",
+    "followUpPrompt": "Hoặc để lại email để chúng tôi gọi lại:",
+    "emailPlaceholder": "your@email.com",
+    "send": "Gửi",
+    "emailSent": "Đã gửi! Chúng tôi sẽ liên hệ sớm."
+  },
+  "common": {
+    "brandAlt": "BestEco",
+    "rawMaterialAlt": "Nguyên liệu thô",
+    "productionLineAlt": "Dây chuyền sản xuất",
+    "viewMore": "Xem →",
+    "ordinals": {
+      "pillar": "P.{n}",
+      "advantage": "A.{n}",
+      "certificate": "N.{n}",
+      "product": "{n}"
+    },
+    "labels": {
+      "pillar": "Trụ cột",
+      "pillarPlural": "Trụ cột",
+      "advantage": "Lợi thế",
+      "certificate": "Chứng nhận",
+      "product": "Sản phẩm"
+    }
+  },
+  "seo": {
+    "title": "BestEco | Giải pháp bao bì bền vững",
+    "description": "BestEco của Best Inc (HK: 9269) cung cấp bao bì bền vững sáng tạo: hộp đựng từ bã mía, bao bì sợi tre, sản phẩm bột giấy ép định hình.",
+    "keywords": "bao bì phân hủy sinh học, bã mía, sợi tre, bột giấy ép, đồ dùng thân thiện môi trường"
+  },
+  "trustBadges": {
+    "sectionLabel": "Chứng nhận",
+    "subtitle": "Chứng nhận toàn cầu",
+    "items": [
+      {
+        "code": "FSC",
+        "desc": "Forest Stewardship Council"
+      },
+      {
+        "code": "BRCGS",
+        "desc": "Global Standard"
+      },
+      {
+        "code": "FDA",
+        "desc": "US Food & Drug Admin"
+      },
+      {
+        "code": "ISO 9001",
+        "desc": "Quality Management"
+      },
+      {
+        "code": "ISO 14001",
+        "desc": "Environmental Mgmt"
+      },
+      {
+        "code": "OK Compost",
+        "desc": "TÜV Austria Certified"
+      },
+      {
+        "code": "BPI",
+        "desc": "Compostable Certified"
+      },
+      {
+        "code": "LFGB",
+        "desc": "German Food Safety"
+      }
+    ]
   }
 }

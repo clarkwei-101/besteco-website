@@ -1,14 +1,131 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1612" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+
+    <!-- I18n meta — set early so screen-readers and search bots get the
+         correct language on first paint. i18next later replaces these via
+         the <SeoMeta /> component, but we ship a sensible default. -->
+    <meta name="description" content="BestEco — Bio-based new materials, replacing plastic with bamboo. Sustainable packaging, sugarcane bagasse containers, bamboo fiber moulded pulp." />
+    <meta name="keywords" content="biodegradable packaging, sugarcane bagasse, bamboo fiber, pulp molding, eco-friendly tableware, compostable containers" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="BestEco — Best Inc. (HK: 9269)" />
+    <link rel="canonical" href="https://www.besteco.com.hk/" />
+
+    <!-- Open Graph fallback — overridden by react-helmet but provides a
+         useful baseline for crawlers that hit the static HTML. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BestEco" />
+    <meta property="og:title" content="BestEco | Sustainable Bio-based Packaging" />
+    <meta property="og:description" content="Bio-based new materials, replacing plastic with bamboo. Sugarcane bagasse, bamboo fiber moulded pulp." />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:url" content="https://www.besteco.com.hk/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BestEco | Sustainable Bio-based Packaging" />
+    <meta name="twitter:description" content="Bio-based new materials, replacing plastic with bamboo." />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <!-- PWA / app iconography -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="百市生态产业链 - 专注生物基新材料，以竹代塑，助力循环经济" />
-    <title>百市生态 | 让地球更绿</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Fonts: load asynchronously so they never block first paint. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@500;600;700;800&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@500;600;700;800&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@500;600;700;800&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      />
+    </noscript>
+
+    <title>BestEco | Sustainable Bio-based Packaging</title>
+
+    <!-- Pre-hydration script: set html lang from localStorage or navigator
+         language to avoid the zh-CN FOUC for non-Chinese users. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('i18nextLng') || '';
+          var supported = {
+            'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', 'en-US': 'en-US', 'ja-JP': 'ja-JP',
+            'ko-KR': 'ko-KR', 'es-ES': 'es-ES', 'fr-FR': 'fr-FR', 'de-DE': 'de-DE',
+            'pt-BR': 'pt-BR', 'ru-RU': 'ru-RU', 'ar-SA': 'ar-SA', 'hi-IN': 'hi-IN',
+            'th-TH': 'th-TH', 'vi-VN': 'vi-VN', 'id-ID': 'id-ID',
+          };
+          var lang = stored && supported[stored] ? supported[stored] : '';
+          if (!lang) {
+            var nav = (navigator.language || '').toLowerCase();
+            if (nav.indexOf('zh-tw') > -1 || nav.indexOf('zh-hk') > -1) lang = 'zh-TW';
+            else if (nav.indexOf('zh') > -1) lang = 'zh-CN';
+            else if (nav.indexOf('ja') > -1) lang = 'ja-JP';
+            else if (nav.indexOf('ko') > -1) lang = 'ko-KR';
+            else if (nav.indexOf('ar') > -1) lang = 'ar-SA';
+            else if (nav.indexOf('de') > -1) lang = 'de-DE';
+            else if (nav.indexOf('fr') > -1) lang = 'fr-FR';
+            else if (nav.indexOf('es') > -1) lang = 'es-ES';
+            else if (nav.indexOf('pt') > -1) lang = 'pt-BR';
+            else if (nav.indexOf('ru') > -1) lang = 'ru-RU';
+            else if (nav.indexOf('hi') > -1) lang = 'hi-IN';
+            else if (nav.indexOf('th') > -1) lang = 'th-TH';
+            else if (nav.indexOf('vi') > -1) lang = 'vi-VN';
+            else if (nav.indexOf('id') > -1) lang = 'id-ID';
+            else if (nav.indexOf('en') > -1) lang = 'en-US';
+          }
+          if (lang) {
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'ar-SA' ? 'rtl' : 'ltr');
+          }
+        } catch (e) {
+          /* localStorage may be unavailable (private mode) — silently ignore */
+        }
+      })();
+    </script>
+
+    <!-- Structured data: Organization (static, language-agnostic) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "BestEco",
+        "alternateName": "百市生态",
+        "url": "https://www.besteco.com.hk",
+        "logo": "https://www.besteco.com.hk/favicon.svg",
+        "description": "BestEco — Bio-based new materials, replacing plastic with bamboo.",
+        "foundingDate": "2018",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Shenzhen",
+          "addressRegion": "Guangdong",
+          "addressCountry": "CN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "besteco.info@bestinc.com.hk",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "zh-CN", "zh-TW", "en-US", "ja-JP", "ko-KR", "es-ES", "fr-FR",
+            "de-DE", "pt-BR", "ru-RU", "ar-SA", "hi-IN", "th-TH", "vi-VN", "id-ID"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

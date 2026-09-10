@@ -3,40 +3,123 @@
     "about": "회사 소개",
     "products": "제품",
     "news": "뉴스",
-    "certificates": "특허证书",
-    "contact": "문의하기"
+    "certificates": "인증서",
+    "contact": "문의하기",
+    "team": "Team",
+    "showcase": "Showcase",
+    "advantages": "우리의 강점",
+    "partners": "파트너",
+    "faq": "FAQ"
   },
   "hero": {
     "title": "함께 지구를 더 푸르게",
     "subtitle": "바이오 기반 신소재 전념, 대나무로 플라스틱 대체, 순환경제 촉진",
     "cta": "자세히 보기",
-    "watchVideo": "동영상 보기"
+    "watchVideo": "동영상 보기",
+    "badge": "2026 Q3 — 공장 생산 능력 예약",
+    "ctaPrimary": "문의하기",
+    "ctaSecondary": "문의하기",
+    "issue": "26호 · Q3",
+    "scroll": "스크롤",
+    "bioMaterials": "대나무 섬유\n바가스\n재생 펄프",
+    "carbonCalculator": "탄소 계산기",
+    "bioBasedCo": "바이오 기반 소재 기업",
+    "index": "00 / 색인 — 지구, 더 푸르게",
+    "trusted": [
+      "甘蔗渣模塑",
+      "竹纤维制品",
+      "再生纸浆",
+      "秸秆板材",
+      "OEM/ODM"
+    ],
+    "stats": {
+      "ip": {
+        "value": "283",
+        "unit": "항목",
+        "label": "독자 지식재산권"
+      },
+      "bio": {
+        "value": "100",
+        "unit": "%",
+        "label": "생분해성 소재"
+      },
+      "brands": {
+        "value": "140+",
+        "unit": "",
+        "label": "파트너 브랜드"
+      },
+      "lead": {
+        "value": "6",
+        "unit": "주",
+        "label": "평균 리드타임"
+      }
+    },
+    "languagesLine": "CN · EN · DE · KO",
+    "factoryAlt": "푸젠 롱옌 생산기지"
   },
   "about": {
     "title": "회사 소개",
-    "subtitle": "베스트에코 산업체인 (선전) 유한회사",
-    "description": "베스트에코 산업체인 (선전) 유한회사는 바이오 기반 신소재, 농림秸秆 자원화 이용 및 폐기 지품 순환 재생을 전문으로 하는 하이테크 기업으로, 환경 친화적이고可持续发展的 바이오 기반 소재 및 파생 제품의 연구 개발, 제조, 판매를 통합하고 있습니다.",
-    "mission": "기업 사명",
-    "missionText": "함께 지구를 더 푸르게",
-    "vision": "기업 비전",
-    "visionText": "글로벌 리더 바이오 기반 신소재 공급업체가 되다",
-    "strategy": "발전 전략",
-    "strategyText": "국가 '대나무로 플라스틱 대체' 전략 실시",
+    "description": "베스트코 산업체인(심천)有限公司는 바이오 기반 신소재, 농림 볏짚 자원 활용, 폐지목재 순환 재생에 특화된 하이테크 기업입니다.",
     "features": {
       "title": "핵심 우위",
-      "tech": "기술 선도",
-      "techDesc": "283개 자립 지식재산권",
-      "quality": "품질 보증",
-      "qualityDesc": "국가 하이텍 기업",
-      "green": "친환경",
-      "greenDesc": "100% 생분해성 소재",
-      "service": "전문 서비스",
-      "serviceDesc": "원스톱 OEM/ODM 서비스"
-    }
+      "items": [
+        {
+          "value": "283",
+          "label": "项自主知识产权",
+          "desc": "技术领先"
+        },
+        {
+          "value": "100%",
+          "label": "可降解材料",
+          "desc": "绿色环保"
+        },
+        {
+          "value": "OEM",
+          "label": "ODM 一站式服务",
+          "desc": "服务专业"
+        },
+        {
+          "value": "高新",
+          "label": "国家高新技术企业",
+          "desc": "品质保证"
+        }
+      ]
+    },
+    "label": "// 회사 소개",
+    "sectionLabel": "01 / 회사 소개",
+    "pillars": [
+      {
+        "label": "기업 사명",
+        "title": "함께 지구를 더 푸르게"
+      },
+      {
+        "label": "기업 비전",
+        "title": "바이오 기반 신소재의 글로벌 리더"
+      },
+      {
+        "label": "전략",
+        "title": "\"대나무로 플라스틱 대체\" 정책 추진"
+      }
+    ],
+    "pillarsTitle": "핵심 기둥",
+    "ipLabel": "독자 IP",
+    "itemsUnit": "항목",
+    "nationalStandards": "국가 업계 표준 제정",
+    "manufacturingHubs": "제조 거점",
+    "biodegradable": "생분해성",
+    "factory": {
+      "badge": "공장",
+      "title": "100개 도시 100개 공장",
+      "tag": "중국 · 2026",
+      "location": "심천 · 판위 · 룽옌",
+      "region": "푸젠 롱옌"
+    },
+    "rawMaterial": "농림 볏짚 소재",
+    "productionLine": "전 공정 통합 — 섬유에서 완제품까지",
+    "integrated": "완전 통합"
   },
   "products": {
     "title": "제품 센터",
-    "subtitle": "지관형 제품",
     "description": "100% 생분해성 소재로 제작, 국제 환경 표준 충족",
     "items": [
       {
@@ -102,11 +185,88 @@
         "desc": "폐지 재활용으로 산림 벌채 감소"
       }
     ],
-    "viewAll": "모든 제품 보기"
+    "label": "// 제품",
+    "sectionLabel": "02 / 제품",
+    "materialsLabel": "바가스 · 대나무 · 재생 펄프",
+    "footerTag": "100% 생분해성 · 퇴비화 가능 · 전자레인지 안전",
+    "productLibrary": "제품 라이브러리",
+    "lids": "뚜껑 · 컵 · 트레이 · 보드 · 박스 · 식기",
+    "browse": "카탈로그 보기",
+    "materialsIndex": "소재 인덱스",
+    "fiberStreams": "{n}개 섬유 소스",
+    "catalogue": "제품 카탈로그",
+    "realSamples": "실제 생산 샘플",
+    "extended": {
+      "0": {
+        "label": "90mm 삼각 뚜껑",
+        "spec": "STARBUCKS"
+      },
+      "1": {
+        "label": "90mm 원형 뚜껑",
+        "spec": "90 mm"
+      },
+      "2": {
+        "label": "CAUTION 뚜껑",
+        "spec": "90 mm"
+      },
+      "3": {
+        "label": "100% 퇴비화 뚜껑",
+        "spec": "BPI"
+      },
+      "4": {
+        "label": "식품 접촉 등급 뚜껑",
+        "spec": "LFGB"
+      },
+      "5": {
+        "label": "퇴비화 뚜껑",
+        "spec": "COMPOSTABLE"
+      },
+      "6": {
+        "label": "BPI 인증 뚜껑",
+        "spec": "BPI"
+      },
+      "7": {
+        "label": "A02 미니멀 뚜껑",
+        "spec": "OEM"
+      },
+      "8": {
+        "label": "8oz 버그라스 컵",
+        "spec": "8 oz"
+      },
+      "9": {
+        "label": "12oz 버그라스 컵",
+        "spec": "12 oz"
+      },
+      "10": {
+        "label": "사각 밀박스",
+        "spec": "사각"
+      },
+      "11": {
+        "label": "버그라스 소형 보울",
+        "spec": "보울"
+      },
+      "12": {
+        "label": "내추럴 버그라스 플레이트",
+        "spec": "10 in"
+      },
+      "13": {
+        "label": "버거 박스",
+        "spec": "버거"
+      },
+      "14": {
+        "label": "8.86\" 3칸 플레이트",
+        "spec": "3칸"
+      },
+      "15": {
+        "label": "야외 버거 사용",
+        "spec": "사용 중"
+      }
+    },
+    "catalogueSubtitle": "16개의 실제 제품",
+    "catalogueTitle": "제품 카탈로그"
   },
   "advantages": {
     "title": "우리의 우위",
-    "subtitle": "왜 우리를 선택하는가",
     "items": [
       {
         "title": "풀체인 통합",
@@ -128,31 +288,107 @@
         "desc": "평가에서 샘플, 양산까지 전 과정 지원",
         "tags": []
       }
-    ]
+    ],
+    "label": "// 장점",
+    "description": "원료에서 완제품까지 전 공정 통합 — 설계, 시제품, 양산, 납품까지.",
+    "sectionLabel": "03 / 장점",
+    "subtitle": "선택 이유",
+    "endOfAdvantages": "장점 종료",
+    "nextSection": "04 / 파트너 ↓"
   },
   "news": {
     "title": "뉴스",
-    "subtitle": "최신 소식入手",
-    "companyNews": "회사 뉴스",
-    "industryNews": "업계 동향",
     "readMore": "더 읽기",
-    "viewAll": "모두 보기"
+    "label": "// 뉴스",
+    "description": "베스트코의 최신 동향과 바이오 기반 소재 산업 트렌드를 알려드립니다.",
+    "companyTab": "회사",
+    "industryTab": "업계",
+    "company": [
+      {
+        "date": "2026-01-12",
+        "title": "베스트코 산업체인(심천) 공식 웹사이트 출시",
+        "excerpt": "바이오 기반 신소재, 농림 볏짚 자원 활용, 폐지목재 순환 재생에 특화된 하이테크 기업. 광저우 판위와 푸젠 룽옌에 생산 거점."
+      },
+      {
+        "date": "2025-11-13",
+        "title": "중국 포장연합회 펄프몰드 위원회 베스트코 방문",
+        "excerpt": "황쥔옌 사무총장, 왕웨이훙 부사무총장, 후난 공업대학 교수진이 베스트코 산업체인(심천)을 방문, 웨이둥진 회장과의 심도 있는 교류."
+      },
+      {
+        "date": "2023-12-05",
+        "title": "\"농업 고속철도\" 건설 — 선전 바이시다",
+        "excerpt": "2005년 설립, 선전 광밍 신구(약 25,000㎡)에 본사. 난시옹 거점 200무, 안칭 화이닝 거점 200무 건설 중."
+      },
+      {
+        "date": "2023-07-06",
+        "title": "전핀 워킹팀, 바이시다 방문 조사 및 교류",
+        "excerpt": "7월 6일 오전, 전핀 시장 운영 기술 팀과 지린성 인민정부 선전 사무소 지도부가 선전 바이시다 기술을 방문."
+      },
+      {
+        "date": "2022-07-27",
+        "title": "대리점에서 국가 표준 제정자로 — 하이테크 성장 스토리",
+        "excerpt": "선전 광밍구는 \"변모하는 과학 도시\"로 자리매김. 혁신 클러스터 속에서 베스트코는 대리점에서 국가 표준 제정 참여자로 성장."
+      },
+      {
+        "date": "2020-03-27",
+        "title": "동우 포커스 — 웨이둥진: 최전선의勇者",
+        "excerpt": "웨이둥진, 홍콩 시티대학교 MBA, EMBA 동우회 명예 회장, 선전 바이시다 회장."
+      },
+      {
+        "date": "2017-06-27",
+        "title": "십 년의 연마 — 선전 바이시다",
+        "excerpt": "2005년 설립, 8개 자회사를 보유한 국가 하이테크 기업."
+      }
+    ],
+    "industry": [
+      {
+        "date": "2026-02-18",
+        "title": "\"대나무로 플라스틱 대체\" 정책 확대, 대나무 섬유 응용 증가",
+        "excerpt": "중국 NDRC와 MEE의 공동 지침으로 대나무 제품의 플라스틱 대체 촉진."
+      },
+      {
+        "date": "2025-12-10",
+        "title": "글로벌 플라스틱 금지 강화 — 펄프 몰딩 기회 증가",
+        "excerpt": "EU SUP 지침, 캘리포니아 AB 2236 등 규제로 글로벌 생분해성 포장 시장이 약 12% CAGR 성장."
+      },
+      {
+        "date": "2025-09-05",
+        "title": "중국 바이오 기반 신소재 시장, RMB 3,000억 돌파",
+        "excerpt": "중국 바이오 산업 발전 보고서에 따르면 2024년 시장 규모는 RMB 3,100억에 도달, 전년 대비 +18.6%."
+      },
+      {
+        "date": "2025-05-21",
+        "title": "바가스 자원 활용 기술 새 돌파구",
+        "excerpt": "중국 최초 바가스 나노셀룰로스 산업 라인이 광시에서 가동 — 연간 5만 톤 처리, 식품 포장 및 의료 드레싱에 응용."
+      },
+      {
+        "date": "2024-11-14",
+        "title": "최초 펄프 몰딩 업계 단체 표준 발표",
+        "excerpt": "중국 포장 연합회 주도 \"펄프 몰딩 제품 일반 기술 요구 사항\"이 국내 표준 공백을 메움."
+      }
+    ],
+    "sectionLabel": "06 / 뉴스",
+    "featured": "주목 ·",
+    "realScene": "실제 장면 ·",
+    "entriesCount": "{n}건",
+    "endOfNews": "뉴스 종료",
+    "nextSection": "07 / 인증서 ↓"
   },
   "contact": {
     "title": "문의하기",
-    "subtitle": "협력 기다림",
     "info": {
-      "contact": "담당자",
       "contactPerson": "이 매니저",
       "phone": "전화",
-      "phoneNumber": "19075380186",
       "email": "이메일",
-      "emailAddress": "besteco.info@bestinc.com.hk",
       "address": "주소",
-      "addressText": "중국 광동성 선전시 광밍구 봉황가도 방카이 과학기술원 4동 A좌 2301"
+      "labels": {
+        "contact": "담당자",
+        "phone": "전화",
+        "email": "이메일",
+        "address": "주소"
+      }
     },
     "form": {
-      "title": "메시지 남기기",
       "name": "이름/회사",
       "phone": "전화번호",
       "email": "이메일",
@@ -183,17 +419,27 @@
         "phone": "전화번호를 입력하세요",
         "email": "이메일을 입력하세요",
         "message": "문의 내용을 입력하세요..."
-      }
+      },
+      "error": "전송 실패. 19075380186으로 전화하시거나 besteco.info@bestinc.com.hk로 이메일을 보내주십시오.",
+      "sending": "전송 중…",
+      "retry": "다시 시도"
     },
-    "social": {
-      "title": "팔로우",
-      "desc": "최신 뉴스와 혜택 받기"
-    }
+    "label": "// 문의",
+    "sectionLabel": "07 / 문의",
+    "description": "제품 문의, 비즈니스 협력, 기술 지원을 위해 연락 주세요 — 가능한 빨리 답변 드리겠습니다.",
+    "formTitle": "// 메시지 남기기",
+    "replyWindow": "회신 기한: 영업일 기준 48시간 이내.",
+    "followUs": "팔로우",
+    "locales": "CN · EN · DE · AR"
   },
   "footer": {
     "company": "베스트에코 산업체인 (선전) 유한회사",
-    "copyright": "판권所有",
-    "rights": "모든 권리 보유"
+    "copyright": "저작권",
+    "rights": "모든 권리 보유",
+    "quickLinks": "바로가기",
+    "privacyPolicy": "개인정보처리방침",
+    "termsOfService": "이용약관",
+    "madeWith": "지구를 더 푸르게"
   },
   "social": {
     "wechat": "위챗",
@@ -201,7 +447,11 @@
     "linkedin": "LinkedIn",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "twitter": "Twitter"
+    "twitter": "Twitter",
+    "youtube": "YouTube",
+    "xiaohongshu": "샤오훙슈",
+    "tiktok": "틱톡",
+    "parent": "모회사"
   },
   "carbon": {
     "title": "Carbon Footprint Calculator",
@@ -227,5 +477,502 @@
     "period_30": "30 Days",
     "period_90": "90 Days",
     "period_365": "1 Year"
+  },
+  "lang": {
+    "switch": "언어",
+    "current": "한국어"
+  },
+  "partners": {
+    "label": "// 파트너",
+    "title": "함께 만드는\n녹색 미래",
+    "description": "전 세계의 품질 공급업체, 인증 기관, 산업 단체와 장기적 전략적 파트너십을 구축하여 바이오 기반 신소재 산업을 함께 추진하고 있습니다.",
+    "categories": [
+      {
+        "key": "certification",
+        "label": "认证机构"
+      },
+      {
+        "key": "supplier",
+        "label": "原料供应商"
+      },
+      {
+        "key": "association",
+        "label": "行业伙伴"
+      }
+    ],
+    "items": {
+      "certification": [
+        {
+          "name": "FSC 森林管理委员会",
+          "logo": "h11.jpg",
+          "desc": "森林可持续管理认证"
+        },
+        {
+          "name": "BRC 全球食品安全标准",
+          "logo": "h12.jpg",
+          "desc": "食品安全管理体系认证"
+        },
+        {
+          "name": "FDA 美国食品药品管理局",
+          "logo": "h1.jpg",
+          "desc": "食品接触材料认证"
+        },
+        {
+          "name": "SGS 瑞士通用公证行",
+          "logo": "h5.jpg",
+          "desc": "全球检测认证服务"
+        }
+      ],
+      "supplier": [
+        {
+          "name": "中国包装联合会",
+          "logo": "h7.jpg",
+          "desc": "纸浆模塑包装专业委员会"
+        },
+        {
+          "name": "福建龙岩甘蔗产业基地",
+          "logo": "h8.jpg",
+          "desc": "甘蔗渣原料供应"
+        },
+        {
+          "name": "湖南工业大学",
+          "logo": "h9.jpg",
+          "desc": "产学研合作单位"
+        },
+        {
+          "name": "圳品市场运营科技",
+          "logo": "h10.jpg",
+          "desc": "市场运营战略合作"
+        }
+      ],
+      "association": [
+        {
+          "name": "广东省专精特新企业联盟",
+          "logo": "h7.jpg",
+          "desc": "中小企业创新发展平台"
+        },
+        {
+          "name": "深圳市高新企业协会",
+          "logo": "h8.jpg",
+          "desc": "高新技术企业交流合作"
+        },
+        {
+          "name": "光明区科技创新中心",
+          "logo": "h9.jpg",
+          "desc": "区域科技创新载体"
+        },
+        {
+          "name": "香港城市大学 EMBA 校友会",
+          "logo": "h10.jpg",
+          "desc": "高端人才资源对接"
+        }
+      ]
+    },
+    "brands": {
+      "certLogos": [
+        {
+          "name": "스타벅스"
+        },
+        {
+          "name": "맥도날드"
+        },
+        {
+          "name": "네슬레"
+        },
+        {
+          "name": "버거킹"
+        },
+        {
+          "name": "피자헛"
+        },
+        {
+          "name": "코스트코"
+        },
+        {
+          "name": "허마"
+        },
+        {
+          "name": "제스프리"
+        },
+        {
+          "name": "팀홀튼스"
+        },
+        {
+          "name": "하이티"
+        },
+        {
+          "name": "나위커"
+        },
+        {
+          "name": "맥카페"
+        },
+        {
+          "name": "맥심스 케이크"
+        },
+        {
+          "name": "월마트"
+        },
+        {
+          "name": "루이싱커피"
+        },
+        {
+          "name": "메이퇀웨이마이"
+        }
+      ],
+      "supplierLogos": [
+        {
+          "name": "융후이"
+        },
+        {
+          "name": "월드센트릭"
+        },
+        {
+          "name": "후타마키"
+        },
+        {
+          "name": "풋프린트"
+        },
+        {
+          "name": "구밍"
+        }
+      ]
+    },
+    "sectionLabel": "05 / 파트너",
+    "subtitle": "실제 브랜드 · 실제 공급망",
+    "brandPartners": "브랜드 파트너",
+    "brandPartnersCount": "글로벌 브랜드",
+    "supplyTitle": "공급 및 업계 파트너",
+    "supplyCount": "제휴",
+    "networkTitle": "네트워크 도달",
+    "endOfPartners": "파트너 종료",
+    "brandRow": {
+      "label": "01 — 브랜드",
+      "count": "16 브랜드",
+      "names": "스타벅스 · 맥도날드 · 코스트코 · 월마트",
+      "desc": "외식·소매·호스피탈리티 분야의 1등급 브랜드 — 3년 이상 공급."
+    },
+    "supplyRow": {
+      "label": "02 — 공급",
+      "count": "5 파트너",
+      "names": "융후이 · 월드센트릭 · 후타마키",
+      "desc": "합작 포장 라인, ODM 개발 및 추적 가능한 섬유 흐름."
+    },
+    "reachRow": {
+      "label": "03 — 도달",
+      "count": "6개 대륙",
+      "names": "NA · EU · APAC · LATAM · MEA · OCE",
+      "desc": "지역 허브와 직접 운송 계약을 통해 60개국 이상에 유통."
+    }
+  },
+  "certificates": {
+    "label": "// 인증서",
+    "title": "283건의 독립 지식재산권",
+    "description": "100건 이상의 특허, 명예, 제품 인증을 보유한 국가 하이테크 기업 — 소재, 공정, 장비를 종단간 커버.",
+    "total": "항목",
+    "categories": [
+      {
+        "key": "patent",
+        "label": "특허"
+      },
+      {
+        "key": "honor",
+        "label": "명예"
+      },
+      {
+        "key": "product",
+        "label": "제품"
+      }
+    ],
+    "items": {
+      "patent": [
+        {
+          "code": "발명",
+          "name": "바가스 섬유 강화 바이오 기반 복합재 및 방법",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "발명",
+          "name": "대나무 섬유 / PLA 생분해성 복합재 및 용도",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "실용신안",
+          "name": "펄프 몰딩기 온도 제어 장치",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "실용신안",
+          "name": "일체형 바가스 펄프 탈수·성형기",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "발명",
+          "name": "고강도 짚 섬유 보드 제조 공정",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "디자인",
+          "name": "퇴비화 가능 식품 트레이 (3칸)",
+          "img": "h6.jpg"
+        }
+      ],
+      "honor": [
+        {
+          "code": "하이테크",
+          "name": "국가 하이테크 기업 인증서",
+          "img": "h7.jpg"
+        },
+        {
+          "code": "중소기업",
+          "name": "광둥성 전문 특화 중소기업",
+          "img": "h8.jpg"
+        },
+        {
+          "code": "ISO 9001",
+          "name": "품질 경영 시스템",
+          "img": "h9.jpg"
+        },
+        {
+          "code": "ISO 14001",
+          "name": "환경 경영 시스템",
+          "img": "h10.jpg"
+        },
+        {
+          "code": "FSC",
+          "name": "산림 관리 위원회 인증",
+          "img": "h11.jpg"
+        },
+        {
+          "code": "BRC",
+          "name": "BRC 글로벌 식품 안전 표준",
+          "img": "h12.jpg"
+        }
+      ],
+      "product": [
+        {
+          "code": "FDA",
+          "name": "미국 FDA 식품 접촉 인증",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "LFGB",
+          "name": "독일 LFGB 식품 안전",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "OK 퇴비",
+          "name": "EU OK 퇴비 인증",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "BPI",
+          "name": "북미 BPI 퇴비화 가능",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "SGS",
+          "name": "SGS 생분해성 테스트 보고서",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "CNAS",
+          "name": "CNAS 실험실 테스트 보고서",
+          "img": "h6.jpg"
+        }
+      ]
+    },
+    "sectionLabel": "06 / 인증서",
+    "subtitle": "283 IP 항목",
+    "viewItem": "보기 →",
+    "entriesIn": "{cat}에 {n}건",
+    "nextSection": "07 / 문의하기 ↓"
+  },
+  "showcase": {
+    "sectionLabel": "04 / 현장风采",
+    "realLabel": "진짜 현장 · 진짜 사람들",
+    "title": "사탕수수 밭에서\n전 세계 진열대까지",
+    "description": "모든 제품은 진짜 농장에서 시작됩니다. 베스트코는 푸젠과 광둥의 농업 폐기물에서 6개 대륙의 브랜드 패키지까지 수직 통합 제조를 운영합니다.",
+    "source": "01 / 원료",
+    "location": "푸젠 롱옌 · 광둥 · 푸젠",
+    "headline": "5,000에이커의 바가스\n원료 계약",
+    "fibre": "02 / 섬유",
+    "bambooPulp": "대나무 펄프 · 천연 섬유",
+    "fscChain": "지속 가능한 산림의 모순대나무 · FSC 체인오브커스토디",
+    "material": "03 / 소재",
+    "formulae": "6가지 배합 · 9–18mm",
+    "customColour": "OEM 요구 사항에 맞는 맞춤 색상 및 밀도",
+    "reach": "04 / 도달",
+    "continents": "6개 대륙 · 60+ 대리점",
+    "regions": "NA · EU · APAC\nLATAM · MEA · OCE",
+    "community": "05 / 커뮤니티",
+    "ecoLiteracy": "12개 학교 환경교육 프로그램",
+    "students": "3,200명 이상의 학생 참여",
+    "fibreDetail": "06 / 섬유 세부",
+    "bagasseFibre": "바가스 섬유"
+  },
+  "team": {
+    "sectionLabel": "02.5 / 팀",
+    "subtitle": "핵심 팀",
+    "title": "283건 특허의 두뇌\n집단",
+    "description": "바이오 소재 과학자, 공급망 베테랑, 표준 전문가로 구성된 융합 팀 — 바가스 및 대나무 펄프 분야를 전진시키고 있습니다.",
+    "worldBrands": "글로벌 브랜드 파트너",
+    "trustedBy": "글로벌 브랜드가 베스트코를 신뢰",
+    "members": [
+      {
+        "tag": "P.01",
+        "name": "Qiu Chengfeng 박사 (邱成峰)",
+        "role": "시안 자오퉁대학교 재료과학 박사과정 지도교수\n중조부 「천인계획」 전문가 · 수석 과학자"
+      },
+      {
+        "tag": "P.02",
+        "name": "Xu Ming 박사 (徐明)",
+        "role": "베이징 임업대학교 박사\n프로젝트 기술 책임자"
+      },
+      {
+        "tag": "P.03",
+        "name": "Wei Dongjin (魏東金) 복수 석사",
+        "role": "홍콩 시티대학교 · 창장 경영대학원 · 베이징대학교 · 홍콩대학교\n금융 / 경영학 복수 석사"
+      },
+      {
+        "tag": "P.04",
+        "name": "Feng Wenying 박사 (馮文英)",
+        "role": "톈진 과기대 펄프·제지공학 박사\n중국 제지업계 최초의 여성 박사 · 국가지도자 여러 차례 접견"
+      },
+      {
+        "tag": "P.05",
+        "name": "Wen Biao 박사 (文彪)",
+        "role": "화난 이공대학 경화공학 박사"
+      }
+    ]
+  },
+  "caseStudies": {
+    "sectionLabel": "03.6 / 고객 사례",
+    "realLabel": "실제 브랜드 · 실제 임팩트",
+    "title": "선도하는\n브랜드의 선택",
+    "realApplication": "실제 적용",
+    "stats": {
+      "material": "사용 소재",
+      "volume": "월 공급량",
+      "co2": "월 CO₂ 감축"
+    },
+    "cases": [
+      {
+        "id": "eu-brand",
+        "company": "유럽 패스트푸드 체인",
+        "industry": "외식 / Food Service",
+        "material": "바가스 컵 lid + 트레이",
+        "volume": "50만 개/월",
+        "co2": "120 t/월",
+        "quote": "백시생태의 바가스 lid 로 전환한 후 EU 규정 준수 비용을 35% 줄일 수 있었습니다. 품질은 안정적이고 납기도 정확합니다."
+      },
+      {
+        "id": "us-brand",
+        "company": "북미 이커머스 패키징",
+        "industry": "이커머스 / E-commerce",
+        "material": "대나무 섬유 완충 트레이",
+        "volume": "200만 개/월",
+        "co2": "380 t/월",
+        "quote": "퇴비화 가능한 대나무 트레이 덕분에 100% 재활용 가능한 패키징 약속을 지킬 수 있었고 고객 만족도가 크게 향상되었습니다."
+      },
+      {
+        "id": "apac-brand",
+        "company": "아시아 태평양 호텔 그룹",
+        "industry": "호텔 / Hospitality",
+        "material": "전 카테고리 펄프 성형 식기",
+        "volume": "80만 개/월",
+        "co2": "95 t/월",
+        "quote": "2년 연속 ESG 보고서에서 높은 평가를 받았습니다. 백시생태의 특허 기술과 안정적인 공급이 결정적 이유였습니다."
+      }
+    ]
+  },
+  "faq": {
+    "label": "// FAQ",
+    "title": "자주 묻는 질문\n답변",
+    "description": "소재, 인증, 제조 공정 및 지속 가능성 실천에 대해 알아야 할 모든 것.",
+    "bottomCta": "질문이 더 있으신가요? 팀이 24시간 이내에 답변드립니다."
+  },
+  "liveChat": {
+    "greeting": "안녕하세요! 백시생태에 관심을 가져주셔서 감사합니다. 무엇을 도와드릴까요?",
+    "quickReplies": [
+      {
+        "label": "제품 견적"
+      },
+      {
+        "label": "파트너십 문의"
+      },
+      {
+        "label": "샘플 요청"
+      },
+      {
+        "label": "기술 질문"
+      }
+    ],
+    "botReply": "메시지 감사합니다! 24시간 이내에 답변드리겠습니다. besteco.info@bestinc.com.hk 로 직접 이메일을 보내실 수도 있습니다.",
+    "followUpPrompt": "또는 회신 받을 이메일을 남겨주세요:",
+    "emailPlaceholder": "your@email.com",
+    "send": "보내기",
+    "emailSent": "보냈습니다! 곧 연락드리겠습니다."
+  },
+  "common": {
+    "brandAlt": "BestEco（백시생태）",
+    "rawMaterialAlt": "원자재",
+    "productionLineAlt": "생산 라인",
+    "viewMore": "보기 →",
+    "ordinals": {
+      "pillar": "P.{n}",
+      "advantage": "A.{n}",
+      "certificate": "N.{n}",
+      "product": "{n}"
+    },
+    "labels": {
+      "pillar": "기둥",
+      "pillarPlural": "기둥",
+      "advantage": "장점",
+      "certificate": "인증서",
+      "product": "제품"
+    }
+  },
+  "seo": {
+    "title": "BestEco | 지속 가능한 포장 솔루션",
+    "description": "Best Inc (HK: 9269)의 BestEco는 지속 가능한 포장을 제공합니다: 사탕수수 바가스 용기, 대나무 섬유 포장, 몰드 펄프 제품.",
+    "keywords": "생분해성 포장, 사탕수수 바가스, 대나무 섬유, 펄프 몰딩, 친환경 식기"
+  },
+  "trustBadges": {
+    "sectionLabel": "인증",
+    "subtitle": "글로벌 인증",
+    "items": [
+      {
+        "code": "FSC",
+        "desc": "Forest Stewardship Council"
+      },
+      {
+        "code": "BRCGS",
+        "desc": "Global Standard"
+      },
+      {
+        "code": "FDA",
+        "desc": "US Food & Drug Admin"
+      },
+      {
+        "code": "ISO 9001",
+        "desc": "Quality Management"
+      },
+      {
+        "code": "ISO 14001",
+        "desc": "Environmental Mgmt"
+      },
+      {
+        "code": "OK Compost",
+        "desc": "TÜV Austria Certified"
+      },
+      {
+        "code": "BPI",
+        "desc": "Compostable Certified"
+      },
+      {
+        "code": "LFGB",
+        "desc": "German Food Safety"
+      }
+    ]
   }
 }

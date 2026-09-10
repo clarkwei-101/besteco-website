@@ -1,0 +1,25 @@
+{
+  "name": "BestEco",
+  "short_name": "BestEco",
+  "description": "Bio-based new materials, replacing plastic with bamboo. Sustainable packaging, sugarcane bagasse, bamboo fiber moulded pulp.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1612",
+  "theme_color": "#0d1612",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "maskable"
+    }
+  ]
+}

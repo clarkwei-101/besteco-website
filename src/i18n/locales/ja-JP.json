@@ -3,41 +3,124 @@
     "about": "会社概要",
     "products": "製品",
     "news": "ニュース",
-    "certificates": "特許証書",
-    "contact": "お問い合わせ"
+    "certificates": "特許・認証",
+    "contact": "お問い合わせ",
+    "team": "Team",
+    "showcase": "Showcase",
+    "advantages": "私たちの強み",
+    "partners": "パートナー",
+    "faq": "FAQ"
   },
   "hero": {
-    "title": "一緒に地球を緑に",
-    "subtitle": "バイオベース新素材に注力、竹でプラスチックを取代替、循環型経済を促進",
-    "cta": "詳細を見る",
-    "watchVideo": "動画を見る"
+    "title": "一緒に地球をもっと緑に",
+    "subtitle": "バイオベース新素材、竹でプラスチック代替、循環経済を推進",
+    "cta": "お問い合わせ",
+    "watchVideo": "動画を見る",
+    "badge": "2026 Q3 — 工場生産枠予約",
+    "ctaPrimary": "お問い合わせ",
+    "ctaSecondary": "お問い合わせ",
+    "issue": "第26号 · Q3",
+    "scroll": "スクロール",
+    "bioMaterials": "竹繊維\nバガス\n再生紙パルプ",
+    "carbonCalculator": "カーボン計算ツール",
+    "bioBasedCo": "バイオベース素材企業",
+    "index": "00 / 索引 — 地球、もっと緑に",
+    "trusted": [
+      "甘蔗渣模塑",
+      "竹纤维制品",
+      "再生纸浆",
+      "秸秆板材",
+      "OEM/ODM"
+    ],
+    "stats": {
+      "ip": {
+        "value": "283",
+        "unit": "件",
+        "label": "独自知的財産権"
+      },
+      "bio": {
+        "value": "100",
+        "unit": "%",
+        "label": "生分解性素材"
+      },
+      "brands": {
+        "value": "140+",
+        "unit": "",
+        "label": "パートナーブランド"
+      },
+      "lead": {
+        "value": "6",
+        "unit": "週",
+        "label": "平均リードタイム"
+      }
+    },
+    "languagesLine": "CN · EN · DE · JA",
+    "factoryAlt": "福建省龍岩市の生産拠点"
   },
   "about": {
-    "title": "会社概要",
-    "subtitle": "百市生態産業チェーン（深チェン）有限公司",
-    "description": "百市生態産業チェーン（深チェン）有限公司は、バイオベース新素材、農林わら資源化利用、廃棄紙木品循環再生に专注するハイテク企業で、環境に優しく持続可能なバイオベース素材と衍生製品の開発、製造、販売を統合しています。",
-    "mission": "企業ミッション",
-    "missionText": "一緒に地球を緑に",
-    "vision": "企業ビジョン",
-    "visionText": "グローバルリードするバイオベース新素材サプライヤーになる",
-    "strategy": "発展戦略",
-    "strategyText": "国の「竹でプラスチック取代え」戦略を実行",
+    "title": "百市生態、\n田畑から工場までのサステナブルな絆",
+    "description": "百市生態産業チェーン（深セン）有限公司は、バイオベース新素材、農林わら資源化利用、廃棄紙木品循環再生に専門化するハイテク企業です。",
     "features": {
-      "title": "コア優位性",
-      "tech": "技術がリード",
-      "techDesc": "283項目の自主知的財産権",
-      "quality": "品質保証",
-      "qualityDesc": "国家ハイテク企業",
-      "green": "環境に優しい",
-      "greenDesc": "100%生分解性材料",
-      "service": "専門サービス",
-      "serviceDesc": "ワンストップOEM/ODMサービス"
-    }
+      "title": "コア・ストレングス",
+      "items": [
+        {
+          "value": "283",
+          "label": "项自主知识产权",
+          "desc": "技术领先"
+        },
+        {
+          "value": "100%",
+          "label": "可降解材料",
+          "desc": "绿色环保"
+        },
+        {
+          "value": "OEM",
+          "label": "ODM 一站式服务",
+          "desc": "服务专业"
+        },
+        {
+          "value": "高新",
+          "label": "国家高新技术企业",
+          "desc": "品质保证"
+        }
+      ]
+    },
+    "label": "// 会社概要",
+    "sectionLabel": "01 / 会社概要",
+    "pillars": [
+      {
+        "label": "企業使命",
+        "title": "一緒に地球をもっと緑に"
+      },
+      {
+        "label": "企業ビジョン",
+        "title": "バイオベース新素材のグローバルリーダー"
+      },
+      {
+        "label": "戦略",
+        "title": "「竹でプラスチック代替」政策の推進"
+      }
+    ],
+    "pillarsTitle": "コア・ピラー",
+    "ipLabel": "独自知的財産",
+    "itemsUnit": "件",
+    "nationalStandards": "国家業界標準の策定",
+    "manufacturingHubs": "製造拠点",
+    "biodegradable": "生分解性",
+    "factory": {
+      "badge": "工場",
+      "title": "100都市100工場",
+      "tag": "中国 · 2026",
+      "location": "深セン · 番禺 · 龍岩",
+      "region": "福建省龍岩市"
+    },
+    "rawMaterial": "農林わら素材",
+    "productionLine": "全工程統合 — 繊維から完成品まで",
+    "integrated": "完全統合"
   },
   "products": {
-    "title": "製品センター",
-    "subtitle": "紙モールド製品",
-    "description": "100%生分解性材料から作られた、国際環境基準に適合",
+    "title": "紙成形製品\nプラスチックを土に返す",
+    "description": "100%生分解性材料から作られ、国際環境基準に適合 — 食品サービスと産業包装をカバー。",
     "items": [
       {
         "title": "三角バガスカップ lid",
@@ -102,11 +185,88 @@
         "desc": "古紙リサイクルで森林伐採を削減"
       }
     ],
-    "viewAll": "すべての製品を見る"
+    "label": "// 製品",
+    "sectionLabel": "02 / 製品",
+    "materialsLabel": "バガス · 竹 · 再生紙パルプ",
+    "footerTag": "100%生分解性 · 堆肥化可能 · 電子レンジ対応",
+    "productLibrary": "製品ライブラリ",
+    "lids": "蓋 · カップ · トレイ · ボード · ボックス · カトラリー",
+    "browse": "カタログを見る",
+    "materialsIndex": "素材インデックス",
+    "fiberStreams": "{n} 種繊維源",
+    "catalogue": "製品カタログ",
+    "realSamples": "実物生産サンプル",
+    "extended": {
+      "0": {
+        "label": "90mm 三角蓋",
+        "spec": "STARBUCKS"
+      },
+      "1": {
+        "label": "90mm 丸蓋",
+        "spec": "90 mm"
+      },
+      "2": {
+        "label": "CAUTION 蓋",
+        "spec": "90 mm"
+      },
+      "3": {
+        "label": "100% コンポスタブル蓋",
+        "spec": "BPI"
+      },
+      "4": {
+        "label": "食品接触対応蓋",
+        "spec": "LFGB"
+      },
+      "5": {
+        "label": "コンポスタブル蓋",
+        "spec": "COMPOSTABLE"
+      },
+      "6": {
+        "label": "BPI 認証蓋",
+        "spec": "BPI"
+      },
+      "7": {
+        "label": "A02 ミニマル蓋",
+        "spec": "OEM"
+      },
+      "8": {
+        "label": "8oz バガスカップ",
+        "spec": "8 oz"
+      },
+      "9": {
+        "label": "12oz バガスカップ",
+        "spec": "12 oz"
+      },
+      "10": {
+        "label": "角型ミールボックス",
+        "spec": "スクエア"
+      },
+      "11": {
+        "label": "バガス小ボウル",
+        "spec": "ボウル"
+      },
+      "12": {
+        "label": "ナチュラルバガス皿",
+        "spec": "10 in"
+      },
+      "13": {
+        "label": "バーガーボックス",
+        "spec": "バーガー"
+      },
+      "14": {
+        "label": "8.86\" 3コンパートメント皿",
+        "spec": "3-区画"
+      },
+      "15": {
+        "label": "屋外バーガー使用例",
+        "spec": "使用中"
+      }
+    },
+    "catalogueSubtitle": "16点の本物サンプル",
+    "catalogueTitle": "製品カタログ"
   },
   "advantages": {
-    "title": "私たちの優位性",
-    "subtitle": "なぜ私たちを選ぶのか",
+    "title": "100都市100工場、\n現地配送でカーボン削減",
     "items": [
       {
         "title": "フルチェーン統合",
@@ -128,35 +288,111 @@
         "desc": "評価から試作、大量生産まで全面サポート",
         "tags": []
       }
-    ]
+    ],
+    "label": "// 私たちの強み",
+    "description": "原料から完成品まで全工程統合 — 設計、試作、量産、納品までをカバー。",
+    "sectionLabel": "03 / 強み",
+    "subtitle": "選ばれる理由",
+    "endOfAdvantages": "強みセクション終了",
+    "nextSection": "04 / パートナー ↓"
   },
   "news": {
     "title": "ニュース",
-    "subtitle": "最新情動を入手",
-    "companyNews": "会社ニュース",
-    "industryNews": "業界ニュース",
     "readMore": "続きを読む",
-    "viewAll": "すべて見る"
+    "label": "// ニュース",
+    "description": "百市生態の最新動向とバイオベース素材業界のトレンドをお届けします。",
+    "companyTab": "会社情報",
+    "industryTab": "業界",
+    "company": [
+      {
+        "date": "2026-01-12",
+        "title": "百市生態産業チェーン（深セン）公式サイト正式オープン",
+        "excerpt": "バイオベース新素材、農林わら資源化利用、廃棄紙木品循環再生に特化したハイテク企業。広州番禹と福建龍岩に生産拠点。"
+      },
+      {
+        "date": "2025-11-13",
+        "title": "中国包装連合会パルプモールド委員会が百市生態を訪問",
+        "excerpt": "黄俊彦秘書長、王衛紅副秘書長、湖南工業大学の教授陣が百市生態産業チェーン（深セン）を魏東金董事長と会談。"
+      },
+      {
+        "date": "2023-12-05",
+        "title": "「農業ハイスピード鉄道」の建設 — 深圳百事達",
+        "excerpt": "2005年設立、深圳光明新区に本社（約25,000㎡）。南雄拠点200ムー、安慶懐寧拠点さらに200ムー建設中。"
+      },
+      {
+        "date": "2023-07-06",
+        "title": "圳品ワーキングチームが百事達を視察・交流",
+        "excerpt": "7月6日の午前、圳品市場運営科技チームと吉林省人民政府深セン事務所指導部が深圳百事達科技を視察。"
+      },
+      {
+        "date": "2022-07-27",
+        "title": "代理店から国家規格策定者へ — ハイテク成長ストーリー",
+        "excerpt": "深圳光明区は「変貌する科学都市」として位置付けられ、革新クラスターの中で百市生態は代理店から国家規格策定参加者に成長。"
+      },
+      {
+        "date": "2020-03-27",
+        "title": "校友フォーカス — 魏東金：最前線の勇者",
+        "excerpt": "魏東金、香港城市大学MBA、EMBA校友会名誉主席、深圳百事達董事長。"
+      },
+      {
+        "date": "2017-06-27",
+        "title": "十年の研鑽 — 深圳百事達",
+        "excerpt": "2005年設立、国家高新技術企業、8社の子会社を擁する。"
+      }
+    ],
+    "industry": [
+      {
+        "date": "2026-02-18",
+        "title": "「竹でプラスチック代替」政策が拡大、竹繊維用途が成長",
+        "excerpt": "中国国家発展改革委員会と生態環境省の共同指導で、竹製品によるプラスチック代替を推進。"
+      },
+      {
+        "date": "2025-12-10",
+        "title": "グローバル脱プラスチック強化 — 紙パルプ成形の機会が拡大",
+        "excerpt": "EU SUP指令、カリフォルニア州AB 2236などの規制が世界の生分解性包装市場を約12% CAGRで押し上げ。"
+      },
+      {
+        "date": "2025-09-05",
+        "title": "中国バイオベース新素材市場が3,000億元超え",
+        "excerpt": "中国バイオ産業発展報告によると、2024年のバイオベース新素材市場規模は3,100億元に達し、前年比18.6%増。"
+      },
+      {
+        "date": "2025-05-21",
+        "title": "バガス資源利用技術の新たなブレークスルー",
+        "excerpt": "中国初のバガスナノセルロース工業生産ラインが広西で稼働 — 年間5万トンを処理、食品包装や医療用ドレッシング材に応用。"
+      },
+      {
+        "date": "2024-11-14",
+        "title": "パルプ成形業界初の業界団体標準が公布",
+        "excerpt": "中国包装連合会主導の「パルプ成形製品の一般技術要件」が国内標準の空白を埋める。"
+      }
+    ],
+    "sectionLabel": "06 / ニュース",
+    "featured": "特集 ·",
+    "realScene": "実シーン ·",
+    "entriesCount": "{n} 件",
+    "endOfNews": "ニュース終了",
+    "nextSection": "07 / 特許証 ↓"
   },
   "contact": {
-    "title": "お問い合わせ",
-    "subtitle": "お問い合わせ、お待ちしています",
+    "title": "ご一緒できることを楽しみにしています",
     "info": {
-      "contact": "担当者",
-      "contactPerson": "李氏",
+      "contactPerson": "李マネージャー",
       "phone": "電話番号",
-      "phoneNumber": "19075380186",
       "email": "メール",
-      "emailAddress": "besteco.info@bestinc.com.hk",
-      "address": "住所",
-      "addressText": "中国广东省深圳市光明区凤凰街道邦凯科技园-4栋A座2301"
+      "address": "中国広東省深圳市光明区鳳凰街道邦凱科技園4号棟A座2301号室",
+      "labels": {
+        "contact": "担当者",
+        "phone": "電話",
+        "email": "メール",
+        "address": "住所"
+      }
     },
     "form": {
-      "title": "メッセージを残す",
-      "name": "お名前/会社名",
+      "name": "お名前 / 会社名",
       "phone": "電話番号",
       "email": "メールアドレス",
-      "type": "お問い合わせ種",
+      "type": "お問い合わせ種別",
       "types": [
         {
           "value": "product",
@@ -177,31 +413,45 @@
       ],
       "message": "メッセージ",
       "submit": "送信",
-      "success": "送信完了！まもなくご連絡いたします。",
+      "success": "メッセージを受信しました。早急に返信いたします。",
       "placeholder": {
-        "name": "お名前または会社名を入力してください",
-        "phone": "お電話番号を入力してください",
-        "email": "メールアドレスを入力してください",
-        "message": "お問い合わせ内容をご入力ください..."
-      }
+        "name": "お名前または会社名をご入力ください",
+        "phone": "電話番号をご入力ください",
+        "email": "メールアドレスをご入力ください",
+        "message": "お問い合わせ内容をご入力ください…"
+      },
+      "error": "送信に失敗しました。19075380186までお電話いただくか、besteco.info@bestinc.com.hkまでメールでご連絡ください。",
+      "sending": "送信中…",
+      "retry": "再試行"
     },
-    "social": {
-      "title": "フォローする",
-      "desc": "最新ニュースとオファーを受け取る"
-    }
+    "label": "// お問い合わせ",
+    "sectionLabel": "07 / お問い合わせ",
+    "description": "製品のお問い合わせ、ビジネス協力、技術サポートなど、なんでもお気軽にお問い合わせください。",
+    "formTitle": "// お問い合わせ",
+    "replyWindow": "回答目安：48時間以内（営業日）。",
+    "followUs": "フォローする",
+    "locales": "CN · EN · DE · AR"
   },
   "footer": {
-    "company": "百市生態産業チェーン（深チェン）有限公司",
-    "copyright": "版权所有",
-    "rights": "全著作権所有"
+    "company": "百市生態産業チェーン（深セン）有限公司",
+    "copyright": "著作権",
+    "rights": "全著作権所有",
+    "quickLinks": "クイックリンク",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約",
+    "madeWith": "より緑豊かな惑星のための配慮"
   },
   "social": {
-    "wechat": "微信",
-    "weibo": "微博",
+    "wechat": "WeChat",
+    "weibo": "Weibo",
     "linkedin": "LinkedIn",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "twitter": "Twitter"
+    "twitter": "Twitter",
+    "youtube": "YouTube",
+    "xiaohongshu": "小紅書 (RED)",
+    "tiktok": "TikTok",
+    "parent": "親会社"
   },
   "carbon": {
     "title": "Carbon Footprint Calculator",
@@ -227,5 +477,502 @@
     "period_30": "30 Days",
     "period_90": "90 Days",
     "period_365": "1 Year"
+  },
+  "lang": {
+    "switch": "言語",
+    "current": "日本語"
+  },
+  "partners": {
+    "label": "// パートナー",
+    "title": "共に築く\n緑の未来",
+    "description": "国内外の優良サプライヤー、認証機関、業界団体と長期的な戦略的パートナーシップを結び、バイオベース新素材産業を共に推進しています。",
+    "categories": [
+      {
+        "key": "certification",
+        "label": "认证机构"
+      },
+      {
+        "key": "supplier",
+        "label": "原料供应商"
+      },
+      {
+        "key": "association",
+        "label": "行业伙伴"
+      }
+    ],
+    "items": {
+      "certification": [
+        {
+          "name": "FSC 森林管理委员会",
+          "logo": "h11.jpg",
+          "desc": "森林可持续管理认证"
+        },
+        {
+          "name": "BRC 全球食品安全标准",
+          "logo": "h12.jpg",
+          "desc": "食品安全管理体系认证"
+        },
+        {
+          "name": "FDA 美国食品药品管理局",
+          "logo": "h1.jpg",
+          "desc": "食品接触材料认证"
+        },
+        {
+          "name": "SGS 瑞士通用公证行",
+          "logo": "h5.jpg",
+          "desc": "全球检测认证服务"
+        }
+      ],
+      "supplier": [
+        {
+          "name": "中国包装联合会",
+          "logo": "h7.jpg",
+          "desc": "纸浆模塑包装专业委员会"
+        },
+        {
+          "name": "福建龙岩甘蔗产业基地",
+          "logo": "h8.jpg",
+          "desc": "甘蔗渣原料供应"
+        },
+        {
+          "name": "湖南工业大学",
+          "logo": "h9.jpg",
+          "desc": "产学研合作单位"
+        },
+        {
+          "name": "圳品市场运营科技",
+          "logo": "h10.jpg",
+          "desc": "市场运营战略合作"
+        }
+      ],
+      "association": [
+        {
+          "name": "广东省专精特新企业联盟",
+          "logo": "h7.jpg",
+          "desc": "中小企业创新发展平台"
+        },
+        {
+          "name": "深圳市高新企业协会",
+          "logo": "h8.jpg",
+          "desc": "高新技术企业交流合作"
+        },
+        {
+          "name": "光明区科技创新中心",
+          "logo": "h9.jpg",
+          "desc": "区域科技创新载体"
+        },
+        {
+          "name": "香港城市大学 EMBA 校友会",
+          "logo": "h10.jpg",
+          "desc": "高端人才资源对接"
+        }
+      ]
+    },
+    "brands": {
+      "certLogos": [
+        {
+          "name": "スターバックス"
+        },
+        {
+          "name": "マクドナルド"
+        },
+        {
+          "name": "ネスレ"
+        },
+        {
+          "name": "バーガーキング"
+        },
+        {
+          "name": "ピザハット"
+        },
+        {
+          "name": "コストコ"
+        },
+        {
+          "name": "盒馬（フーマ）"
+        },
+        {
+          "name": "ゼスプリ"
+        },
+        {
+          "name": "ティムホートンズ"
+        },
+        {
+          "name": "喜茶（HEYTEA）"
+        },
+        {
+          "name": "奈雪の茶（ナイユイ）"
+        },
+        {
+          "name": "マックカフェ"
+        },
+        {
+          "name": "美心西餅"
+        },
+        {
+          "name": "ウォルマート"
+        },
+        {
+          "name": "瑞幸咖啡"
+        },
+        {
+          "name": "美団外卖"
+        }
+      ],
+      "supplierLogos": [
+        {
+          "name": "永輝（ヨンホイ）"
+        },
+        {
+          "name": "ワールドセントリック"
+        },
+        {
+          "name": "フルタマキ"
+        },
+        {
+          "name": "フットプリント"
+        },
+        {
+          "name": "古茗（グーミング）"
+        }
+      ]
+    },
+    "sectionLabel": "05 / パートナー",
+    "subtitle": "実在ブランド · 実在サプライチェーン",
+    "brandPartners": "ブランドパートナー",
+    "brandPartnersCount": "グローバルブランド",
+    "supplyTitle": "サプライ＆業界パートナー",
+    "supplyCount": "提携",
+    "networkTitle": "ネットワークリーチ",
+    "endOfPartners": "パートナーセクション終了",
+    "brandRow": {
+      "label": "01 — ブランド",
+      "count": "16 ブランド",
+      "names": "スターバックス · マクドナルド · コストコ · ウォルマート",
+      "desc": "外食・小売・ホスピタリティの Tier-1 ブランド — 3 年以上供給継続中。"
+    },
+    "supplyRow": {
+      "label": "02 — サプライ",
+      "count": "5 パートナー",
+      "names": "永輝 · World Centric · Huhtamaki",
+      "desc": "合弁パッケージライン、ODM 開発、追跡可能な繊維フロー。"
+    },
+    "reachRow": {
+      "label": "03 — リーチ",
+      "count": "6 大陸",
+      "names": "NA · EU · APAC · LATAM · MEA · OCE",
+      "desc": "地域ハブと直接輸送契約により 60+ か国へ配送。"
+    }
+  },
+  "certificates": {
+    "label": "// 特許・認証",
+    "title": "283件の独立知的財産権",
+    "description": "国家高新技術企業として、100件を超える特許、栄誉、製品認証を取得 — 材料、プロセス、設備をエンドツーエンドでカバー。",
+    "total": "件",
+    "categories": [
+      {
+        "key": "patent",
+        "label": "特許"
+      },
+      {
+        "key": "honor",
+        "label": "栄誉"
+      },
+      {
+        "key": "product",
+        "label": "製品"
+      }
+    ],
+    "items": {
+      "patent": [
+        {
+          "code": "発明",
+          "name": "バガス繊維強化バイオベース複合材料及びその製造方法",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "発明",
+          "name": "竹繊維／PLA 生分解性複合材料及びその用途",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "実用新案",
+          "name": "パルプ成形機の温度制御装置",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "実用新案",
+          "name": "一体型バガスパルプ脱水・成形機",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "発明",
+          "name": "高強度ストロー繊維板の製造方法",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "意匠",
+          "name": "堆肥化可能食品トレイ（3区画）",
+          "img": "h6.jpg"
+        }
+      ],
+      "honor": [
+        {
+          "code": "ハイテク",
+          "name": "国家ハイテク企業認証書",
+          "img": "h7.jpg"
+        },
+        {
+          "code": "中小企業",
+          "name": "広東省専門特化中小企業",
+          "img": "h8.jpg"
+        },
+        {
+          "code": "ISO 9001",
+          "name": "品質マネジメントシステム",
+          "img": "h9.jpg"
+        },
+        {
+          "code": "ISO 14001",
+          "name": "環境マネジメントシステム",
+          "img": "h10.jpg"
+        },
+        {
+          "code": "FSC",
+          "name": "森林管理協議会認証",
+          "img": "h11.jpg"
+        },
+        {
+          "code": "BRC",
+          "name": "BRCグローバル食品安全規格",
+          "img": "h12.jpg"
+        }
+      ],
+      "product": [
+        {
+          "code": "FDA",
+          "name": "米国FDA食品接触認証",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "LFGB",
+          "name": "ドイツLFGB食品安全",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "OKコンポスト",
+          "name": "EU OKコンポスト認証",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "BPI",
+          "name": "北米BPI堆肥化可能",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "SGS",
+          "name": "SGS生分解性テストレポート",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "CNAS",
+          "name": "CNAS試験所テストレポート",
+          "img": "h6.jpg"
+        }
+      ]
+    },
+    "sectionLabel": "06 / 特許証",
+    "subtitle": "283 IPアイテム",
+    "viewItem": "表示 →",
+    "entriesIn": "{cat} に {n} 件",
+    "nextSection": "07 / お問い合わせ ↓"
+  },
+  "showcase": {
+    "sectionLabel": "04 / 実地風采",
+    "realLabel": "本物の場所 · 本物の人々",
+    "title": "さとうきび畑から\n世界の棚まで",
+    "description": "すべての製品は本物の畑から始まります。百市生態は福建・広東の農作物残渣から六大陸のブランドパッケージまで垂直統合製造を展開しています。",
+    "source": "01 / 原料",
+    "location": "福建龍岩 · 広東福建",
+    "headline": "5,000エーカーのバガス\n原料基地",
+    "fibre": "02 / 繊維",
+    "bambooPulp": "竹パルプ · 天然繊維",
+    "fscChain": "サステナブル森林の孟宗竹 · FSC チェーン・オブ・カストディ",
+    "material": "03 / 材料",
+    "formulae": "6種配合 · 9–18mm",
+    "customColour": "OEM 要件に応じたカスタム色と密度",
+    "reach": "04 / 触達",
+    "continents": "6 大陸 · 60+ 販売店",
+    "regions": "NA · EU · APAC\nLATAM · MEA · OCE",
+    "community": "05 / コミュニティ",
+    "ecoLiteracy": "12校での環境教育プログラム",
+    "students": "3,200人以上の学生が参加",
+    "fibreDetail": "06 / 繊維詳細",
+    "bagasseFibre": "バガス繊維"
+  },
+  "team": {
+    "sectionLabel": "02.5 / チーム",
+    "subtitle": "コアチーム",
+    "title": "283件のパテントを支える\n頭脳集団",
+    "description": "バイオ素材科学者、サプライチェーン専門家、規格専門家のクロスファンクショナルチーム — バガスと竹パルプ分野を共に前進させています。",
+    "worldBrands": "世界ブランドパートナー",
+    "trustedBy": "つの世界的ブランドが百市生態を信頼",
+    "members": [
+      {
+        "tag": "P.01",
+        "name": "Dr. Qiu Chengfeng（邱成峰）",
+        "role": "西安交通大学 材料科学博士課程指導教官\n中組部「千人計画」専門家・首席科学者"
+      },
+      {
+        "tag": "P.02",
+        "name": "Dr. Xu Ming（徐明）",
+        "role": "北京林業大学 博士\nプロジェクト技術リード"
+      },
+      {
+        "tag": "P.03",
+        "name": "Wei Dongjin（魏東金）ダブルマスター",
+        "role": "香港城市大学・長江商学院・北京大学・香港大学\n金融・工商管理ダブルマスター"
+      },
+      {
+        "tag": "P.04",
+        "name": "Dr. Feng Wenying（馮文英）",
+        "role": "天津科技大学 製紙パルプ工学博士\n中国製紙業界初の女性博士・国家指導者による度重なる接見"
+      },
+      {
+        "tag": "P.05",
+        "name": "Dr. Wen Biao（文彪）",
+        "role": "華南理工大学 軽化工学博士"
+      }
+    ]
+  },
+  "caseStudies": {
+    "sectionLabel": "03.6 / 事例",
+    "realLabel": "実在ブランド · 実在する成果",
+    "title": "世界をリードする\nブランドが選ぶ",
+    "realApplication": "実用例",
+    "stats": {
+      "material": "使用素材",
+      "volume": "月間供給量",
+      "co2": "月間CO₂削減"
+    },
+    "cases": [
+      {
+        "id": "eu-brand",
+        "company": "欧州ファストフードチェーン",
+        "industry": "外食 / Food Service",
+        "material": "バガスカップ lid + トレイ",
+        "volume": "50万個/月",
+        "co2": "120 t/月",
+        "quote": "百市生態のバガス lid への切替で、EU 規制対応のコストを 35% 削減できました。品質は安定、納期も常に正確です。"
+      },
+      {
+        "id": "us-brand",
+        "company": "北米 EC パッケージャー",
+        "industry": "EC / E-commerce",
+        "material": "竹繊維緩衝トレイ",
+        "volume": "200万個/月",
+        "co2": "380 t/月",
+        "quote": "堆肥化可能な竹繊維トレイのおかげで 100% リサイクル可能な包装を実現でき、顧客満足度が大きく向上しました。"
+      },
+      {
+        "id": "apac-brand",
+        "company": "アジア太平洋ホテルグループ",
+        "industry": "ホテル / Hospitality",
+        "material": "フルカテゴリー紙成形食器",
+        "volume": "80万個/月",
+        "co2": "95 t/月",
+        "quote": "ESG レポートが 2 年連続で高評価。百市生態の特許技術と安定供給が選定の決め手でした。"
+      }
+    ]
+  },
+  "faq": {
+    "label": "// FAQ",
+    "title": "よくあるご質問\nにお答え",
+    "description": "素材、認証、製造工程、サステナビリティのすべてに関する情報。",
+    "bottomCta": "まだ質問がありますか？チームは 24 時間以内にご返信します。"
+  },
+  "liveChat": {
+    "greeting": "こんにちは！百市生態へのお問い合わせありがとうございます。どのようなご用件でしょうか？",
+    "quickReplies": [
+      {
+        "label": "製品価格"
+      },
+      {
+        "label": "パートナーシップ"
+      },
+      {
+        "label": "サンプル依頼"
+      },
+      {
+        "label": "技術的な質問"
+      }
+    ],
+    "botReply": "メッセージありがとうございます。24 時間以内にご返信いたします。直接メールもどうぞ: besteco.info@bestinc.com.hk",
+    "followUpPrompt": "または折り返し電話のためにメールをご記入ください：",
+    "emailPlaceholder": "your@email.com",
+    "send": "送信",
+    "emailSent": "送信しました！すぐにご連絡いたします。"
+  },
+  "common": {
+    "brandAlt": "BestEco 百市生態",
+    "rawMaterialAlt": "原料",
+    "productionLineAlt": "生産ライン",
+    "viewMore": "表示 →",
+    "ordinals": {
+      "pillar": "P.{n}",
+      "advantage": "A.{n}",
+      "certificate": "N.{n}",
+      "product": "{n}"
+    },
+    "labels": {
+      "pillar": "柱",
+      "pillarPlural": "柱",
+      "advantage": "強み",
+      "certificate": "証明書",
+      "product": "製品"
+    }
+  },
+  "seo": {
+    "title": "BestEco | 持続可能なパッケージソリューション",
+    "description": "Best Inc (HK: 9269) の BestEco は、持続可能な包装ソリューションを提供します：バガス容器、竹繊維包装、成形パルプ製品。",
+    "keywords": "生分解性包装, バガス, 竹繊維, パルプ成形, エコ食器, 堆肥化可能容器, 持続可能な包装 中国"
+  },
+  "trustBadges": {
+    "sectionLabel": "認証",
+    "subtitle": "国際認証取得済み",
+    "items": [
+      {
+        "code": "FSC",
+        "desc": "Forest Stewardship Council"
+      },
+      {
+        "code": "BRCGS",
+        "desc": "Global Standard"
+      },
+      {
+        "code": "FDA",
+        "desc": "US Food & Drug Admin"
+      },
+      {
+        "code": "ISO 9001",
+        "desc": "Quality Management"
+      },
+      {
+        "code": "ISO 14001",
+        "desc": "Environmental Mgmt"
+      },
+      {
+        "code": "OK Compost",
+        "desc": "TÜV Austria Certified"
+      },
+      {
+        "code": "BPI",
+        "desc": "Compostable Certified"
+      },
+      {
+        "code": "LFGB",
+        "desc": "German Food Safety"
+      }
+    ]
   }
 }

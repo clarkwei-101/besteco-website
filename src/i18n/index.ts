@@ -62,7 +62,10 @@ i18n
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      // URL query param wins over localStorage and navigator so users can
+      // deep-link a locale (and our language switcher can update ?lang=).
+      order: ['querystring', 'localStorage', 'navigator'],
+      lookupQuerystring: 'lang',
       caches: ['localStorage'],
     },
   });
@@ -95,21 +98,44 @@ export const loadLocale = async (code: LanguageCode): Promise<void> => {
 };
 
 // Prefetch the locale the detector picked so we don't show fallback strings
-// for users whose browser language is one of the lazy ones.
+// for users whose browser language is one of the lazy ones. i18next's
+// LanguageDetector only sets i18n.language during init(); it does NOT
+// load the bundle. We kick off the dynamic import and then explicitly
+// re-run changeLanguage once the bundle lands, so all `useTranslation`
+// consumers get a real `languageChanged` event and re-render in the
+// target locale.
 const detected = i18n.language;
 if (detected && detected !== 'zh-CN' && lazyLocales[detected as LanguageCode]) {
-  void loadLocale(detected as LanguageCode);
+  void loadLocale(detected as LanguageCode).then(() => {
+    // changeLanguage bails out early when the requested language is the
+    // current one, so it does not fire `languageChanged` for consumers
+    // already mounted at boot. Manually emit the event so all
+    // `useTranslation` hooks re-resolve keys against the freshly-loaded
+    // bundle instead of rendering the zh-CN fallback forever.
+    i18n.emit('languageChanged', detected);
+  });
 }
 
-// Wrap changeLanguage to preload the chunk before switching.
+// Wrap changeLanguage to preload the chunk before switching. The
+// overload is preserved so the rest of the codebase can keep using
+// i18n.changeLanguage with the original signature.
 type ChangeLanguageCallback = (err: unknown, t: unknown) => void;
 const originalChange = i18n.changeLanguage.bind(i18n);
-i18n.changeLanguage = (async (lng?: string, callback?: ChangeLanguageCallback) => {
+const wrappedChange = async (
+  lng?: string,
+  callback?: ChangeLanguageCallback
+): Promise<unknown> => {
   if (lng && lng !== 'zh-CN' && lazyLocales[lng as LanguageCode]) {
     await loadLocale(lng as LanguageCode);
   }
-  return originalChange(lng, callback as never);
-}) as typeof i18n.changeLanguage;
+  return new Promise((resolve) => {
+    originalChange(lng, ((err: unknown, t: unknown) => {
+      callback?.(err, t);
+      resolve(t);
+    }) as never);
+  });
+};
+i18n.changeLanguage = wrappedChange as typeof i18n.changeLanguage;
 
 // Note: previously we monkey-patched `i18n.t` to auto-add `returnObjects: true`
 // for keys with object suffixes. That broke legitimate string-typed keys and

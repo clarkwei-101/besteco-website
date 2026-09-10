@@ -4,39 +4,122 @@
     "products": "Produkte",
     "news": "Nachrichten",
     "certificates": "Zertifikate",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "team": "Team",
+    "showcase": "Showcase",
+    "advantages": "Unsere Vorteile",
+    "partners": "Partner",
+    "faq": "FAQ"
   },
   "hero": {
     "title": "Gemeinsam Machen Wir die Erde Grüner",
-    "subtitle": "Fokus auf 生物基 Neuwerkstoffe, Plastik durch Bambus ersetzen, Kreislaufwirtschaft fördern",
+    "subtitle": "Fokus auf bio-basierten neuen Materialien, Plastik durch Bambus ersetzen, Kreislaufwirtschaft vorantreiben",
     "cta": "Mehr Erfahren",
-    "watchVideo": "Video Ansehen"
+    "watchVideo": "Video Ansehen",
+    "badge": "2026 Q3 — Werkskapazität reservieren",
+    "ctaPrimary": "Kontaktieren",
+    "ctaSecondary": "Kontaktieren",
+    "issue": "Ausgabe 26 · Q3",
+    "scroll": "Scrollen",
+    "bioMaterials": "Bambus\nBagasse\nRecyclingpapier",
+    "carbonCalculator": "CO₂-Rechner",
+    "bioBasedCo": "Biobasierte Materialien",
+    "index": "00 / Index — Erde, grüner",
+    "trusted": [
+      "甘蔗渣模塑",
+      "竹纤维制品",
+      "再生纸浆",
+      "秸秆板材",
+      "OEM/ODM"
+    ],
+    "stats": {
+      "ip": {
+        "value": "283",
+        "unit": "",
+        "label": "Unabhängige IP-Rechte"
+      },
+      "bio": {
+        "value": "100",
+        "unit": "%",
+        "label": "Biologisch abbaubar"
+      },
+      "brands": {
+        "value": "140+",
+        "unit": "",
+        "label": "Markenpartner"
+      },
+      "lead": {
+        "value": "6",
+        "unit": "Wo.",
+        "label": "Durchschn. Lieferzeit"
+      }
+    },
+    "languagesLine": "CN · EN · DE",
+    "factoryAlt": "Produktionsstandort Longyan, Fujian"
   },
   "about": {
     "title": "Über Uns",
-    "subtitle": "BestEco Industriekette (Shenzhen) Co., Ltd.",
-    "description": "BestEco Industriekette (Shenzhen) Co., Ltd. ist ein Hightech-Unternehmen, das sich auf 生物基 Neuwerkstoffe, Ressourcennutzung von landwirtschaftlichen und forstwirtschaftlichen Rückständen sowie Recycling von Papier- und Holzabfällen spezialisiert hat.",
-    "mission": "Unternehmensmission",
-    "missionText": "Gemeinsam Machen Wir die Erde Grüner",
-    "vision": "Unternehmensvision",
-    "visionText": "Weltmarktführer bei 生物基 Neuwerkstoffen werden",
-    "strategy": "Entwicklungsstrategie",
-    "strategyText": "Nationale Strategie 'Plastik durch Bambus ersetzen' umsetzen",
+    "description": "BestEco Industrial Chain (Shenzhen) Co., Ltd. ist ein Hightech-Unternehmen, das sich auf biobasierte neue Materialien, die Verwertung landwirtschaftlicher Stroh-Reststoffe und das Recycling von Altpapier und -holz spezialisiert hat.",
     "features": {
       "title": "Kernvorteile",
-      "tech": "Führende Technologie",
-      "techDesc": "283 Unabhängige IP-Rechte",
-      "quality": "Qualitätssicherung",
-      "qualityDesc": "Nationales Hightech-Unternehmen",
-      "green": "Umweltfreundlich",
-      "greenDesc": "100% Biologisch Abbaubare Materialien",
-      "service": "Professioneller Service",
-      "serviceDesc": "One-Stop OEM/ODM Service"
-    }
+      "items": [
+        {
+          "value": "283",
+          "label": "项自主知识产权",
+          "desc": "技术领先"
+        },
+        {
+          "value": "100%",
+          "label": "可降解材料",
+          "desc": "绿色环保"
+        },
+        {
+          "value": "OEM",
+          "label": "ODM 一站式服务",
+          "desc": "服务专业"
+        },
+        {
+          "value": "高新",
+          "label": "国家高新技术企业",
+          "desc": "品质保证"
+        }
+      ]
+    },
+    "label": "// Über uns",
+    "sectionLabel": "01 / Über uns",
+    "pillars": [
+      {
+        "label": "Mission",
+        "title": "Gemeinsam machen wir die Erde grüner"
+      },
+      {
+        "label": "Vision",
+        "title": "Globaler Marktführer für biobasierte neue Materialien"
+      },
+      {
+        "label": "Strategie",
+        "title": "Umsetzung der Bambus-statt-Plastik-Politik"
+      }
+    ],
+    "pillarsTitle": "Kernpfeiler",
+    "ipLabel": "Unabhängige IP",
+    "itemsUnit": "Stk.",
+    "nationalStandards": "Nationale Standards erstellt",
+    "manufacturingHubs": "Produktionsstandorte",
+    "biodegradable": "Biologisch abbaubar",
+    "factory": {
+      "badge": "Werk",
+      "title": "100 Städte · 100 Werke",
+      "tag": "DE · 2026",
+      "location": "Shenzhen · Panyu · Longyan",
+      "region": "Longyan, Fujian"
+    },
+    "rawMaterial": "Agrarrohstoffe",
+    "productionLine": "Vollständig integriert — vom Faserstoff bis zum Endprodukt",
+    "integrated": "Vollintegriert"
   },
   "products": {
     "title": "Produktzentrum",
-    "subtitle": "Papiergeformte Produkte",
     "description": "Hergestellt aus 100% biologisch abbaubaren Materialien, entspricht internationalen Umweltstandards",
     "items": [
       {
@@ -102,11 +185,89 @@
         "desc": "Papier-Recycling zur Reduzierung von Abholzung"
       }
     ],
-    "viewAll": "Alle Produkte Ansehen"
+    "label": "// Produkte",
+    "sectionLabel": "02 / Produkte",
+    "materialsLabel": "Bagasse · Bambus · Recyclingpapier",
+    "footerTag": "100% biologisch abbaubar · kompostierbar · mikrowellengeeignet",
+    "productLibrary": "Produktbibliothek",
+    "lids": "Deckel · Becher · Tabletts · Bretter · Boxen · Besteck",
+    "browse": "Katalog ansehen",
+    "materialsIndex": "Materialindex",
+    "fiberStreams": "{n} Faserströme",
+    "catalogue": "Katalog",
+    "realSamples": "echte Produktionsmuster",
+    "fibreStreams": "{n} Faserquellen",
+    "extended": {
+      "0": {
+        "label": "90 mm Dreiecksdeckel",
+        "spec": "STARBUCKS"
+      },
+      "1": {
+        "label": "90 mm Runddeckel",
+        "spec": "90 mm"
+      },
+      "2": {
+        "label": "CAUTION-Deckel",
+        "spec": "90 mm"
+      },
+      "3": {
+        "label": "100 % kompostierbarer Deckel",
+        "spec": "BPI"
+      },
+      "4": {
+        "label": "Lebensmittelechter Deckel",
+        "spec": "LFGB"
+      },
+      "5": {
+        "label": "Kompostierbarer Deckel",
+        "spec": "COMPOSTABLE"
+      },
+      "6": {
+        "label": "BPI-zertifizierter Deckel",
+        "spec": "BPI"
+      },
+      "7": {
+        "label": "A02 schlichter Deckel",
+        "spec": "OEM"
+      },
+      "8": {
+        "label": "8 oz Bagassebecher",
+        "spec": "8 oz"
+      },
+      "9": {
+        "label": "12 oz Bagassebecher",
+        "spec": "12 oz"
+      },
+      "10": {
+        "label": "Quadratische Menübox",
+        "spec": "Quadratisch"
+      },
+      "11": {
+        "label": "Kleine Bagasse-Schale",
+        "spec": "Schale"
+      },
+      "12": {
+        "label": "Bagasse-Teller, natur",
+        "spec": "10 in"
+      },
+      "13": {
+        "label": "Burgerbox",
+        "spec": "Burger"
+      },
+      "14": {
+        "label": "8,86\" 3-Fächer-Teller",
+        "spec": "3-Fach"
+      },
+      "15": {
+        "label": "Outdoor-Burger-Einsatz",
+        "spec": "Im Einsatz"
+      }
+    },
+    "catalogueSubtitle": "16 echte Produkte",
+    "catalogueTitle": "Produktkatalog"
   },
   "advantages": {
     "title": "Unsere Vorteile",
-    "subtitle": "Warum Uns Wählen",
     "items": [
       {
         "title": "Vollkettenteilung",
@@ -128,53 +289,125 @@
         "desc": "Vollservice von Bewertung bis Massenproduktion",
         "tags": []
       }
-    ]
+    ],
+    "label": "// Unsere Vorteile",
+    "description": "Vollkette vom Rohstoff bis zum Endprodukt — Design, Prototyping, Serienproduktion und Lieferung.",
+    "sectionLabel": "03 / Vorteile",
+    "subtitle": "Warum wir",
+    "endOfAdvantages": "Ende der Vorteile",
+    "nextSection": "04 / Partner ↓"
   },
   "news": {
     "title": "Nachrichten",
-    "subtitle": "Bleiben Sie Informiert",
-    "companyNews": "Unternehmensnachrichten",
-    "industryNews": "Branchnachrichten",
     "readMore": "Mehr Lesen",
-    "viewAll": "Alle Ansehen"
+    "label": "// Neuigkeiten",
+    "description": "Aktuelles von BestEco und Trends der biobasierten Werkstoffbranche.",
+    "companyTab": "Unternehmen",
+    "industryTab": "Branche",
+    "company": [
+      {
+        "date": "2026-01-12",
+        "title": "BestEco Industrial Chain (Shenzhen) Website geht offiziell live",
+        "excerpt": "Ein Hightech-Unternehmen für biobasierte neue Materialien, Verwertung landwirtschaftlicher Strohreststoffe und Recycling von Altpapier und -holz. Produktionsstandorte in Panyu (Guangzhou) und Longyan (Fujian)."
+      },
+      {
+        "date": "2025-11-13",
+        "title": "China Packaging Federation — Pulpmoulding-Ausschuss besucht BestEco",
+        "excerpt": "Generalsekretär Huang Junyan, stellvertretender Generalsekretär Wang Weihong und Professoren der Universität für Technologie Hunan besuchten BestEco Industrial Chain (Shenzhen) zum Austausch mit Chairman Wei Dongjin."
+      },
+      {
+        "date": "2023-12-05",
+        "title": "Bau der \"Landwirtschafts-Hochgeschwindigkeitsbahn\" — Shenzhen Baishida",
+        "excerpt": "Gegründet 2005, Hauptsitz in Shenzhen Guangming New District (~25.000 m²). Nanxiong-Basis umfasst 200 mu, Anqing-Huaining-Basis weitere 200 mu im Bau."
+      },
+      {
+        "date": "2023-07-06",
+        "title": "Zhenpin-Arbeitsgruppe besucht Baishida zu Forschung und Austausch",
+        "excerpt": "Am Morgen des 6. Juli besuchte das Zhenpin Market Operation Technology Team und die Leitung des Jilin Provincial Government Shenzhen Office Shenzhen Baishida Technology."
+      },
+      {
+        "date": "2022-07-27",
+        "title": "Vom Agenten zum nationalen Normensetzer — High-Tech-Wachstumsgeschichte",
+        "excerpt": "Der Shenzhen Guangming District positioniert sich als \"verwandelnde Wissenschaftsstadt\". Im Innovationscluster wuchs BestEco vom Agenten zum Mitgestalter nationaler Standards."
+      },
+      {
+        "date": "2020-03-27",
+        "title": "Alumni-Porträt — Wei Dongjin: mutig an der Spitze",
+        "excerpt": "Wei Dongjin, MBA der City University of Hong Kong, Ehrenvorsitzender der EMBA Alumni Association, Chairman von Shenzhen Baishida."
+      },
+      {
+        "date": "2017-06-27",
+        "title": "Zehn Jahre Verfeinerung — Shenzhen Baishida",
+        "excerpt": "Gegründet 2005, nationales Hightech-Unternehmen mit 8 Tochtergesellschaften."
+      }
+    ],
+    "industry": [
+      {
+        "date": "2026-02-18",
+        "title": "Politik \"Bambus statt Plastik\" expandiert, Bambusfaser-Anwendungen wachsen",
+        "excerpt": "Gemeinsame Leitlinien der NDRC und des MEE fördern Bambusprodukte als Plastikersatz."
+      },
+      {
+        "date": "2025-12-10",
+        "title": "Globale Plastikverbote verschärft — Chancen für Formpappe steigen",
+        "excerpt": "EU-SUP-Richtlinie, Kalifornien AB 2236 und andere Regulierungen treiben den globalen biologisch abbaubaren Verpackungsmarkt."
+      },
+      {
+        "date": "2025-09-05",
+        "title": "Chinas Markt für biobasierte neue Materialien übersteigt 300 Mrd. RMB",
+        "excerpt": "Laut China Bio-Industry Development Report erreichte Chinas Markt für biobasierte neue Materialien 2024 310 Mrd. RMB."
+      },
+      {
+        "date": "2025-05-21",
+        "title": "Bagasse-Ressourcennutzung erreicht neuen Durchbruch",
+        "excerpt": "Chinas erste Bagasse-Nanocellulose-Industrielinie geht in Guangxi in Betrieb."
+      },
+      {
+        "date": "2024-11-14",
+        "title": "Erster Branchengruppenstandard für Formpappe veröffentlicht",
+        "excerpt": "Die Allgemeinen Technischen Anforderungen für Formpapierprodukte schließen die inländische Normenlücke."
+      }
+    ],
+    "sectionLabel": "06 / News",
+    "featured": "Featured ·",
+    "realScene": "Echte Szene ·",
+    "entriesCount": "{n} Einträge",
+    "endOfNews": "Ende der News",
+    "nextSection": "07 / Zertifikate ↓"
   },
   "contact": {
     "title": "Kontaktieren Sie Uns",
-    "subtitle": "Freuen Uns Auf Ihre Zusammenarbeit",
     "info": {
-      "contact": "Ansprechpartner",
       "contactPerson": "Herr Li",
       "phone": "Telefon",
-      "phoneNumber": "19075380186",
       "email": "E-Mail",
-      "emailAddress": "besteco.info@bestinc.com.hk",
       "address": "Adresse",
-      "addressText": "Einheit 2301, Block A, Gebäude 4, Bang Kai Technologiepark, Fenghuang Straße, Guangming Bezirk, Shenzhen, Guangdong, China"
+      "labels": {
+        "contact": "Kontakt",
+        "phone": "Telefon",
+        "email": "E-Mail",
+        "address": "Adresse"
+      }
     },
     "form": {
-      "title": "Nachricht Hinterlassen",
       "name": "Name/Unternehmen",
       "phone": "Telefonnummer",
       "email": "E-Mail",
       "type": "Anfrageart",
-      "types": [
-        {
-          "value": "product",
-          "label": "Produktanfrage"
+      "types": {
+        "0": {
+          "label": "Produkt"
         },
-        {
-          "value": "cooperation",
-          "label": "Geschäftszusammenarbeit"
+        "1": {
+          "label": "Kooperation"
         },
-        {
-          "value": "support",
-          "label": "Technischer Support"
+        "2": {
+          "label": "Support"
         },
-        {
-          "value": "other",
-          "label": "Andere"
+        "3": {
+          "label": "Sonstiges"
         }
-      ],
+      },
       "message": "Nachricht",
       "submit": "Absenden",
       "success": "Erfolgreich gesendet! Wir kontaktieren Sie bald.",
@@ -183,17 +416,27 @@
         "phone": "Bitte geben Sie Ihre Telefonnummer ein",
         "email": "Bitte geben Sie Ihre E-Mail-Adresse ein",
         "message": "Bitte geben Sie Ihre Anfrage ein..."
-      }
+      },
+      "error": "Senden fehlgeschlagen. Bitte rufen Sie 19075380186 an oder schreiben Sie an besteco.info@bestinc.com.hk.",
+      "sending": "Wird gesendet…",
+      "retry": "Erneut versuchen"
     },
-    "social": {
-      "title": "Folgen Sie Uns",
-      "desc": "Erhalten Sie die neuesten Nachrichten und Angebote"
-    }
+    "label": "// Kontakt",
+    "sectionLabel": "07 / Kontakt aufnehmen",
+    "description": "Ob Produktanfrage, Kooperation oder technischer Support — wir antworten so schnell wie möglich.",
+    "formTitle": "// Nachricht hinterlassen",
+    "replyWindow": "Antwortzeitraum: unter 48 Stunden an Werktagen.",
+    "followUs": "Folgen Sie uns",
+    "locales": "CN · EN · DE · AR"
   },
   "footer": {
     "company": "BestEco Industriekette (Shenzhen) Co., Ltd.",
     "copyright": "Urheberrecht",
-    "rights": "Alle Rechte Vorbehalten"
+    "rights": "Alle Rechte Vorbehalten",
+    "quickLinks": "Schnelllinks",
+    "privacyPolicy": "Datenschutz",
+    "termsOfService": "AGB",
+    "madeWith": "Mit Sorgfalt für einen grüneren Planeten"
   },
   "social": {
     "wechat": "WeChat",
@@ -201,7 +444,11 @@
     "linkedin": "LinkedIn",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "twitter": "Twitter"
+    "twitter": "Twitter",
+    "youtube": "YouTube",
+    "xiaohongshu": "Xiaohongshu",
+    "tiktok": "TikTok",
+    "parent": "Mutterunternehmen"
   },
   "carbon": {
     "title": "Carbon Footprint Calculator",
@@ -227,5 +474,499 @@
     "period_30": "30 Days",
     "period_90": "90 Days",
     "period_365": "1 Year"
+  },
+  "lang": {
+    "switch": "Sprache",
+    "current": "Deutsch"
+  },
+  "partners": {
+    "label": "// Partner",
+    "title": "Gemeinsam\nfür eine grüne Zukunft",
+    "description": "Langfristige strategische Partnerschaften mit Zulieferern, Zertifizierungsstellen und Branchenverbänden weltweit.",
+    "categories": {
+      "0": {
+        "label": "Zertifizierungen"
+      },
+      "1": {
+        "label": "Zulieferer"
+      },
+      "2": {
+        "label": "Verbände"
+      }
+    },
+    "items": {
+      "certification": [
+        {
+          "name": "FSC 森林管理委员会",
+          "logo": "h11.jpg",
+          "desc": "森林可持续管理认证"
+        },
+        {
+          "name": "BRC 全球食品安全标准",
+          "logo": "h12.jpg",
+          "desc": "食品安全管理体系认证"
+        },
+        {
+          "name": "FDA 美国食品药品管理局",
+          "logo": "h1.jpg",
+          "desc": "食品接触材料认证"
+        },
+        {
+          "name": "SGS 瑞士通用公证行",
+          "logo": "h5.jpg",
+          "desc": "全球检测认证服务"
+        }
+      ],
+      "supplier": [
+        {
+          "name": "中国包装联合会",
+          "logo": "h7.jpg",
+          "desc": "纸浆模塑包装专业委员会"
+        },
+        {
+          "name": "福建龙岩甘蔗产业基地",
+          "logo": "h8.jpg",
+          "desc": "甘蔗渣原料供应"
+        },
+        {
+          "name": "湖南工业大学",
+          "logo": "h9.jpg",
+          "desc": "产学研合作单位"
+        },
+        {
+          "name": "圳品市场运营科技",
+          "logo": "h10.jpg",
+          "desc": "市场运营战略合作"
+        }
+      ],
+      "association": [
+        {
+          "name": "广东省专精特新企业联盟",
+          "logo": "h7.jpg",
+          "desc": "中小企业创新发展平台"
+        },
+        {
+          "name": "深圳市高新企业协会",
+          "logo": "h8.jpg",
+          "desc": "高新技术企业交流合作"
+        },
+        {
+          "name": "光明区科技创新中心",
+          "logo": "h9.jpg",
+          "desc": "区域科技创新载体"
+        },
+        {
+          "name": "香港城市大学 EMBA 校友会",
+          "logo": "h10.jpg",
+          "desc": "高端人才资源对接"
+        }
+      ]
+    },
+    "brands": {
+      "certLogos": [
+        {
+          "name": "Starbucks"
+        },
+        {
+          "name": "McDonald's"
+        },
+        {
+          "name": "Nestlé"
+        },
+        {
+          "name": "Burger King"
+        },
+        {
+          "name": "Pizza Hut"
+        },
+        {
+          "name": "Costco"
+        },
+        {
+          "name": "Hema"
+        },
+        {
+          "name": "Zespri"
+        },
+        {
+          "name": "Tim Hortons"
+        },
+        {
+          "name": "HEYTEA"
+        },
+        {
+          "name": "Nayuki"
+        },
+        {
+          "name": "McCafé"
+        },
+        {
+          "name": "Maxim's Cakes"
+        },
+        {
+          "name": "Walmart"
+        },
+        {
+          "name": "luckin coffee"
+        },
+        {
+          "name": "Meituan Waimai"
+        }
+      ],
+      "supplierLogos": [
+        {
+          "name": "Yonghui"
+        },
+        {
+          "name": "World Centric"
+        },
+        {
+          "name": "Huhtamaki"
+        },
+        {
+          "name": "Footprint"
+        },
+        {
+          "name": "Guming"
+        }
+      ]
+    },
+    "sectionLabel": "05 / Partner",
+    "subtitle": "Echte Marken · Echte Lieferketten",
+    "brandPartners": "Markenpartner",
+    "brandPartnersCount": "globale Marken",
+    "supplyTitle": "Liefer- & Branchenpartner",
+    "supplyCount": "Allianzen",
+    "networkTitle": "Netzwerkreichweite",
+    "endOfPartners": "Ende der Partner",
+    "brandRow": {
+      "label": "01 — Marke",
+      "count": "16 Marken",
+      "names": "Starbucks · McDonald's · Costco · Walmart",
+      "desc": "Tier-1-Marken in Food Service, Retail und Hotellerie — seit über 3 Jahren beliefert."
+    },
+    "supplyRow": {
+      "label": "02 — Lieferung",
+      "count": "5 Partner",
+      "names": "Yonghui · World Centric · Huhtamaki",
+      "desc": "Gemeinsame Verpackungslinien, ODM-Entwicklung und rückverfolgbare Faserströme."
+    },
+    "reachRow": {
+      "label": "03 — Reichweite",
+      "count": "6 Kontinente",
+      "names": "NA · EU · APAC · LATAM · MEA · OCE",
+      "desc": "Vertrieb in 60+ Ländern über regionale Hubs und direkte Frachtverträge."
+    }
+  },
+  "certificates": {
+    "label": "// Zertifikate",
+    "title": "283 Unabhängige IP-Rechte",
+    "description": "Nationales Hightech-Unternehmen mit Hunderten Patenten, Auszeichnungen und Produktzertifizierungen — Materialien, Verfahren und Anlagen umfassend.",
+    "total": "Stk.",
+    "categories": [
+      {
+        "key": "patent",
+        "label": "Patente"
+      },
+      {
+        "key": "honor",
+        "label": "Auszeichnungen"
+      },
+      {
+        "key": "product",
+        "label": "Produkt"
+      }
+    ],
+    "items": {
+      "patent": [
+        {
+          "code": "Erfindung",
+          "name": "Bagassefaserverstärkter biobasierter Verbundwerkstoff und Verfahren",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "Erfindung",
+          "name": "Bambusfaser / PLA bioabbaubarer Verbundwerkstoff und Verwendung",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "Gebrauchsmuster",
+          "name": "Temperaturregelvorrichtung für Formpulpenmaschine",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "Gebrauchsmuster",
+          "name": "Integrierte Bagasse-Entwässerungs- und Formmaschine",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "Erfindung",
+          "name": "Verfahren zur Herstellung hochfester Strohfaserplatten",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "Design",
+          "name": "Kompostierbare Lebensmittel-Schale (3-Fächer)",
+          "img": "h6.jpg"
+        }
+      ],
+      "honor": [
+        {
+          "code": "Hi-Tech",
+          "name": "Nationale Hightech-Unternehmenszertifikat",
+          "img": "h7.jpg"
+        },
+        {
+          "code": "KMU",
+          "name": "Guangdong Spezialisiertes & Sophistisches KMU",
+          "img": "h8.jpg"
+        },
+        {
+          "code": "ISO 9001",
+          "name": "Qualitätsmanagementsystem",
+          "img": "h9.jpg"
+        },
+        {
+          "code": "ISO 14001",
+          "name": "Umweltmanagementsystem",
+          "img": "h10.jpg"
+        },
+        {
+          "code": "FSC",
+          "name": "Forest Stewardship Council Zertifizierung",
+          "img": "h11.jpg"
+        },
+        {
+          "code": "BRC",
+          "name": "BRC Global Food Safety Standard",
+          "img": "h12.jpg"
+        }
+      ],
+      "product": [
+        {
+          "code": "FDA",
+          "name": "US FDA Lebensmittelkontakt-Zertifizierung",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "LFGB",
+          "name": "Deutschland LFGB Lebensmittelsicherheit",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "OK Compost",
+          "name": "EU OK Kompost Zertifizierung",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "BPI",
+          "name": "Nordamerika BPI Kompostierbar",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "SGS",
+          "name": "SGS Bioabbaubarkeitstest-Bericht",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "CNAS",
+          "name": "CNAS Labortest-Bericht",
+          "img": "h6.jpg"
+        }
+      ]
+    },
+    "sectionLabel": "06 / Zertifikate",
+    "subtitle": "283 IP-Punkte",
+    "viewItem": "Ansehen →",
+    "entriesIn": "{n} Einträge in {cat}",
+    "nextSection": "07 / Kontakt ↓"
+  },
+  "showcase": {
+    "sectionLabel": "04 / Standorte",
+    "realLabel": "Echte Orte · Echte Menschen",
+    "title": "Vom Zuckerrohrfeld\nin die Regale der Welt",
+    "description": "Jedes Produkt beginnt auf einem echten Feld. BestEco betreibt vertikal integrierte Produktion in Fujian und Guangdong — für Markenverpackungen auf sechs Kontinenten.",
+    "source": "01 / Quelle",
+    "location": "Longyan · Guangdong & Fujian",
+    "headline": "5.000 Morgen Bagasse-Rohstoff unter Vertrag",
+    "fibre": "02 / Faser",
+    "bambooPulp": "Bambuszellstoff · Naturfaser",
+    "fscChain": "Moso-Bambus aus nachhaltiger Forstwirtschaft · FSC-COC",
+    "material": "03 / Material",
+    "formulae": "6 Rezepturen · 9-18mm",
+    "customColour": "Farbe & Dichte nach OEM-Anforderungen",
+    "reach": "04 / Reichweite",
+    "continents": "6 Kontinente · 60+ Händler",
+    "regions": "NA · EU · APAC\nLATAM · MEA · OZE",
+    "community": "05 / Community",
+    "ecoLiteracy": "Umweltbildungsprogramme in 12 Schulen",
+    "students": "3.200+ Schülerinnen und Schüler erreicht",
+    "fibreDetail": "06 / Faser im Detail",
+    "bagasseFibre": "Bagassefaser"
+  },
+  "team": {
+    "sectionLabel": "02.5 / Team",
+    "subtitle": "Kernteam",
+    "title": "Die Köpfe hinter\n283 Patenten",
+    "description": "Ein interdisziplinäres Team aus Werkstoffwissenschaftlern, Supply-Chain-Experten und Normspezialisten — gemeinsam treiben sie die Kategorie Bagasse und Bambusfaser voran.",
+    "worldBrands": "Weltmarken-Partner",
+    "trustedBy": "globale Marken vertrauen BestEco",
+    "members": [
+      {
+        "tag": "P.01",
+        "name": "Dr. Qiu Chengfeng",
+        "role": "Doktorvater für Materialwissenschaften, Xi'an Jiaotong-Universität\nExperte des \"Tausend-Talente-Plans\" · Chefwissenschaftler"
+      },
+      {
+        "tag": "P.02",
+        "name": "Dr. Xu Ming",
+        "role": "Promotion an der Forstwissenschaftlichen Universität Peking\nTechnische Projektleitung"
+      },
+      {
+        "tag": "P.03",
+        "name": "Wei Dongjin, Doppel-Master",
+        "role": "City University of Hong Kong · CKGSB · Peking-Universität · HKU\nDoppel-Master in Finanzen & Betriebswirtschaft"
+      },
+      {
+        "tag": "P.04",
+        "name": "Dr. Feng Wenying",
+        "role": "Promotion in Zellstoff- und Papieringenieurwesen, Tianjin Universität für Wissenschaft und Technologie\nChinas erste Doktorin der Papierindustrie · Mehrmals von Staatsführern empfangen"
+      },
+      {
+        "tag": "P.05",
+        "name": "Dr. Wen Biao",
+        "role": "Promotion in Leichtchemieingenieurwesen, South China University of Technology"
+      }
+    ]
+  },
+  "caseStudies": {
+    "sectionLabel": "03.6 / Fallstudien",
+    "realLabel": "Echte Marken · Echte Wirkung",
+    "title": "Die Wahl führender\nMarken",
+    "realApplication": "Praxisbeispiel",
+    "stats": {
+      "material": "Material",
+      "volume": "Volumen/Monat",
+      "co2": "CO₂-Einsparung"
+    },
+    "cases": [
+      {
+        "id": "eu-brand",
+        "company": "Europäische Fast-Food-Kette",
+        "industry": "Food Service",
+        "material": "Bagasse-Deckel + Tablett",
+        "volume": "500K Stk./Monat",
+        "co2": "120 t/Monat",
+        "quote": "Die Umstellung auf BestEco-Bagasse-Deckel hat unsere EU-Compliance-Kosten um 35 % gesenkt. Qualität ist konstant, Lieferung immer pünktlich."
+      },
+      {
+        "id": "us-brand",
+        "company": "Nordamerikanischer E-Commerce-Verpacker",
+        "industry": "E-Commerce",
+        "material": "Bambusfaser-Polstertablett",
+        "volume": "2M Stk./Monat",
+        "co2": "380 t/Monat",
+        "quote": "Die kompostierbaren Bambus-Tabletts halfen uns, unser 100-%-recyclebares-Verpackungsversprechen zu erfüllen. Die Kundenzufriedenheit stieg deutlich."
+      },
+      {
+        "id": "apac-brand",
+        "company": "Asien-Pazifik-Hotelgruppe",
+        "industry": "Hospitality",
+        "material": "Vollständiges Faser-Form-Geschirr",
+        "volume": "800K Stk./Monat",
+        "co2": "95 t/Monat",
+        "quote": "Unser ESG-Bericht erhielt zwei Jahre in Folge Bestnoten. BestEcos patentierte Technologie und zuverlässige Belieferung waren entscheidend."
+      }
+    ]
+  },
+  "faq": {
+    "label": "// FAQ",
+    "title": "Häufige Fragen\nbeantwortet",
+    "description": "Alles, was Sie über unsere Materialien, Zertifizierungen, Fertigung und Nachhaltigkeitspraktiken wissen müssen.",
+    "bottomCta": "Noch Fragen? Unser Team antwortet innerhalb von 24 Stunden."
+  },
+  "liveChat": {
+    "greeting": "Hallo! Danke für Ihre Kontaktaufnahme mit BestEco. Wie kann ich Ihnen helfen?",
+    "quickReplies": [
+      {
+        "label": "Produktpreise"
+      },
+      {
+        "label": "Partnerschaft"
+      },
+      {
+        "label": "Muster anfordern"
+      },
+      {
+        "label": "Technische Fragen"
+      }
+    ],
+    "botReply": "Danke für Ihre Nachricht! Unser Team antwortet innerhalb von 24 Stunden. Sie können uns auch direkt erreichen unter besteco.info@bestinc.com.hk",
+    "followUpPrompt": "Oder hinterlassen Sie Ihre E-Mail für einen Rückruf:",
+    "emailPlaceholder": "your@email.com",
+    "send": "Senden",
+    "emailSent": "Gesendet! Wir melden uns in Kürze."
+  },
+  "common": {
+    "brandAlt": "BestEco",
+    "rawMaterialAlt": "Rohstoff",
+    "productionLineAlt": "Produktionslinie",
+    "viewMore": "Mehr →",
+    "ordinals": {
+      "pillar": "P.{n}",
+      "advantage": "A.{n}",
+      "certificate": "N.{n}",
+      "product": "{n}"
+    },
+    "labels": {
+      "pillar": "Säule",
+      "pillarPlural": "Säulen",
+      "advantage": "Vorteil",
+      "certificate": "Zertifikat",
+      "product": "Produkt"
+    }
+  },
+  "seo": {
+    "title": "BestEco | Nachhaltige Verpackungslösungen",
+    "description": "BestEco von Best Inc (HK: 9269) liefert innovative nachhaltige Verpackungen: Bagasse-Behälter, Bambusfaser-Verpackungen und Formteilprodukte aus Zellstoff für globale Marken.",
+    "keywords": "biologisch abbaubare Verpackung, Zuckerrohrbagasse, Bambusfaser, Formpappe, umweltfreundliches Geschirr, kompostierbare Behälter, nachhaltige Verpackung China"
+  },
+  "trustBadges": {
+    "sectionLabel": "Zertifizierungen",
+    "subtitle": "Global zertifiziert",
+    "items": [
+      {
+        "code": "FSC",
+        "desc": "Forest Stewardship Council"
+      },
+      {
+        "code": "BRCGS",
+        "desc": "Global Standard"
+      },
+      {
+        "code": "FDA",
+        "desc": "US Food & Drug Admin"
+      },
+      {
+        "code": "ISO 9001",
+        "desc": "Quality Management"
+      },
+      {
+        "code": "ISO 14001",
+        "desc": "Environmental Mgmt"
+      },
+      {
+        "code": "OK Compost",
+        "desc": "TÜV Austria Certified"
+      },
+      {
+        "code": "BPI",
+        "desc": "Compostable Certified"
+      },
+      {
+        "code": "LFGB",
+        "desc": "German Food Safety"
+      }
+    ]
   }
 }

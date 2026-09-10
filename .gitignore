@@ -47,3 +47,14 @@ coverage
 # Local-only files
 .commit-msg.txt
 
+# Local deploy / system files
+.vercel/
+api/.tmp/
+scripts/__pycache__/
+*.pyc
+
+# Sensitive: never commit Vercel OIDC tokens / API keys
+VERCEL_OIDC_TOKEN
+**/secrets.json
+
+.github/

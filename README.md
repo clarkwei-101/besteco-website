@@ -1,152 +1,190 @@
 # BestEco 独立宣传站项目
 
+> Bio-based new materials, replacing plastic with bamboo.
+> 多语言宣传网站 / Eco-friendly packaging / 百市生态
+
+## 🚀 部署状态
+
+- **生产 URL**: https://www.besteco.com.hk (Vercel)
+- **GitHub**: <repo URL TBD>
+
 ## 项目概述
 
-这是一个为百市生态产业链（深圳）有限公司创建的现代化宣传网站，采用液态玻璃效果和动态交互设计。
+为百市生态产业链（深圳）有限公司打造的现代化宣传网站，采用液态玻璃效果、动态交互设计、15 种语言支持。CSS 完全用 Tailwind + 自定义属性,无任何硬编码颜色。
 
 ## 技术栈
 
-- **前端框架**: React 18 + TypeScript + Vite
-- **样式**: Tailwind CSS + 自定义 CSS 效果
-- **动画**: Framer Motion
-- **平滑滚动**: Lenis
-- **多语言**: i18next (支持15种语言，按需懒加载)
-- **SEO**: react-helmet-async
+| 类别 | 选型 |
+|------|------|
+| 前端框架 | React 18 + TypeScript + Vite |
+| 样式 | Tailwind CSS 3 + 自定义 CSS（设计 token + 玻璃态） |
+| 动画 | Framer Motion |
+| 平滑滚动 | Lenis (respects `prefers-reduced-motion`) |
+| 多语言 | i18next (15 种语言，懒加载，按需注入) |
+| SEO | react-helmet-async + 静态 OG image |
+| 表单 | Vercel Serverless + Resend + honeypot + rate limit |
+| 部署 | Vercel (auto-deploy from `main`) |
 
 ## 目录结构
 
 ```
 besteco-website/
+├── api/
+│   └── contact.ts            # Contact form → Resend email
+├── public/                   # Static assets (favicon, manifest, robots, sitemap, og-image, media)
 ├── src/
-│   ├── components/     # React 组件
-│   │   ├── Navbar.tsx       # 导航栏
-│   │   ├── Hero.tsx         # 首屏区域
-│   │   ├── About.tsx        # 关于我们
-│   │   ├── Capabilities.tsx # 产品中心
-│   │   ├── Advantages.tsx   # 核心优势
-│   │   ├── Partners.tsx     # 合作伙伴
-│   │   ├── News.tsx         # 新闻资讯
-│   │   ├── CaseStudies.tsx  # 案例研究
-│   │   ├── Certificates.tsx # 专利证书
-│   │   ├── FAQ.tsx          # 常见问题
-│   │   ├── Contact.tsx      # 联系方式
-│   │   ├── Footer.tsx       # 页脚
-│   │   ├── LiveChat.tsx     # 在线聊天
-│   │   └── SeoMeta.tsx      # SEO 元信息
-│   ├── hooks/          # 自定义 Hooks
-│   ├── i18n/           # 多语言配置
-│   │   └── locales/    # 语言文件 (zh-CN 内联，其余懒加载)
-│   ├── lib/            # 共享工具 (motion presets)
-│   ├── context/        # React Context (主题)
-│   └── App.tsx         # 主应用
-├── public/             # 静态资源
-├── STAGING_RULES.md    # 测试服工作流规则
-└── package.json
+│   ├── components/           # React 组件
+│   │   ├── Navbar.tsx
+│   │   ├── Hero.tsx
+│   │   ├── About.tsx
+│   │   ├── Capabilities.tsx
+│   │   ├── Advantages.tsx
+│   │   ├── Team.tsx
+│   │   ├── Showcase.tsx
+│   │   ├── Partners.tsx
+│   │   ├── News.tsx
+│   │   ├── Certificates.tsx
+│   │   ├── FAQ.tsx           # Lazy
+│   │   ├── CaseStudies.tsx   # Lazy
+│   │   ├── TrustBadges.tsx   # Lazy
+│   │   ├── Contact.tsx
+│   │   ├── Footer.tsx
+│   │   ├── LiveChat.tsx
+│   │   ├── SeoMeta.tsx
+│   │   ├── ThemeToggle.tsx
+│   │   ├── CarbonCalculator.tsx
+│   │   ├── FadingVideo.tsx
+│   │   └── BlurText.tsx
+│   ├── hooks/                # useLenis, useLenisAnchors, useClickOutside,
+│   │                         # useBodyScrollLock, useTranslationObject,
+│   │                         # useRouteLangSync, useFocusTrap, useOrdinalLabel
+│   ├── i18n/
+│   │   ├── index.ts          # i18next init, lazy loaders, lang detector
+│   │   └── locales/          # 15 JSON files (zh-CN 内联，其余懒加载)
+│   ├── lib/
+│   │   └── motion.ts         # 共享 motion 预设
+│   ├── context/
+│   │   └── ThemeContext.tsx  # Dark / Light theme
+│   ├── App.tsx               # Router + 路由 + NotFound
+│   ├── AppErrorBoundary.tsx
+│   ├── content.ts            # 静态资源路径与品牌信息
+│   ├── main.tsx
+│   └── index.css
+├── .github/workflows/ci.yml  # GitHub Actions: typecheck + build
+├── vercel.json               # 缓存头、安全头、SPA fallback
+├── vite.config.ts            # build chunks, sourcemap hidden
+└── tsconfig.json / tsconfig.app.json / tsconfig.node.json
 ```
 
-## 支持的语言
+## 支持的语言 (15)
 
-1. 简体中文 (zh-CN) - 默认
-2. 繁体中文 (zh-TW)
-3. 英语 (en-US)
-4. 日语 (ja-JP)
-5. 韩语 (ko-KR)
-6. 西班牙语 (es-ES)
-7. 法语 (fr-FR)
-8. 德语 (de-DE)
-9. 葡萄牙语 (pt-BR)
-10. 俄语 (ru-RU)
-11. 阿拉伯语 (ar-SA)
-12. 印地语 (hi-IN)
-13. 泰语 (th-TH)
-14. 越南语 (vi-VN)
-15. 印尼语 (id-ID)
+| | | |
+|---|---|---|
+| 简体中文 (zh-CN) | 繁体中文 (zh-TW) | 英语 (en-US) |
+| 日语 (ja-JP) | 韩语 (ko-KR) | 西班牙语 (es-ES) |
+| 法语 (fr-FR) | 德语 (de-DE) | 葡萄牙语 (pt-BR) |
+| 俄语 (ru-RU) | 阿拉伯语 (ar-SA, RTL) | 印地语 (hi-IN) |
+| 泰语 (th-TH) | 越南语 (vi-VN) | 印尼语 (id-ID) |
 
 ## 快速开始
 
-### 安装依赖
-
 ```bash
-cd besteco-website
+# 安装依赖
 npm install
+
+# 开发模式
+npm run dev          # 端口 3000
+
+# 类型检查 + 生产构建
+npm run build
+
+# 预览生产构建
+npm run preview      # 端口 4173
 ```
 
-### 开发模式
+## 部署
+
+### 自动部署
+
+- 推送到 `main` 分支 → Vercel 自动部署到生产
+- 推送到其他分支 → Vercel 预览部署
+
+### 必需的环境变量（Vercel Dashboard）
+
+| 变量 | 说明 |
+|------|------|
+| `RESEND_API_KEY` | Resend API 密钥（用于 contact form 邮件发送） |
+| `TO_EMAIL` | 收件邮箱 (默认 `besteco.info@bestinc.com.hk`) |
+| `FROM_EMAIL` | 发件邮箱 (默认 `noreply@besteco.com.hk`) |
+
+如果未配置 RESEND_API_KEY，contact form 会以 dry-run 模式运行（仅打印日志，返回 200）。
+
+### 手动部署
 
 ```bash
-npm run dev          # 开发模式 (端口 3000)
-npm run dev:staging # 测试服模式 (端口 3001)
+# 安装 Vercel CLI
+npm i -g vercel
+
+# 首次部署
+vercel login
+vercel
+
+# 生产部署
+vercel --prod
 ```
 
-### 构建
+## 安全与隐私
 
-```bash
-npm run build        # 默认构建
-npm run build:staging  # 测试服构建
-npm run build:production # 正式服构建
-```
+- `.env.local`、`.env*` 文件已在 .gitignore 中，不会被提交
+- 任何包含 OIDC token、API key 的本地文件请勿提交
+- `RESEND_API_KEY` 必须配置在 Vercel Dashboard 的 Environment Variables 中
 
-### 预览
+## 性能指标（目标）
 
-```bash
-npm run preview
-```
+| 指标 | 目标 |
+|------|------|
+| First Contentful Paint | < 1.5s |
+| Largest Contentful Paint | < 2.5s |
+| Cumulative Layout Shift | < 0.1 |
+| Total Blocking Time | < 200ms |
+| Lighthouse SEO | ≥ 95 |
+| Lighthouse A11y | ≥ 95 |
 
-## 工作流规则
+## 已实施的关键优化
 
-### 开发新功能
+- ✅ 代码分割：FAQ / CaseStudies / TrustBadges 使用 `React.lazy` 懒加载
+- ✅ 字体异步加载 + 预连接
+- ✅ 图片懒加载 (`loading="lazy"`)，首屏关键图 `fetchpriority="high"`
+- ✅ 静态资源永久缓存 (`Cache-Control: immutable`)
+- ✅ API 路由不缓存 (`Cache-Control: no-store`)
+- ✅ 安全 headers (HSTS, X-Frame-Options, X-Content-Type-Options, Permissions-Policy, Referrer-Policy)
+- ✅ `<html lang>` 跟随 i18n 动态切换；预渲染脚本避免 FOUC
+- ✅ `prefers-reduced-motion` 全局尊重（动画降级、Lenis 跳过）
+- ✅ 锚点平滑滚动 (`useLenisAnchors`)
+- ✅ 模态焦点陷阱 (`useFocusTrap`)
+- ✅ 模态 ESC 关闭
+- ✅ 表单 honeypot + 5 req / 10 min 速率限制
+- ✅ 404 / 任意路径 NotFound 页面
+- ✅ robots.txt + sitemap.xml + manifest.json + og-image.svg
+- ✅ TypeScript strict 模式 + CI 构建校验
 
-1. 创建功能分支: `git checkout -b feature/功能名称`
-2. 开发完成后合并到 `staging` 分支
-3. 在测试服审核
-4. 审核通过后合并到 `main` 分支
+## 设计原则
 
-### 测试服规则
+- 留白充足，留出呼吸感
+- 玻璃态 + 渐变（仅在视觉焦点处使用）
+- 动态交互克制，只在必要时启动
+- 深色优先，所有 hero 与 section 都可以切换浅色
+- 字体层级清晰（Cabinet Grotesk + Barlow + JetBrains Mono）
 
-- 所有新功能必须先在测试服测试
-- 审核通过后才能部署正式服
-- 详见 [STAGING_RULES.md](STAGING_RULES.md)
+## 后续可扩展方向
 
-## 设计特点
-
-### 液态玻璃效果 (Glassmorphism)
-- 半透明背景
-- 模糊效果 (backdrop-filter)
-- 微妙的边框
-- 悬浮高亮效果
-
-### 动态效果
-- Framer Motion 滚动入场动画
-- 悬浮 3D 变换效果
-- 液态流动 blob 背景
-
-### 响应式设计
-- 移动端优化的导航
-- 自适应网格布局
-- 灵活的字体大小
-
-## 项目状态
-
-- [x] 项目结构搭建
-- [x] 多语言支持 (15种语言，按需懒加载)
-- [x] 液态玻璃 UI 框架
-- [x] Framer Motion 动画集成
-- [x] Lenis 平滑滚动
-- [x] 响应式设计
-- [x] 测试服工作流
-- [ ] 实际部署
-- [ ] 内容填充
-- [ ] 社交媒体链接完善
-
-## 后续计划
-
-1. 添加更多动态交互效果
-2. 优化移动端体验
-3. 接入 Figma MCP 进行设计迭代
-4. 添加博客/新闻系统
-5. 添加产品详情页
-6. 优化 SEO
+1. 接入 Vercel Speed Insights / Analytics
+2. 添加 Sentry / LogRocket 错误监控
+3. 添加 Playwright e2e 测试
+4. 添加 Storybook for component library
+5. 接入真实博客系统（Notion / Contentful）
+6. 产品详情页
 
 ## 许可证
 
-私有项目 - All Rights Reserved
+私有项目 - All Rights Reserved.

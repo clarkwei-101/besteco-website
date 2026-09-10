@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight } from './Icons';
-import FadingImage from './FadingImage';
 import { fadeUp } from '@/lib/motion';
-import { useTranslationObject } from '@/hooks';
-import { SITE } from '@/content';
+import { useTranslationObject, useOrdinalLabel } from '@/hooks';
 
 interface CertItem { code: string; name: string; img: string }
 interface Category { key: string; label: string }
 
+/**
+ * Certificates — editorial numbered list with eco palette
+ * - Top: section number + headline + description
+ * - Tab toggle (sage active state)
+ * - Items as hairline rows: number + code badge + name
+ */
 const Certificates: React.FC = () => {
   const { t } = useTranslation();
   const categories = useTranslationObject<Category[]>('certificates.categories') ?? [];
@@ -17,119 +20,114 @@ const Certificates: React.FC = () => {
   const [active, setActive] = useState<string>(categories[0]?.key ?? 'patent');
 
   const items = allItems[active] ?? [];
-
-  const categoryDescriptions: Record<string, { desc: string }> = {
-    patent: { desc: '覆盖材料、工艺、设备全链条的自主创新成果' },
-    honor: { desc: '国家及行业权威机构授予的资质认可' },
-    product: { desc: '产品符合国际食品安全与环保标准' },
-  };
+  const itemTags = items.map((_, i) => useOrdinalLabel('certificate', i));
 
   return (
     <section
       id="certificates"
-      className="min-h-screen overflow-hidden bg-black relative scroll-mt-20"
+      className="relative min-h-screen overflow-hidden bg-forest-950 scroll-mt-20"
     >
-      {/* Background image — banner4, static */}
-      <FadingImage
-        src={SITE.certificates.bgImage}
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      />
-      <div className="absolute inset-0 bg-black/70 z-0" />
+      <div className="absolute inset-0 eco-veins opacity-30 pointer-events-none" />
 
-      <div className="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-16 flex flex-col min-h-screen">
+      <div className="relative z-10 px-6 md:px-10 lg:px-16 pt-24 md:pt-32 pb-16 md:pb-24">
         {/* Header */}
-        <div className="mb-12">
-          <motion.h2
+        <motion.div
+          {...fadeUp}
+          className="flex items-center gap-3 mb-8"
+        >
+          <span className="font-mono text-[10px] uppercase tracking-eyebrow text-sage-400 flex items-center gap-2">
+            <span className="eco-leaf-icon" />
+            {t('certificates.sectionLabel')}
+          </span>
+          <span className="h-px flex-1 max-w-[80px] bg-white/20" />
+          <span className="font-mono text-[10px] uppercase tracking-eyebrow text-white/45">
+            {t('certificates.subtitle')}
+          </span>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 items-end mb-12 md:mb-16">
+          <motion.div
             {...fadeUp}
-            className="display-xl text-white max-w-4xl"
+            transition={{ ...fadeUp.transition, delay: 0.15 }}
+            className="lg:col-span-7"
           >
-            {t('certificates.title')}
-          </motion.h2>
-          <motion.p
+            <h2 className="text-[clamp(2rem,5vw,4.25rem)] font-display text-white tracking-[-0.04em] leading-[0.95] headline-safe whitespace-pre-line max-w-[16ch]">
+              {t('certificates.title')}
+            </h2>
+          </motion.div>
+
+          <motion.div
             {...fadeUp}
             transition={{ ...fadeUp.transition, delay: 0.3 }}
-            className="mt-6 text-sm md:text-base text-white/85 font-body font-light max-w-3xl leading-relaxed"
+            className="lg:col-span-5 lg:pl-6 lg:border-l lg:border-white/10"
           >
-            {t('certificates.description')}
-          </motion.p>
+            <p className="text-sm md:text-base text-white/80 font-body font-light leading-snug max-w-[44ch]">
+              {t('certificates.description')}
+            </p>
+            <div className="mt-6 border border-sage-500/30 rounded-full p-1 flex items-center gap-1 self-start inline-flex">
+              {categories.map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setActive(cat.key)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-eyebrow transition-colors ${
+                    active === cat.key
+                      ? 'bg-sage-500 text-forest-950'
+                      : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
-        {/* Tab toggle */}
+        {/* Items list — editorial rows */}
         <motion.div
           {...fadeUp}
           transition={{ ...fadeUp.transition, delay: 0.4 }}
-          className="liquid-glass rounded-full p-1.5 flex items-center gap-1 self-start mb-8"
+          className="border-t border-white/15"
         >
-          {categories.map((cat) => (
-            <button
-              key={cat.key}
-              type="button"
-              onClick={() => setActive(cat.key)}
-              className={`px-5 py-2 rounded-full text-sm font-body font-medium transition-colors ${
-                active === cat.key
-                  ? 'bg-white text-black'
-                  : 'text-white/85 hover:text-white'
-              }`}
+          {items.map((cert, i) => (
+            <div
+              key={`${active}-${cert.name}-${i}`}
+              className="grid grid-cols-12 gap-y-1 md:gap-x-6 py-4 md:py-5 border-b border-white/12 hover:bg-sage-500/[0.03] transition-colors -mx-4 px-4 group cursor-pointer"
             >
-              {cat.label}
-            </button>
+              <span className="col-span-2 md:col-span-1 font-mono text-[10px] uppercase tracking-eyebrow text-white/45">
+                {itemTags[i] ?? String(i + 1).padStart(3, '0')}
+              </span>
+              <span className="col-span-3 md:col-span-2 font-mono text-[10px] uppercase tracking-eyebrow text-sage-400 flex items-center gap-2">
+                <span className="eco-leaf-icon" />
+                {cert.code}
+              </span>
+              <h3 className="col-span-7 md:col-span-8 text-base md:text-lg font-body font-medium text-white leading-snug group-hover:text-sage-100 transition-colors">
+                {cert.name}
+              </h3>
+              <div className="hidden md:flex md:col-span-1 md:justify-end items-center">
+                <span className="font-mono text-[10px] uppercase tracking-eyebrow text-white/45 group-hover:text-sage-400 transition-colors">
+                  {t('certificates.viewItem')}
+                </span>
+              </div>
+            </div>
           ))}
         </motion.div>
 
-        {/* Active category description */}
+        {/* Footer line */}
         <motion.div
           {...fadeUp}
-          key={`desc-${active}`}
-          transition={{ ...fadeUp.transition, delay: 0.1 }}
-          className="liquid-glass rounded-[1.25rem] p-6 mb-8 flex items-center gap-4"
+          transition={{ ...fadeUp.transition, delay: 0.55 }}
+          className="mt-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-eyebrow text-white/45"
         >
-          <div className="flex-1">
-            <div className="text-xs text-white/60 font-body tracking-widest uppercase mb-1">
-              {categories.find((c) => c.key === active)?.label}
-            </div>
-            <div className="text-base text-white font-body font-medium leading-snug">
-              {categoryDescriptions[active]?.desc}
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="display-num text-white tracking-[-2px]">
-              {items.length}
-            </div>
-            <div className="text-[10px] text-white/60 font-body tracking-widest uppercase mt-1">
-              Total
-            </div>
-          </div>
+          <span className="flex items-center gap-2">
+            <span className="eco-leaf-icon text-sage-500" />
+            {t('certificates.entriesIn', {
+              n: items.length,
+              cat: categories.find((c) => c.key === active)?.label ?? '',
+            })}
+          </span>
+          <span>{t('certificates.nextSection')}</span>
         </motion.div>
-
-        {/* Two-column grouped text list */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {items.map((cert, i) => (
-            <motion.div
-              key={`${active}-${cert.name}-${i}`}
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.1 + i * 0.05 }}
-              className="liquid-glass rounded-[1.25rem] p-5 flex items-start justify-between gap-4 group hover:bg-white/[0.03] transition-colors"
-            >
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-white/40 font-display text-base">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] text-white/70 font-body tracking-widest uppercase px-2 py-0.5 rounded-full border border-white/20">
-                    {cert.code}
-                  </span>
-                </div>
-                <h3 className="font-body text-sm md:text-base text-white font-medium leading-snug">
-                  {cert.name}
-                </h3>
-              </div>
-              <ArrowUpRight
-                size={16}
-                className="text-white/40 group-hover:text-white transition-colors shrink-0 mt-1"
-              />
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );

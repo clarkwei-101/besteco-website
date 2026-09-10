@@ -3,19 +3,64 @@
 @tailwind utilities;
 
 /* =========================================================================
-   Design tokens
-   - Tinted off-black instead of pure #000 (anti-slop audit)
-   - Single accent (--accent) instead of two-color gradient
-   - Z-index scale replaces arbitrary 9999 values
-   - Focus ring token for accessibility
+   Design tokens — Eco Forest palette
+   - Deep forest green base (#0d1612) — eco dark
+   - Sage moss accent (#7da87d) — primary eco color, replaces amber
+   - Leaf green highlight (#a4c79a) — bright accent for CTAs
+   - Warm cream (#e8dcc4) — soft warm highlight for special moments
+   - Off-black (#0d1612) instead of pure #000 for surface depth
+   - The amber/gold palette was too "luxury" — replacing with true eco greens
    ========================================================================= */
 :root {
-  --accent: #6dbd6d;
-  --accent-soft: rgba(109, 189, 109, 0.18);
-  --accent-hue-shadow: rgba(109, 189, 109, 0.15);
-  --focus-ring: rgba(109, 189, 109, 0.55);
+  /* Forest palette */
+  --forest-950: #0d1612;
+  --forest-900: #14231a;
+  --forest-800: #1c3829;
+  --forest-700: #2a4f3b;
+  --forest-600: #3a6649;
+  --forest-500: #4f7d5c;
+  --forest-400: #6f9582;
+  --forest-300: #a3bcae;
 
-  --shadow-tint: rgba(2, 8, 4, 0.55);
+  /* Eco greens — sage moss family */
+  --sage-400: #a4c79a;
+  --sage-500: #7da87d;
+  --sage-600: #5e8a64;
+  --sage-700: #3f6b4d;
+
+  /* Leaf — brighter, for highlights */
+  --leaf-300: #b8d9af;
+  --leaf-400: #92c084;
+  --leaf-500: #6ea55e;
+
+  /* Warm cream — soft natural highlight */
+  --cream-100: #f4efe6;
+  --cream-200: #e8dcc4;
+  --cream-300: #d6c9a9;
+
+  /* Bone neutrals (kept for editorial surface) */
+  --bone-50: #faf7f1;
+  --bone-100: #f4efe6;
+  --bone-200: #e8e0d0;
+
+  /* Deprecated amber — kept as aliases for compatibility */
+  --amber-500: var(--sage-500);
+  --amber-600: var(--sage-600);
+  --amber-400: var(--sage-400);
+
+  --ink: #0d1612;
+  --ink-soft: #16201a;
+  --paper: #f4efe6;
+  --paper-soft: #faf7f1;
+
+  /* Token aliases (existing component references) */
+  --accent: #7da87d;
+  --accent-bright: #a4c79a;
+  --accent-soft: rgba(125, 168, 125, 0.18);
+  --accent-hue-shadow: rgba(125, 168, 125, 0.15);
+  --focus-ring: rgba(125, 168, 125, 0.55);
+
+  --shadow-tint: rgba(13, 22, 18, 0.55);
 
   /* Z-index scale (small + intentional) */
   --z-base: 0;
@@ -35,7 +80,7 @@
 
 html,
 body {
-  background: #0a0a0a;
+  background: var(--ink);
   color: #fff;
   font-family: 'Barlow', sans-serif;
   overflow-x: hidden;
@@ -81,8 +126,8 @@ html.lenis body {
 /* CSS Variables for Light/Dark Theme */
 :root,
 html[data-theme='dark'] {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #121212;
+  --bg-primary: var(--ink);
+  --bg-secondary: var(--forest-950);
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.65);
   --glass-bg: rgba(255, 255, 255, 0.04);
@@ -90,12 +135,100 @@ html[data-theme='dark'] {
 }
 
 html[data-theme='light'] {
-  --bg-primary: #f8f6f1;
-  --bg-secondary: #eeece6;
-  --text-primary: #1a1a1a;
+  --bg-primary: var(--paper);
+  --bg-secondary: var(--bone-200);
+  --text-primary: var(--ink);
   --text-secondary: #4a4a4a;
   --glass-bg: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Forest hairline — used for editorial dividers and card borders */
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='light'] .hairline {
+  border-color: rgba(15, 28, 22, 0.12);
+}
+
+/* Forest-tinted text — secondary copy */
+.text-soft {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme='light'] .text-soft {
+  color: rgba(15, 28, 22, 0.72);
+}
+
+/* Paper surface for editorial sections */
+.surface-paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.surface-paper .text-soft {
+  color: rgba(15, 28, 22, 0.7);
+}
+
+/* Forest surface — deeper brand green for inverted sections */
+.surface-forest {
+  background: var(--forest-900);
+  color: #fff;
+}
+
+/* Editorial display token — for asymmetric manifesto headlines */
+.editorial-display {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+/* Bento card surface — bone-toned for editorial sections */
+.bento-card {
+  background: var(--bone-100);
+  border: 1px solid var(--bone-300);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.bento-card-dark {
+  background: var(--forest-800);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Number ticker — used for manifesto-style stats */
+.number-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* Amber underline accent for CTA emphasis */
+.cta-underline {
+  position: relative;
+  display: inline-block;
+}
+.cta-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--amber-500);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 
 /* -----------------------------------------------------------------------------
@@ -184,20 +317,59 @@ html[data-theme='light'] .section-label {
 }
 
 /* Subtle global grain — kills flat-design sterility without being noisy.
-   pointer-events: none so it never blocks interaction. */
+   pointer-events: none so it never blocks interaction.
+   Note: lighter blend mode for eco dark palette. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay);
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.04;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+/* Eco pattern — subtle leaf veins texture, pointer-events: none
+   Used as decorative background for hero / section dividers */
+.eco-veins {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g fill='none' stroke='%237da87d' stroke-width='0.5' opacity='0.08'><path d='M 0 200 Q 100 100 200 200 T 400 200'/><path d='M 0 240 Q 100 140 200 240 T 400 240'/><path d='M 0 160 Q 100 60 200 160 T 400 160'/><path d='M 0 280 Q 100 180 200 280 T 400 280'/><path d='M 0 120 Q 100 20 200 120 T 400 120'/><path d='M 0 320 Q 100 220 200 320 T 400 320'/></g></svg>");
+  background-size: 400px 400px;
+}
+
+/* Eco leaf — inline SVG used as decorative motif in headers
+   Use: <span class="eco-leaf"></span> or wrap an inline svg */
+.eco-leaf-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.3c1 1.5.5 7-1.4 9.1C16 13 13 14 11 14v6'/><path d='M2 21c0-3 1.85-5.36 5.08-6'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.3c1 1.5.5 7-1.4 9.1C16 13 13 14 11 14v6'/><path d='M2 21c0-3 1.85-5.36 5.08-6'/></svg>");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Sprout bullet — replaces generic dots with a leaf motif */
+.eco-sprout::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.4em;
+  vertical-align: 0.05em;
+  background-color: var(--sage-500);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2C8 6 6 10 6 14a6 6 0 0 0 12 0c0-4-2-8-6-12z' fill='black'/><path d='M12 14v8' stroke='black' stroke-width='1.5'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2C8 6 6 10 6 14a6 6 0 0 0 12 0c0-4-2-8-6-12z' fill='black'/><path d='M12 14v8' stroke='black' stroke-width='1.5'/></svg>");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
 /* Liquid Glass - Subtle (Dark mode) */
-html, html[data-theme='dark'] .liquid-glass,
 html[data-theme='dark'] .liquid-glass {
   background: rgba(255, 255, 255, 0.01);
   background-blend-mode: luminosity;
@@ -208,7 +380,6 @@ html[data-theme='dark'] .liquid-glass {
   overflow: hidden;
 }
 
-html[data-theme='dark'] .liquid-glass::before,
 html[data-theme='dark'] .liquid-glass::before {
   content: '';
   position: absolute;

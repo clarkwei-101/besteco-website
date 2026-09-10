@@ -4,39 +4,122 @@
     "products": "Produk",
     "news": "Berita",
     "certificates": "Sertifikat",
-    "contact": "Hubungi Kami"
+    "contact": "Hubungi Kami",
+    "team": "Team",
+    "showcase": "Showcase",
+    "advantages": "Keunggulan kami",
+    "partners": "Mitra",
+    "faq": "FAQ"
   },
   "hero": {
     "title": "Bersama Menjadikan Bumi Lebih Hijau",
     "subtitle": "Fokus pada bahan baru berbasis bio, ganti plastik dengan bambu,promosi ekonomi sirkular",
     "cta": "Pelajari Lebih Lanjut",
-    "watchVideo": "Tonton Video"
+    "watchVideo": "Tonton Video",
+    "badge": "2026 Q3 — Pemesanan kapasitas",
+    "ctaPrimary": "Hubungi kami",
+    "ctaSecondary": "Hubungi kami",
+    "issue": "Edisi 26 · Q3",
+    "scroll": "Gulir",
+    "bioMaterials": "Serat Bambu\nBagasse\nPulp Daur Ulang",
+    "carbonCalculator": "Kalkulator karbon",
+    "bioBasedCo": "Perusahaan material bio",
+    "index": "00 / Indeks — Bumi, Lebih Hijau",
+    "trusted": [
+      "甘蔗渣模塑",
+      "竹纤维制品",
+      "再生纸浆",
+      "秸秆板材",
+      "OEM/ODM"
+    ],
+    "stats": {
+      "ip": {
+        "value": "283",
+        "unit": "",
+        "label": "Hak IP independen"
+      },
+      "bio": {
+        "value": "100",
+        "unit": "%",
+        "label": "Material biodegradable"
+      },
+      "brands": {
+        "value": "140+",
+        "unit": "",
+        "label": "Merek mitra"
+      },
+      "lead": {
+        "value": "6",
+        "unit": "mgu",
+        "label": "Waktu tunggu rata-rata"
+      }
+    },
+    "languagesLine": "CN · EN · DE · ID",
+    "factoryAlt": "Pabrik produksi Longyan, Fujian"
   },
   "about": {
     "title": "Tentang Kami",
-    "subtitle": "BestEco Rantai Industri (Shenzhen) Tbk",
     "description": "BestEco Rantai Industri (Shenzhen) Tbk adalah perusahaan teknologi tinggi yang berspesialisasi dalam bahan baru berbasis bio, pemanfaatan sumber daya limbah pertanian dan kehutanan, serta daur ulang limbah kertas dan kayu.",
-    "mission": "Misi Perusahaan",
-    "missionText": "Bersama Menjadikan Bumi Lebih Hijau",
-    "vision": "Visi Perusahaan",
-    "visionText": "Menjadi pemimpin global dalam bahan baru berbasis bio",
-    "strategy": "Strategi Pengembangan",
-    "strategyText": "Implementasikan strategi nasional 'Ganti Plastik dengan Bambu'",
     "features": {
       "title": "Keunggulan Inti",
-      "tech": "Teknologi Unggulan",
-      "techDesc": "283 Hak Kekayaan Intelektual Independen",
-      "quality": "Jaminan Kualitas",
-      "qualityDesc": "Perusahaan Teknologi Tinggi Nasional",
-      "green": "Ramah Lingkungan",
-      "greenDesc": "Bahan 100% Terbiodegradasi",
-      "service": "Layanan Profesional",
-      "serviceDesc": "Layanan OEM/ODM Terpadu"
-    }
+      "items": [
+        {
+          "value": "283",
+          "label": "项自主知识产权",
+          "desc": "技术领先"
+        },
+        {
+          "value": "100%",
+          "label": "可降解材料",
+          "desc": "绿色环保"
+        },
+        {
+          "value": "OEM",
+          "label": "ODM 一站式服务",
+          "desc": "服务专业"
+        },
+        {
+          "value": "高新",
+          "label": "国家高新技术企业",
+          "desc": "品质保证"
+        }
+      ]
+    },
+    "label": "// Tentang",
+    "sectionLabel": "01 / Tentang",
+    "pillars": [
+      {
+        "label": "Misi",
+        "title": "Bersama, Jadikan Bumi Lebih Hijau"
+      },
+      {
+        "label": "Visi",
+        "title": "Pemimpin global material baru berbasis bio"
+      },
+      {
+        "label": "Strategi",
+        "title": "Menerapkan kebijakan Bambu ganti Plastik"
+      }
+    ],
+    "pillarsTitle": "Pilar Inti",
+    "ipLabel": "IP Independen",
+    "itemsUnit": "item",
+    "nationalStandards": "Standar nasional disusun",
+    "manufacturingHubs": "Pusat manufaktur",
+    "biodegradable": "Biodegradable",
+    "factory": {
+      "badge": "Pabrik",
+      "title": "100 Kota · 100 Pabrik",
+      "tag": "CN · 2026",
+      "location": "Shenzhen · Panyu · Longyan",
+      "region": "Longyan, Fujian"
+    },
+    "rawMaterial": "Material jerami pertanian",
+    "productionLine": "Integrasi rantai penuh — dari serat ke produk jadi",
+    "integrated": "Terintegrasi penuh"
   },
   "products": {
     "title": "Pusat Produk",
-    "subtitle": "Produk Cetakan Kertas",
     "description": "Terbuat dari bahan 100% terbiodegradasi, memenuhi standar lingkungan internasional",
     "items": [
       {
@@ -102,11 +185,88 @@
         "desc": "Daur ulang kertas untuk mengurangi deforestasi"
       }
     ],
-    "viewAll": "Lihat Semua Produk"
+    "label": "// Produk",
+    "sectionLabel": "02 / Produk",
+    "materialsLabel": "Bagasse · Bambu · Pulp Daur Ulang",
+    "footerTag": "100% biodegradable · dapat dikomposkan · aman microwave",
+    "productLibrary": "Pustaka produk",
+    "lids": "Tutup · Gelas · Nampan · Papan · Kotak · Alat makan",
+    "browse": "Lihat katalog",
+    "materialsIndex": "Indeks material",
+    "fiberStreams": "{n} aliran serat",
+    "catalogue": "Katalog produk",
+    "realSamples": "sampel produksi nyata",
+    "extended": {
+      "0": {
+        "label": "Tutup segitiga 90 mm",
+        "spec": "STARBUCKS"
+      },
+      "1": {
+        "label": "Tutup bulat 90 mm",
+        "spec": "90 mm"
+      },
+      "2": {
+        "label": "Tutup CAUTION",
+        "spec": "90 mm"
+      },
+      "3": {
+        "label": "Tutup 100% kompos",
+        "spec": "BPI"
+      },
+      "4": {
+        "label": "Tutup food-grade",
+        "spec": "LFGB"
+      },
+      "5": {
+        "label": "Tutup kompos",
+        "spec": "COMPOSTABLE"
+      },
+      "6": {
+        "label": "Tutup tersertifikasi BPI",
+        "spec": "BPI"
+      },
+      "7": {
+        "label": "Tutup minimalis A02",
+        "spec": "OEM"
+      },
+      "8": {
+        "label": "Gelas bagasse 8 oz",
+        "spec": "8 oz"
+      },
+      "9": {
+        "label": "Gelas bagasse 12 oz",
+        "spec": "12 oz"
+      },
+      "10": {
+        "label": "Kotak makan persegi",
+        "spec": "Persegi"
+      },
+      "11": {
+        "label": "Mangkuk kecil bagasse",
+        "spec": "Mangkuk"
+      },
+      "12": {
+        "label": "Piring bagasse alami",
+        "spec": "10 in"
+      },
+      "13": {
+        "label": "Kotak burger",
+        "spec": "Burger"
+      },
+      "14": {
+        "label": "Piring 3 sekat 8,86\"",
+        "spec": "3-sekat"
+      },
+      "15": {
+        "label": "Penggunaan burger luar ruang",
+        "spec": "Dipakai"
+      }
+    },
+    "catalogueSubtitle": "16 produk nyata",
+    "catalogueTitle": "Katalog Produk"
   },
   "advantages": {
     "title": "Keunggulan Kami",
-    "subtitle": "Mengapa Memilih Kami",
     "items": [
       {
         "title": "Integrasi Rantai Penuh",
@@ -128,31 +288,107 @@
         "desc": "Layanan lengkap dari evaluasi hingga produksi massal",
         "tags": []
       }
-    ]
+    ],
+    "label": "// Keunggulan",
+    "description": "Integrasi rantai penuh dari bahan mentah hingga produk jadi — desain, prototyping, produksi massal, dan pengiriman.",
+    "sectionLabel": "03 / Keunggulan",
+    "subtitle": "Mengapa kami",
+    "endOfAdvantages": "Akhir keunggulan",
+    "nextSection": "04 / Mitra ↓"
   },
   "news": {
     "title": "Berita",
-    "subtitle": "Tetap Terkini",
-    "companyNews": "Berita Perusahaan",
-    "industryNews": "Berita Industri",
     "readMore": "Baca Selengkapnya",
-    "viewAll": "Lihat Semua"
+    "label": "// Berita",
+    "description": "Dapatkan informasi terbaru tentang perkembangan BestEco dan tren industri material berbasis bio.",
+    "companyTab": "Perusahaan",
+    "industryTab": "Industri",
+    "company": [
+      {
+        "date": "2026-01-12",
+        "title": "BestEco Industrial Chain (Shenzhen) secara resmi meluncurkan situs web",
+        "excerpt": "Perusahaan teknologi tinggi yang mengkhususkan diri dalam material baru berbasis bio, pemanfaatan jerami pertanian, dan daur ulang kertas-kayu limbah. Basis produksi di Panyu (Guangzhou) dan Longyan (Fujian)."
+      },
+      {
+        "date": "2025-11-13",
+        "title": "Komite Pembuatan Pulp Federasi Pengemasan China mengunjungi BestEco",
+        "excerpt": "Sekretaris Jenderal Huang Junyan dan Wakil Sekretaris Jenderal Wang Weihong mengunjungi BestEco."
+      },
+      {
+        "date": "2023-12-05",
+        "title": "Membangun \"Kereta Cepat Pertanian\" — Shenzhen Baishida",
+        "excerpt": "Didirikan pada tahun 2005, berkantor pusat di Distrik Guangming baru Shenzhen."
+      },
+      {
+        "date": "2023-07-06",
+        "title": "Tim kerja Zhenpin mengunjungi Baishida",
+        "excerpt": "Pada pagi hari tanggal 6 Juli, tim Zhenpin Market Operation Technology mengunjungi Shenzhen Baishida Technology."
+      },
+      {
+        "date": "2022-07-27",
+        "title": "Dari agen menjadi pembuat standar nasional",
+        "excerpt": "Distrik Guangming memposisikan diri sebagai \"kota sains yang bermetamorfosis\"."
+      },
+      {
+        "date": "2020-03-27",
+        "title": "Sorotan Alumni — Wei Dongjin",
+        "excerpt": "Wei Dongjin, MBA dari City University of Hong Kong, Ketua Shenzhen Baishida."
+      },
+      {
+        "date": "2017-06-27",
+        "title": "Sepuluh tahun penyempurnaan — Shenzhen Baishida",
+        "excerpt": "Didirikan pada tahun 2005, perusahaan teknologi tinggi nasional dengan 8 anak perusahaan."
+      }
+    ],
+    "industry": [
+      {
+        "date": "2026-02-18",
+        "title": "Kebijakan Bambu ganti Plastik berkembang, aplikasi serat bambu tumbuh",
+        "excerpt": "Panduan bersama NDRC dan MEE China mendorong produk bambu menggantikan plastik."
+      },
+      {
+        "date": "2025-12-10",
+        "title": "Larangan plastik global diperketat — peluang pencetakan pulp meningkat",
+        "excerpt": "Direktif SUP UE, California AB 2236 dan regulasi lainnya mendorong pasar kemasan biodegradable global."
+      },
+      {
+        "date": "2025-09-05",
+        "title": "Pasar material baru berbasis bio China melebihi RMB 300 miliar",
+        "excerpt": "Menurut China Bio-Industry Development Report, pasar mencapai RMB 310B pada 2024 (+18,6% YoY)."
+      },
+      {
+        "date": "2025-05-21",
+        "title": "Pemanfaatan sumber daya bagasse mencapai terobosan baru",
+        "excerpt": "Lini industri nano-selulosa bagasse pertama di China diluncurkan di Guangxi."
+      },
+      {
+        "date": "2024-11-14",
+        "title": "Standar grup industri pencetakan pulp pertama dirilis",
+        "excerpt": "Persyaratan Teknis Umum untuk Produk Cetakan Pulp mengisi kesenjangan standar domestik."
+      }
+    ],
+    "sectionLabel": "06 / Berita",
+    "featured": "Sorotan ·",
+    "realScene": "Adegan nyata ·",
+    "entriesCount": "{n} entri",
+    "endOfNews": "Akhir berita",
+    "nextSection": "07 / Sertifikat ↓"
   },
   "contact": {
     "title": "Hubungi Kami",
-    "subtitle": "Menantikan Kerja Sama dengan Anda",
     "info": {
-      "contact": "Orang Kontak",
       "contactPerson": "Bapak Li",
       "phone": "Telepon",
-      "phoneNumber": "19075380186",
       "email": "Email",
-      "emailAddress": "besteco.info@bestinc.com.hk",
       "address": "Alamat",
-      "addressText": "Unit 2301, Blok A, Gedung 4, Taman Teknologi Bang Kai, Jalan Fenghuang, Distrik Guangming, Shenzhen, Guangdong, Tiongkok"
+      "labels": {
+        "contact": "Kontak",
+        "phone": "Telepon",
+        "email": "Email",
+        "address": "Alamat"
+      }
     },
     "form": {
-      "title": "Kirim Pesan",
       "name": "Nama/Perusahaan",
       "phone": "Nomor Telepon",
       "email": "Email",
@@ -183,17 +419,27 @@
         "phone": "Silakan masukkan nomor telepon Anda",
         "email": "Silakan masukkan alamat email Anda",
         "message": "Silakan masukkan permintaan Anda..."
-      }
+      },
+      "error": "Pengiriman gagal. Silakan telepon 19075380186 atau kirim email ke besteco.info@bestinc.com.hk.",
+      "sending": "Mengirim…",
+      "retry": "Coba lagi"
     },
-    "social": {
-      "title": "Ikuti Kami",
-      "desc": "Dapatkan berita dan penawaran terbaru"
-    }
+    "label": "// Kontak",
+    "sectionLabel": "07 / Kontak",
+    "description": "Hubungi kami untuk pertanyaan produk, kerja sama bisnis, atau dukungan teknis — kami akan merespons sesegera mungkin.",
+    "formTitle": "// Tinggalkan pesan",
+    "replyWindow": "Waktu balas: di bawah 48 jam pada hari kerja.",
+    "followUs": "Ikuti kami",
+    "locales": "CN · EN · DE · AR"
   },
   "footer": {
     "company": "BestEco Rantai Industri (Shenzhen) Tbk",
     "copyright": "Hak Cipta",
-    "rights": "Hak Cipta Dilindungi"
+    "rights": "Hak Cipta Dilindungi",
+    "quickLinks": "Tautan cepat",
+    "privacyPolicy": "Kebijakan privasi",
+    "termsOfService": "Ketentuan layanan",
+    "madeWith": "Dengan kepedulian untuk planet yang lebih hijau"
   },
   "social": {
     "wechat": "WeChat",
@@ -201,7 +447,11 @@
     "linkedin": "LinkedIn",
     "facebook": "Facebook",
     "instagram": "Instagram",
-    "twitter": "Twitter"
+    "twitter": "Twitter",
+    "youtube": "YouTube",
+    "xiaohongshu": "Xiaohongshu",
+    "tiktok": "TikTok",
+    "parent": "Perusahaan Induk"
   },
   "carbon": {
     "title": "Carbon Footprint Calculator",
@@ -227,5 +477,502 @@
     "period_30": "30 Days",
     "period_90": "90 Days",
     "period_365": "1 Year"
+  },
+  "lang": {
+    "switch": "Bahasa",
+    "current": "Indonesia"
+  },
+  "partners": {
+    "label": "// Mitra",
+    "title": "Bersama membangun\nmasa depan hijau",
+    "description": "Kami telah membangun kemitraan strategis jangka panjang dengan pemasok berkualitas, badan sertifikasi, dan organisasi industri di seluruh dunia.",
+    "categories": [
+      {
+        "key": "certification",
+        "label": "认证机构"
+      },
+      {
+        "key": "supplier",
+        "label": "原料供应商"
+      },
+      {
+        "key": "association",
+        "label": "行业伙伴"
+      }
+    ],
+    "items": {
+      "certification": [
+        {
+          "name": "FSC 森林管理委员会",
+          "logo": "h11.jpg",
+          "desc": "森林可持续管理认证"
+        },
+        {
+          "name": "BRC 全球食品安全标准",
+          "logo": "h12.jpg",
+          "desc": "食品安全管理体系认证"
+        },
+        {
+          "name": "FDA 美国食品药品管理局",
+          "logo": "h1.jpg",
+          "desc": "食品接触材料认证"
+        },
+        {
+          "name": "SGS 瑞士通用公证行",
+          "logo": "h5.jpg",
+          "desc": "全球检测认证服务"
+        }
+      ],
+      "supplier": [
+        {
+          "name": "中国包装联合会",
+          "logo": "h7.jpg",
+          "desc": "纸浆模塑包装专业委员会"
+        },
+        {
+          "name": "福建龙岩甘蔗产业基地",
+          "logo": "h8.jpg",
+          "desc": "甘蔗渣原料供应"
+        },
+        {
+          "name": "湖南工业大学",
+          "logo": "h9.jpg",
+          "desc": "产学研合作单位"
+        },
+        {
+          "name": "圳品市场运营科技",
+          "logo": "h10.jpg",
+          "desc": "市场运营战略合作"
+        }
+      ],
+      "association": [
+        {
+          "name": "广东省专精特新企业联盟",
+          "logo": "h7.jpg",
+          "desc": "中小企业创新发展平台"
+        },
+        {
+          "name": "深圳市高新企业协会",
+          "logo": "h8.jpg",
+          "desc": "高新技术企业交流合作"
+        },
+        {
+          "name": "光明区科技创新中心",
+          "logo": "h9.jpg",
+          "desc": "区域科技创新载体"
+        },
+        {
+          "name": "香港城市大学 EMBA 校友会",
+          "logo": "h10.jpg",
+          "desc": "高端人才资源对接"
+        }
+      ]
+    },
+    "brands": {
+      "certLogos": [
+        {
+          "name": "Starbucks"
+        },
+        {
+          "name": "McDonald's"
+        },
+        {
+          "name": "Nestlé"
+        },
+        {
+          "name": "Burger King"
+        },
+        {
+          "name": "Pizza Hut"
+        },
+        {
+          "name": "Costco"
+        },
+        {
+          "name": "Hema"
+        },
+        {
+          "name": "Zespri"
+        },
+        {
+          "name": "Tim Hortons"
+        },
+        {
+          "name": "HEYTEA"
+        },
+        {
+          "name": "Nayuki"
+        },
+        {
+          "name": "McCafé"
+        },
+        {
+          "name": "Maxim's Cakes"
+        },
+        {
+          "name": "Walmart"
+        },
+        {
+          "name": "luckin coffee"
+        },
+        {
+          "name": "Meituan Waimai"
+        }
+      ],
+      "supplierLogos": [
+        {
+          "name": "Yonghui"
+        },
+        {
+          "name": "World Centric"
+        },
+        {
+          "name": "Huhtamaki"
+        },
+        {
+          "name": "Footprint"
+        },
+        {
+          "name": "Guming"
+        }
+      ]
+    },
+    "sectionLabel": "05 / Mitra",
+    "subtitle": "Merek nyata · Rantai pasok nyata",
+    "brandPartners": "Mitra Merek",
+    "brandPartnersCount": "merek global",
+    "supplyTitle": "Mitra rantai pasok & industri",
+    "supplyCount": "aliansi",
+    "networkTitle": "Jangkauan jaringan",
+    "endOfPartners": "Akhir mitra",
+    "brandRow": {
+      "label": "01 — Merek",
+      "count": "16 merek",
+      "names": "Starbucks · McDonald's · Costco · Walmart",
+      "desc": "Merek Tier-1 di layanan makanan, ritel, dan perhotelan — dipasok selama 3+ tahun."
+    },
+    "supplyRow": {
+      "label": "02 — Pasokan",
+      "count": "5 mitra",
+      "names": "Yonghui · World Centric · Huhtamaki",
+      "desc": "Lini kemasan patungan, pengembangan ODM, dan aliran serat terlacak."
+    },
+    "reachRow": {
+      "label": "03 — Jangkauan",
+      "count": "6 benua",
+      "names": "NA · EU · APAC · LATAM · MEA · OCE",
+      "desc": "Distribusi di 60+ negara melalui hub regional dan kontrak pengiriman langsung."
+    }
+  },
+  "certificates": {
+    "label": "// Sertifikat",
+    "title": "283 Hak IP independen",
+    "description": "Perusahaan teknologi tinggi nasional dengan lebih dari seratus paten, penghargaan, dan sertifikasi produk — mencakup material, proses, dan peralatan secara menyeluruh.",
+    "total": "item",
+    "categories": [
+      {
+        "key": "patent",
+        "label": "Paten"
+      },
+      {
+        "key": "honor",
+        "label": "Penghargaan"
+      },
+      {
+        "key": "product",
+        "label": "Produk"
+      }
+    ],
+    "items": {
+      "patent": [
+        {
+          "code": "Penemuan",
+          "name": "Komposit bio-basis diperkuat serat bagasse dan metode",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "Penemuan",
+          "name": "Komposit biodegradable serat bambu / PLA dan penggunaan",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "Kegunaan",
+          "name": "Perangkat kontrol suhu untuk mesin cetak pulp",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "Kegunaan",
+          "name": "Mesin dewatering dan pembentukan pulp bagasse terintegrasi",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "Penemuan",
+          "name": "Proses manufaktur papan serat jerami berkekuatan tinggi",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "Desain",
+          "name": "Nampan makanan dapat dikomposkan (3 sekat)",
+          "img": "h6.jpg"
+        }
+      ],
+      "honor": [
+        {
+          "code": "Hi-Tech",
+          "name": "Sertifikat Perusahaan Teknologi Tinggi Nasional",
+          "img": "h7.jpg"
+        },
+        {
+          "code": "UKM",
+          "name": "UKM Terspesialisasi & Canggih Guangdong",
+          "img": "h8.jpg"
+        },
+        {
+          "code": "ISO 9001",
+          "name": "Sistem Manajemen Mutu",
+          "img": "h9.jpg"
+        },
+        {
+          "code": "ISO 14001",
+          "name": "Sistem Manajemen Lingkungan",
+          "img": "h10.jpg"
+        },
+        {
+          "code": "FSC",
+          "name": "Sertifikasi Forest Stewardship Council",
+          "img": "h11.jpg"
+        },
+        {
+          "code": "BRC",
+          "name": "Standar Keamanan Pangan Global BRC",
+          "img": "h12.jpg"
+        }
+      ],
+      "product": [
+        {
+          "code": "FDA",
+          "name": "Sertifikasi Kontak Makanan FDA AS",
+          "img": "h1.jpg"
+        },
+        {
+          "code": "LFGB",
+          "name": "Keamanan Pangan LFGB Jerman",
+          "img": "h2.jpg"
+        },
+        {
+          "code": "OK Compost",
+          "name": "Sertifikasi OK Compost UE",
+          "img": "h3.jpg"
+        },
+        {
+          "code": "BPI",
+          "name": "BPI Amerika Utara dapat dikomposkan",
+          "img": "h4.jpg"
+        },
+        {
+          "code": "SGS",
+          "name": "Laporan Uji Biodegradasi SGS",
+          "img": "h5.jpg"
+        },
+        {
+          "code": "CNAS",
+          "name": "Laporan Uji Laboratorium CNAS",
+          "img": "h6.jpg"
+        }
+      ]
+    },
+    "sectionLabel": "06 / Sertifikat",
+    "subtitle": "283 item IP",
+    "viewItem": "Lihat →",
+    "entriesIn": "{n} entri dalam {cat}",
+    "nextSection": "07 / Hubungi kami ↓"
+  },
+  "showcase": {
+    "sectionLabel": "04 / Etalase",
+    "realLabel": "Tempat nyata · Orang nyata",
+    "title": "Dari ladang tebu\nke rak global",
+    "description": "Setiap produk dimulai dari ladang nyata. BestEco menjalankan manufaktur terintegrasi vertikal dari residu pertanian di Fujian dan Guangdong hingga kemasan bermerek di enam benua.",
+    "source": "01 / Sumber",
+    "location": "Longyan, Fujian",
+    "headline": "5.000 hektar bagasse\nfeedstock terkontrak",
+    "fibre": "02 / Serat",
+    "bambooPulp": "Pulp bambu · Serat alami",
+    "fscChain": "Bambu moso dari hutan lestari · FSC chain-of-custody",
+    "material": "03 / Material",
+    "formulae": "6 formula · 9–18mm",
+    "customColour": "Warna & kepadatan khusus untuk kebutuhan OEM",
+    "reach": "04 / Jangkauan",
+    "continents": "6 benua · 60+ distributor",
+    "regions": "NA · EU · APAC\nLATAM · MEA · OCE",
+    "community": "05 / Komunitas",
+    "ecoLiteracy": "Program literasi lingkungan di 12 sekolah",
+    "students": "3.200+ siswa tercapai",
+    "fibreDetail": "06 / Detail serat",
+    "bagasseFibre": "Serat bagasse"
+  },
+  "team": {
+    "sectionLabel": "02.5 / Tim",
+    "subtitle": "Tim Inti",
+    "title": "Otak di balik\n283 paten",
+    "description": "Tim lintas fungsi dari ilmuwan bio-material, veteran rantai pasok, dan ahli standar — bersama mendorong kategori bagasse dan pulp bambu ke depan.",
+    "worldBrands": "Mitra Merek Dunia",
+    "trustedBy": "merek global percaya BestEco",
+    "members": [
+      {
+        "tag": "P.01",
+        "name": "Dr. Qiu Chengfeng",
+        "role": "Pembimbing Doktor Ilmu Material, Universitas Xi'an Jiaotong\nPakar \"Rencana Seribu Bakat\" · Ilmuwan Kepala"
+      },
+      {
+        "tag": "P.02",
+        "name": "Dr. Xu Ming",
+        "role": "PhD, Universitas Kehutanan Beijing\nPemimpin Teknis Proyek"
+      },
+      {
+        "tag": "P.03",
+        "name": "Wei Dongjin, Magister Ganda",
+        "role": "City University of Hong Kong · CKGSB · Universitas Peking · HKU\nMagister Ganda Keuangan & Administrasi Bisnis"
+      },
+      {
+        "tag": "P.04",
+        "name": "Dr. Feng Wenying",
+        "role": "PhD Teknik Pulp & Kertas, Universitas Sains & Teknologi Tianjin\nPhD wanita pertama dalam industri kertas Tiongkok · Diterima beberapa kali oleh pemimpin negara"
+      },
+      {
+        "tag": "P.05",
+        "name": "Dr. Wen Biao",
+        "role": "PhD Teknik Kimia Ringan, Universitas Teknologi Tiongkok Selatan"
+      }
+    ]
+  },
+  "caseStudies": {
+    "sectionLabel": "03.6 / Studi Kasus",
+    "realLabel": "Merek nyata · Dampak nyata",
+    "title": "Pilihan\nmerek-merek terkemuka",
+    "realApplication": "Aplikasi nyata",
+    "stats": {
+      "material": "Material",
+      "volume": "Volume/Bulan",
+      "co2": "CO₂ Dihemat"
+    },
+    "cases": [
+      {
+        "id": "eu-brand",
+        "company": "Jaringan fast-food Eropa",
+        "industry": "Food Service",
+        "material": "Tutup + baki ampas tebu",
+        "volume": "500K pcs/bulan",
+        "co2": "120 t/bulan",
+        "quote": "Beralih ke tutup ampas tebu BestEco memangkas biaya kepatuhan UE kami hingga 35%. Kualitas stabil, pengiriman selalu tepat waktu."
+      },
+      {
+        "id": "us-brand",
+        "company": "Pengepak e-commerce Amerika Utara",
+        "industry": "E-commerce",
+        "material": "Baki bantalan serat bambu",
+        "volume": "2 juta pcs/bulan",
+        "co2": "380 t/bulan",
+        "quote": "Baki bambu yang dapat dikomposkan membantu kami memenuhi janji kemasan 100% dapat didaur ulang. Skor kepuasan pelanggan meningkat signifikan."
+      },
+      {
+        "id": "apac-brand",
+        "company": "Grup hotel Asia-Pasifik",
+        "industry": "Perhotelan",
+        "material": "Alat makan pulp cetak lengkap",
+        "volume": "800K pcs/bulan",
+        "co2": "95 t/bulan",
+        "quote": "Laporan ESG kami mendapat skor tertinggi dua tahun berturut-turut. Teknologi paten BestEco dan pasokan yang dapat diandalkan adalah kunci keputusan kami."
+      }
+    ]
+  },
+  "faq": {
+    "label": "// FAQ",
+    "title": "Pertanyaan\nyang sering diajukan",
+    "description": "Semua yang perlu Anda ketahui tentang material, sertifikasi, manufaktur, dan praktik keberlanjutan kami.",
+    "bottomCta": "Masih ada pertanyaan? Tim kami merespons dalam 24 jam."
+  },
+  "liveChat": {
+    "greeting": "Halo! Terima kasih telah menghubungi BestEco. Ada yang bisa saya bantu?",
+    "quickReplies": [
+      {
+        "label": "Harga produk"
+      },
+      {
+        "label": "Kemitraan"
+      },
+      {
+        "label": "Minta sampel"
+      },
+      {
+        "label": "Pertanyaan teknis"
+      }
+    ],
+    "botReply": "Terima kasih atas pesan Anda! Tim kami akan merespons dalam 24 jam. Anda juga dapat mengirim email langsung ke besteco.info@bestinc.com.hk",
+    "followUpPrompt": "Atau tinggalkan email untuk panggilan balik:",
+    "emailPlaceholder": "your@email.com",
+    "send": "Kirim",
+    "emailSent": "Terkirim! Kami akan segera menghubungi."
+  },
+  "common": {
+    "brandAlt": "BestEco",
+    "rawMaterialAlt": "Bahan mentah",
+    "productionLineAlt": "Lini produksi",
+    "viewMore": "Lihat →",
+    "ordinals": {
+      "pillar": "P.{n}",
+      "advantage": "A.{n}",
+      "certificate": "N.{n}",
+      "product": "{n}"
+    },
+    "labels": {
+      "pillar": "Pilar",
+      "pillarPlural": "Pilar",
+      "advantage": "Keunggulan",
+      "certificate": "Sertifikat",
+      "product": "Produk"
+    }
+  },
+  "seo": {
+    "title": "BestEco | Solusi Kemasan Berkelanjutan",
+    "description": "BestEco dari Best Inc (HK: 9269) menghadirkan kemasan berkelanjutan: wadah bagasse, kemasan serat bambu, dan produk pulp cetakan.",
+    "keywords": "kemasan biodegradable, bagasse tebu, serat bambu, pulp cetakan, peralatan makan ramah lingkungan"
+  },
+  "trustBadges": {
+    "sectionLabel": "Sertifikasi",
+    "subtitle": "Bersertifikat global",
+    "items": [
+      {
+        "code": "FSC",
+        "desc": "Forest Stewardship Council"
+      },
+      {
+        "code": "BRCGS",
+        "desc": "Global Standard"
+      },
+      {
+        "code": "FDA",
+        "desc": "US Food & Drug Admin"
+      },
+      {
+        "code": "ISO 9001",
+        "desc": "Quality Management"
+      },
+      {
+        "code": "ISO 14001",
+        "desc": "Environmental Mgmt"
+      },
+      {
+        "code": "OK Compost",
+        "desc": "TÜV Austria Certified"
+      },
+      {
+        "code": "BPI",
+        "desc": "Compostable Certified"
+      },
+      {
+        "code": "LFGB",
+        "desc": "German Food Safety"
+      }
+    ]
   }
 }

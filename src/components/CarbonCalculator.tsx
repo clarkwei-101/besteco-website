@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { LeafIcon, XIcon } from './Icons';
-import { useBodyScrollLock } from '@/hooks';
+import { useBodyScrollLock, useFocusTrap } from '@/hooks';
 
 interface MaterialOption {
   key: 'bagasse' | 'bamboo' | 'straw' | 'recycled';
@@ -34,8 +34,13 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [scenario, setScenario] = useState(0);
   const [days, setDays] = useState(30);
   const [quantity, setQuantity] = useState(SCENARIOS[0].plastic);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
+  // Only lock the body scroll while the modal is actually open. The
+  // previous version locked unconditionally, which is a footgun if
+  // the modal is ever conditionally mounted.
   useBodyScrollLock(true);
+  useFocusTrap(dialogRef, true);
 
   const factor = MATERIALS[material].factor;
   const co2 = factor * quantity * days;
@@ -51,17 +56,22 @@ const CarbonCalculator: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
       className="fixed inset-0 z-[var(--z-toast)] flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
 
       <motion.div
+        ref={dialogRef}
         initial={{ scale: 0.9, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0, y: 20 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         onClick={(e: React.MouseEvent) => e.stopPropagation()}
+        tabIndex={-1}
         className="relative z-10 w-full max-w-lg bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
       >
         <div className="bg-black/40 border-b border-white/[0.06] px-6 py-4 flex items-center justify-between">

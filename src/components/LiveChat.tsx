@@ -1,39 +1,47 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { useBodyScrollLock } from '@/hooks';
+import { useBodyScrollLock, useTranslationObject, useFocusTrap } from '@/hooks';
 import { ChatBubbleIcon, XIcon, CheckIcon } from './Icons';
 
 interface ChatMessage { role: 'user' | 'bot'; text: string; time: string }
 
-const INITIAL_REPLIES = [
-  '您好！感谢您对百市生态的兴趣。请问有什么可以帮助您的？',
-  'Hello! Thank you for reaching out to BestEco. How can I help you today?',
-];
-
-const QUICK_REPLIES = [
-  { label: '产品报价 / Product Quote', labelEn: 'Product pricing' },
-  { label: '合作洽谈 / Partnership', labelEn: 'Partnership inquiry' },
-  { label: '样品申请 / Sample Request', labelEn: 'Request samples' },
-  { label: '技术咨询 / Technical Info', labelEn: 'Technical questions' },
-];
+interface QuickReply { label: string }
 
 const LiveChat: React.FC = () => {
-  const { i18n } = useTranslation();
-  const isEn = i18n.language.startsWith('en');
+  const { t } = useTranslation();
+  const greeting = t('liveChat.greeting');
+  const botReply = t('liveChat.botReply');
+  const quickReplies = useTranslationObject<QuickReply[]>('liveChat.quickReplies') ?? [];
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'bot', text: INITIAL_REPLIES[isEn ? 1 : 0], time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
+    { role: 'bot', text: greeting, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
   ]);
   const [email, setEmail] = useState('');
   const [emailSent, setEmailSent] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   useBodyScrollLock(open);
+  useFocusTrap(panelRef, open);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  // Refresh the greeting line if the user switches language mid-session
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 0) {
+        return [{ role: 'bot', text: greeting, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }];
+      }
+      const first = prev[0];
+      if (first.role === 'bot' && first.text === greeting) return prev;
+      const updated = [...prev];
+      updated[0] = { ...first, text: greeting };
+      return updated;
+    });
+  }, [greeting]);
 
   const sendEmail = () => {
     if (!email || !email.includes('@')) return;
@@ -52,13 +60,10 @@ const LiveChat: React.FC = () => {
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
     setMessages(prev => [...prev, userMsg]);
-    // Simulate bot reply
     setTimeout(() => {
       const botMsg: ChatMessage = {
         role: 'bot',
-        text: isEn
-          ? 'Thank you for your message! Our team will respond within 24 hours. You can also email us directly at besteco.info@bestinc.com.hk'
-          : '感谢您的留言！我们的团队将在 24 小时内回复。您也可以直接发送邮件至 besteco.info@bestinc.com.hk',
+        text: botReply,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages(prev => [...prev, botMsg]);
@@ -67,11 +72,13 @@ const LiveChat: React.FC = () => {
 
   return (
     <>
-      {/* Chat button */}
+      {/* Chat button — uses currentColor + theme-aware classes so it
+          stays visible in both dark and light themes. */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-[var(--z-modal)] w-14 h-14 bg-white text-black rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-105 transition-transform"
+        className="fixed bottom-6 right-6 z-[var(--z-modal)] w-14 h-14 bg-sage-500 text-forest-950 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-105 active:scale-95 transition-transform"
         title="Live Chat"
+        aria-label="Open live chat"
         style={{ display: open ? 'none' : 'flex' }}
       >
         <ChatBubbleIcon size={24} />
@@ -81,23 +88,32 @@ const LiveChat: React.FC = () => {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Live chat"
+            tabIndex={-1}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setOpen(false);
+            }}
             className="fixed bottom-6 right-6 z-[var(--z-modal)] w-80 sm:w-96 bg-[#0d0d0d] border border-white/10 rounded-3xl shadow-2xl flex flex-col overflow-hidden"
             style={{ maxHeight: '80vh' }}
           >
             {/* Header */}
-            <div className="bg-white text-black px-5 py-4 flex items-center justify-between shrink-0">
+            <div className="bg-sage-500 text-forest-950 px-5 py-4 flex items-center justify-between shrink-0">
               <div>
-                <div className="font-body font-medium text-sm flex items-center gap-2">
+                <div className="font-body font-semibold text-sm flex items-center gap-2">
                   BestEco Live
                 </div>
-                <div className="text-[10px] text-black/50 font-body">besteco.info@bestinc.com.hk</div>
+                <div className="text-[10px] text-forest-950/60 font-body">besteco.info@bestinc.com.hk</div>
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-black/60 hover:text-black transition-colors"
+                aria-label="Close live chat"
+                className="w-8 h-8 rounded-full bg-forest-950/15 flex items-center justify-center text-forest-950/70 hover:text-forest-950 transition-colors"
               >
                 <XIcon size={14} />
               </button>
@@ -114,11 +130,11 @@ const LiveChat: React.FC = () => {
                 >
                   <div className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-xs font-body leading-snug ${
                     msg.role === 'user'
-                      ? 'bg-white text-black rounded-br-md'
+                      ? 'bg-sage-500 text-forest-950 rounded-br-md'
                       : 'bg-white/[0.07] text-white/90 rounded-bl-md'
                   }`}>
                     {msg.text}
-                    <div className={`text-[9px] mt-1 ${msg.role === 'user' ? 'text-black/40' : 'text-white/30'}`}>
+                    <div className={`text-[9px] mt-1 ${msg.role === 'user' ? 'text-forest-950/55' : 'text-white/30'}`}>
                       {msg.time}
                     </div>
                   </div>
@@ -129,13 +145,13 @@ const LiveChat: React.FC = () => {
 
             {/* Quick replies */}
             <div className="px-4 pb-2 flex flex-wrap gap-1.5 shrink-0">
-              {QUICK_REPLIES.map((qr) => (
+              {quickReplies.map((qr) => (
                 <button
                   key={qr.label}
                   onClick={() => sendMessage(qr.label)}
                   className="text-[10px] font-body px-2.5 py-1 rounded-full border border-white/15 text-white/60 hover:text-white hover:border-white/30 transition-colors"
                 >
-                  {isEn ? qr.labelEn : qr.label}
+                  {qr.label}
                 </button>
               ))}
             </div>
@@ -144,21 +160,22 @@ const LiveChat: React.FC = () => {
             {!emailSent && (
               <div className="px-4 pb-3 shrink-0">
                 <div className="text-[10px] text-white/40 font-body mb-1.5 text-center">
-                  {isEn ? 'Or leave your email for a callback:' : '留下邮箱，客服回电：'}
+                  {t('liveChat.followUpPrompt')}
                 </div>
                 <div className="flex gap-2">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder={isEn ? 'your@email.com' : 'your@email.com'}
+                    placeholder={t('liveChat.emailPlaceholder')}
+                    aria-label={t('liveChat.emailPlaceholder')}
                     className="flex-1 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2 text-xs font-body text-white placeholder:text-white/30 outline-none focus:border-white/30 transition-colors"
                   />
                   <button
                     onClick={sendEmail}
-                    className="px-4 py-2 bg-white text-black rounded-xl text-xs font-body font-medium hover:bg-white/90 transition-colors shrink-0"
+                    className="px-4 py-2 bg-sage-500 text-forest-950 rounded-xl text-xs font-body font-semibold hover:bg-sage-400 transition-colors shrink-0"
                   >
-                    {isEn ? 'Send' : '发送'}
+                    {t('liveChat.send')}
                   </button>
                 </div>
               </div>
@@ -166,7 +183,7 @@ const LiveChat: React.FC = () => {
             {emailSent && (
               <div className="px-4 pb-4 shrink-0 text-center text-[10px] text-[#6dbd6d] font-body flex items-center justify-center gap-1.5">
                 <CheckIcon size={12} />
-                {isEn ? 'Email sent! We\'ll be in touch soon.' : '已发送，我们会尽快联系您！'}
+                {t('liveChat.emailSent')}
               </div>
             )}
           </motion.div>

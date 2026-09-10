@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Crawl-delay is ignored by Google but respected by some smaller bots
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://www.besteco.com.hk/sitemap.xml

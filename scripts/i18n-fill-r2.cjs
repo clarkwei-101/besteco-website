@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Final cleanup pass — translates the remaining top-level strings that
+ * weren't covered by the first batch. Run after i18n-fill-leftover.cjs.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const LOCALES_DIR = path.join(__dirname, '..', 'src', 'i18n', 'locales');
+const LOCALES = [
+  'ar-SA', 'de-DE', 'en-US', 'es-ES', 'fr-FR', 'hi-IN', 'id-ID',
+  'ja-JP', 'ko-KR', 'pt-BR', 'ru-RU', 'th-TH', 'vi-VN',
+];
+
+const T = {
+  'hero.stats.ip.unit': { 'en-US': '', 'de-DE': '', 'es-ES': '', 'fr-FR': '', 'ja-JP': '件', 'ko-KR': '항목', 'pt-BR': '', 'ru-RU': '', 'hi-IN': '', 'th-TH': 'รายการ', 'vi-VN': 'mục', 'id-ID': '', 'ar-SA': 'عنصر' },
+  'hero.stats.lead.unit': { 'en-US': 'wks', 'de-DE': 'Wo', 'es-ES': 'sem', 'fr-FR': 'sem', 'ja-JP': '週', 'ko-KR': '주', 'pt-BR': 'sem', 'ru-RU': 'нед', 'hi-IN': 'सप्ताह', 'th-TH': 'สัปดาห์', 'vi-VN': 'tuần', 'id-ID': 'mgu', 'ar-SA': 'أسابيع' },
+
+  'partners.label': { 'en-US': '// Partners', 'de-DE': '// Partner', 'es-ES': '// Socios', 'fr-FR': '// Partenaires', 'ja-JP': '// パートナー', 'ko-KR': '// 파트너', 'pt-BR': '// Parceiros', 'ru-RU': '// Партнёры', 'hi-IN': '// साझेदार', 'th-TH': '// พันธมิตร', 'vi-VN': '// Đối tác', 'id-ID': '// Mitra', 'ar-SA': '// الشركاء' },
+  'partners.title': { 'en-US': 'Building Together\nA Green Future', 'de-DE': 'Gemeinsam eine grüne Zukunft bauen', 'es-ES': 'Construyendo juntos\nun futuro verde', 'fr-FR': 'Construire ensemble\nun avenir vert', 'ja-JP': '共に築く\n緑の未来', 'ko-KR': '함께 만드는\n녹색 미래', 'pt-BR': 'Construindo juntos\num futuro verde', 'ru-RU': 'Строим зелёное будущее вместе', 'hi-IN': 'मिलकर\nहरा भविष्य बनाएं', 'th-TH': 'ร่วมสร้าง\nอนาคตสีเขียว', 'vi-VN': 'Cùng xây\ntương lai xanh', 'id-ID': 'Bersama membangun\nmasa depan hijau', 'ar-SA': 'نبني معاً\nمستقبلاً أخضر' },
+  'partners.description': { 'en-US': 'We have established long-term strategic partnerships with quality suppliers, certification bodies, and industry organizations worldwide to jointly drive the bio-based new materials industry.', 'de-DE': 'Wir pflegen langfristige strategische Partnerschaften mit Qualitätslieferanten, Zertifizierungsstellen und Branchenorganisationen weltweit.', 'es-ES': 'Hemos establecido alianzas estratégicas a largo plazo con proveedores de calidad, organismos de certificación y asociaciones del sector en todo el mundo.', 'fr-FR': 'Nous avons établi des partenariats stratégiques à long terme avec des fournisseurs de qualité, des organismes de certification et des organisations industrielles dans le monde entier.', 'ja-JP': '国内外の優良サプライヤー、認証機関、業界団体と長期的な戦略的パートナーシップを結び、バイオベース新素材産業を共に推進しています。', 'ko-KR': '전 세계의 품질 공급업체, 인증 기관, 산업 단체와 장기적 전략적 파트너십을 구축하여 바이오 기반 신소재 산업을 함께 추진하고 있습니다.', 'pt-BR': 'Estabelecemos parcerias estratégicas de longo prazo com fornecedores de qualidade, organismos de certificação e associações do setor em todo o mundo.', 'ru-RU': 'Мы установили долгосрочные стратегические партнёрства с качественными поставщиками, сертификационными органами и отраслевыми организациями по всему миру.', 'hi-IN': 'हमने विश्व स्तर पर गुणवत्तापूर्ण आपूर्तिकर्ताओं, प्रमाणन निकायों और उद्योग संगठनों के साथ दीर्घकालिक रणनीतिक साझेदारी स्थापित की है।', 'th-TH': 'เราได้สร้างพันธมิตรเชิงกลยุทธ์ระยะยาวกับซัพพลายเออร์คุณภาพ องค์กรรับรอง และองค์กรอุตสาหกรรมทั่วโลก', 'vi-VN': 'Chúng tôi đã thiết lập quan hệ đối tác chiến lược lâu dài với các nhà cung cấp chất lượng, tổ chức chứng nhận và tổ chức ngành trên toàn thế giới.', 'id-ID': 'Kami telah membangun kemitraan strategis jangka panjang dengan pemasok berkualitas, badan sertifikasi, dan organisasi industri di seluruh dunia.', 'ar-SA': 'أقمنا شراكات استراتيجية طويلة الأمد مع موردين عالي الجودة وهيئات اعتماد ومنظمات صناعية في جميع أنحاء العالم.' },
+
+  'news.label': { 'en-US': '// News', 'de-DE': '// News', 'es-ES': '// Noticias', 'fr-FR': '// Actualités', 'ja-JP': '// ニュース', 'ko-KR': '// 뉴스', 'pt-BR': '// Notícias', 'ru-RU': '// Новости', 'hi-IN': '// समाचार', 'th-TH': '// ข่าวสาร', 'vi-VN': '// Tin tức', 'id-ID': '// Berita', 'ar-SA': '// أخبار' },
+  'news.description': { 'en-US': 'Stay informed on BestEco\'s latest developments and bio-based material industry trends.', 'de-DE': 'Bleiben Sie informiert über die neuesten Entwicklungen von BestEco und Trends in der biobasierten Materialindustrie.', 'es-ES': 'Manténgase al día de los últimos avances de BestEco y las tendencias del sector de materiales de base biológica.', 'fr-FR': 'Restez informé des dernières avancées de BestEco et des tendances du secteur des matériaux biosourcés.', 'ja-JP': '百市生態の最新動向とバイオベース素材業界のトレンドをお届けします。', 'ko-KR': '베스트코의 최신 동향과 바이오 기반 소재 산업 트렌드를 알려드립니다.', 'pt-BR': 'Fique por dentro dos últimos desenvolvimentos da BestEco e das tendências da indústria de materiais de base biológica.', 'ru-RU': 'Будьте в курсе последних событий BestEco и тенденций в индустрии био-материалов.', 'hi-IN': 'बेस्टइको के नवीनतम विकास और जैव-आधारित सामग्री उद्योग के रुझानों से अवगत रहें।', 'th-TH': 'ติดตามความเคลื่อนไหวล่าสุดของ BestEco และแนวโน้มอุตสาหกรรมวัสดุชีวภาพ', 'vi-VN': 'Cập nhật các phát triển mới nhất của BestEco và xu hướng ngành vật liệu gốc sinh học.', 'id-ID': 'Dapatkan informasi terbaru tentang perkembangan BestEco dan tren industri material berbasis bio.', 'ar-SA': 'ابق على اطلاع بأحدث تطورات BestEco واتجاهات صناعة المواد الحيوية.' },
+  'news.companyTab': { 'en-US': 'Company', 'de-DE': 'Unternehmen', 'es-ES': 'Empresa', 'fr-FR': 'Entreprise', 'ja-JP': '会社情報', 'ko-KR': '회사', 'pt-BR': 'Empresa', 'ru-RU': 'Компания', 'hi-IN': 'कंपनी', 'th-TH': 'บริษัท', 'vi-VN': 'Công ty', 'id-ID': 'Perusahaan', 'ar-SA': 'الشركة' },
+  'news.industryTab': { 'en-US': 'Industry', 'de-DE': 'Branche', 'es-ES': 'Sector', 'fr-FR': 'Industrie', 'ja-JP': '業界', 'ko-KR': '업계', 'pt-BR': 'Setor', 'ru-RU': 'Отрасль', 'hi-IN': 'उद्योग', 'th-TH': 'อุตสาหกรรม', 'vi-VN': 'Ngành', 'id-ID': 'Industri', 'ar-SA': 'الصناعة' },
+  'news.readMore': { 'en-US': 'Read More', 'de-DE': 'Mehr lesen', 'es-ES': 'Leer más', 'fr-FR': 'Lire la suite', 'ja-JP': '続きを読む', 'ko-KR': '자세히 보기', 'pt-BR': 'Leia mais', 'ru-RU': 'Читать далее', 'hi-IN': 'और पढ़ें', 'th-TH': 'อ่านเพิ่มเติม', 'vi-VN': 'Đọc thêm', 'id-ID': 'Baca selengkapnya', 'ar-SA': 'اقرأ المزيد' },
+
+  'certificates.label': { 'en-US': '// Certificates', 'de-DE': '// Zertifikate', 'es-ES': '// Certificados', 'fr-FR': '// Certificats', 'ja-JP': '// 特許・認証', 'ko-KR': '// 인증서', 'pt-BR': '// Certificados', 'ru-RU': '// Сертификаты', 'hi-IN': '// प्रमाणपत्र', 'th-TH': '// ใบรับรอง', 'vi-VN': '// Chứng nhận', 'id-ID': '// Sertifikat', 'ar-SA': '// الشهادات' },
+  'certificates.title': { 'en-US': '283 Independent IP Rights', 'de-DE': '283 eigene IP-Rechte', 'es-ES': '283 Derechos de PI independientes', 'fr-FR': '283 droits de PI indépendants', 'ja-JP': '283件の独立知的財産権', 'ko-KR': '283건의 독립 지식재산권', 'pt-BR': '283 Direitos de PI independentes', 'ru-RU': '283 независимых права ИС', 'hi-IN': '283 स्वतंत्र IP अधिकार', 'th-TH': '283 สิทธิ์ในทรัพย์สินทางปัญญา', 'vi-VN': '283 Quyền sở hữu trí tuệ độc lập', 'id-ID': '283 Hak IP independen', 'ar-SA': '283 حق ملكية فكرية مستقلة' },
+  'certificates.description': { 'en-US': 'National high-tech enterprise with over a hundred patents, honors and product certifications — covering materials, processes and equipment end-to-end.', 'de-DE': 'Nationales Hightech-Unternehmen mit über hundert Patenten, Auszeichnungen und Produktzertifizierungen — von Materialien über Verfahren bis Anlagen.', 'es-ES': 'Empresa nacional de alta tecnología con más de un centenar de patentes, honores y certificaciones de productos — cubre materiales, procesos y equipos.', 'fr-FR': 'Entreprise nationale de haute technologie avec plus d\'une centaine de brevets, distinctions et certifications produits — couvrant matériaux, procédés et équipements.', 'ja-JP': '国家高新技術企業として、100件を超える特許、栄誉、製品認証を取得 — 材料、プロセス、設備をエンドツーエンドでカバー。', 'ko-KR': '100건 이상의 특허, 명예, 제품 인증을 보유한 국가 하이테크 기업 — 소재, 공정, 장비를 종단간 커버.', 'pt-BR': 'Empresa nacional de alta tecnologia com mais de cem patentes, honrarias e certificações de produto — cobrindo materiais, processos e equipamentos.', 'ru-RU': 'Национальное высокотехнологичное предприятие с более чем сотней патентов, наград и продуктовых сертификатов — материалы, процессы и оборудование от и до.', 'hi-IN': 'सामग्री, प्रक्रिया और उपकरण को एंड-टू-एंड कवर करने वाले 100 से अधिक पेटेंट, सम्मान और उत्पाद प्रमाणन वाला राष्ट्रीय हाई-टेक उद्यम।', 'th-TH': 'องค์กรเทคโนโลยีขั้นสูงระดับชาติที่มีสิทธิบัตร รางวัล และการรับรองผลิตภัณฑ์กว่าร้อยรายการ — ครอบคลุมวัสดุ กระบวนการ และอุปกรณ์', 'vi-VN': 'Doanh nghiệp công nghệ cao quốc gia với hơn một trăm bằng sáng chế, danh hiệu và chứng nhận sản phẩm — bao gồm vật liệu, quy trình và thiết bị toàn diện.', 'id-ID': 'Perusahaan teknologi tinggi nasional dengan lebih dari seratus paten, penghargaan, dan sertifikasi produk — mencakup material, proses, dan peralatan secara menyeluruh.', 'ar-SA': 'مؤسسة وطنية للتكنولوجيا الفائقة تضم أكثر من مائة براءة اختراع وأوسمة وشهادات منتجات — تغطي المواد والعمليات والمعدات بشكل شامل.' },
+  'certificates.total': { 'en-US': 'items', 'de-DE': 'Einheiten', 'es-ES': 'elementos', 'fr-FR': 'éléments', 'ja-JP': '件', 'ko-KR': '항목', 'pt-BR': 'itens', 'ru-RU': 'позиций', 'hi-IN': 'आइटम', 'th-TH': 'รายการ', 'vi-VN': 'mục', 'id-ID': 'item', 'ar-SA': 'عناصر' },
+
+  'social.wechat': { 'en-US': 'WeChat', 'de-DE': 'WeChat', 'es-ES': 'WeChat', 'fr-FR': 'WeChat', 'ja-JP': 'WeChat', 'ko-KR': '위챗', 'pt-BR': 'WeChat', 'ru-RU': 'WeChat', 'hi-IN': 'WeChat', 'th-TH': 'WeChat', 'vi-VN': 'WeChat', 'id-ID': 'WeChat', 'ar-SA': 'وي شات' },
+  'social.weibo': { 'en-US': 'Weibo', 'de-DE': 'Weibo', 'es-ES': 'Weibo', 'fr-FR': 'Weibo', 'ja-JP': 'Weibo', 'ko-KR': '웨이보', 'pt-BR': 'Weibo', 'ru-RU': 'Weibo', 'hi-IN': 'Weibo', 'th-TH': 'Weibo', 'vi-VN': 'Weibo', 'id-ID': 'Weibo', 'ar-SA': 'ويبو' },
+  'social.linkedin': { 'en-US': 'LinkedIn', 'de-DE': 'LinkedIn', 'es-ES': 'LinkedIn', 'fr-FR': 'LinkedIn', 'ja-JP': 'LinkedIn', 'ko-KR': 'LinkedIn', 'pt-BR': 'LinkedIn', 'ru-RU': 'LinkedIn', 'hi-IN': 'LinkedIn', 'th-TH': 'LinkedIn', 'vi-VN': 'LinkedIn', 'id-ID': 'LinkedIn', 'ar-SA': 'لينكدإن' },
+  'social.facebook': { 'en-US': 'Facebook', 'de-DE': 'Facebook', 'es-ES': 'Facebook', 'fr-FR': 'Facebook', 'ja-JP': 'Facebook', 'ko-KR': 'Facebook', 'pt-BR': 'Facebook', 'ru-RU': 'Facebook', 'hi-IN': 'Facebook', 'th-TH': 'Facebook', 'vi-VN': 'Facebook', 'id-ID': 'Facebook', 'ar-SA': 'فيسبوك' },
+  'social.instagram': { 'en-US': 'Instagram', 'de-DE': 'Instagram', 'es-ES': 'Instagram', 'fr-FR': 'Instagram', 'ja-JP': 'Instagram', 'ko-KR': 'Instagram', 'pt-BR': 'Instagram', 'ru-RU': 'Instagram', 'hi-IN': 'Instagram', 'th-TH': 'Instagram', 'vi-VN': 'Instagram', 'id-ID': 'Instagram', 'ar-SA': 'إنستغرام' },
+  'social.twitter': { 'en-US': 'Twitter', 'de-DE': 'Twitter', 'es-ES': 'Twitter', 'fr-FR': 'Twitter', 'ja-JP': 'Twitter', 'ko-KR': 'Twitter', 'pt-BR': 'Twitter', 'ru-RU': 'Twitter', 'hi-IN': 'Twitter', 'th-TH': 'Twitter', 'vi-VN': 'Twitter', 'id-ID': 'Twitter', 'ar-SA': 'تويتر' },
+  'social.youtube': { 'en-US': 'YouTube', 'de-DE': 'YouTube', 'es-ES': 'YouTube', 'fr-FR': 'YouTube', 'ja-JP': 'YouTube', 'ko-KR': 'YouTube', 'pt-BR': 'YouTube', 'ru-RU': 'YouTube', 'hi-IN': 'YouTube', 'th-TH': 'YouTube', 'vi-VN': 'YouTube', 'id-ID': 'YouTube', 'ar-SA': 'يوتيوب' },
+  'social.xiaohongshu': { 'en-US': 'Xiaohongshu', 'de-DE': 'Xiaohongshu', 'es-ES': 'Xiaohongshu', 'fr-FR': 'Xiaohongshu', 'ja-JP': '小紅書 (RED)', 'ko-KR': '샤오훙슈', 'pt-BR': 'Xiaohongshu', 'ru-RU': 'Сяохуншу', 'hi-IN': 'Xiaohongshu', 'th-TH': 'Xiaohongshu', 'vi-VN': 'Xiaohongshu', 'id-ID': 'Xiaohongshu', 'ar-SA': 'شياووهونغشو' },
+  'social.tiktok': { 'en-US': 'TikTok', 'de-DE': 'TikTok', 'es-ES': 'TikTok', 'fr-FR': 'TikTok', 'ja-JP': 'TikTok', 'ko-KR': '틱톡', 'pt-BR': 'TikTok', 'ru-RU': 'TikTok', 'hi-IN': 'TikTok', 'th-TH': 'TikTok', 'vi-VN': 'TikTok', 'id-ID': 'TikTok', 'ar-SA': 'تيك توك' },
+  'social.parent': { 'en-US': 'Parent Company', 'de-DE': 'Muttergesellschaft', 'es-ES': 'Empresa matriz', 'fr-FR': 'Société mère', 'ja-JP': '親会社', 'ko-KR': '모회사', 'pt-BR': 'Empresa-mãe', 'ru-RU': 'Материнская компания', 'hi-IN': 'मूल कंपनी', 'th-TH': 'บริษัทแม่', 'vi-VN': 'Công ty mẹ', 'id-ID': 'Perusahaan Induk', 'ar-SA': 'الشركة الأم' },
+
+  'lang.switch': { 'en-US': 'Language', 'de-DE': 'Sprache', 'es-ES': 'Idioma', 'fr-FR': 'Langue', 'ja-JP': '言語', 'ko-KR': '언어', 'pt-BR': 'Idioma', 'ru-RU': 'Язык', 'hi-IN': 'भाषा', 'th-TH': 'ภาษา', 'vi-VN': 'Ngôn ngữ', 'id-ID': 'Bahasa', 'ar-SA': 'اللغة' },
+  'lang.current': { 'en-US': 'English', 'de-DE': 'Deutsch', 'es-ES': 'Español', 'fr-FR': 'Français', 'ja-JP': '日本語', 'ko-KR': '한국어', 'pt-BR': 'Português', 'ru-RU': 'Русский', 'hi-IN': 'हिन्दी', 'th-TH': 'ไทย', 'vi-VN': 'Tiếng Việt', 'id-ID': 'Bahasa Indonesia', 'ar-SA': 'العربية' },
+
+  // --- showcase ---
+  'showcase.sectionLabel': { 'en-US': '04 / Showcase', 'de-DE': '04 / Schaufenster', 'es-ES': '04 / Escaparate', 'fr-FR': '04 / Vitrine', 'ja-JP': '04 / 実地風采', 'ko-KR': '04 / 현장风采', 'pt-BR': '04 / Vitrine', 'ru-RU': '04 / Витрина', 'hi-IN': '04 / प्रदर्शनी', 'th-TH': '04 / จุดเด่น', 'vi-VN': '04 / Trưng bày', 'id-ID': '04 / Etalase', 'ar-SA': '04 / عرض' },
+  'showcase.realLabel': { 'en-US': 'Real places · Real people', 'de-DE': 'Echte Orte · Echte Menschen', 'es-ES': 'Lugares reales · Personas reales', 'fr-FR': 'Lieux réels · Personnes réelles', 'ja-JP': '本物の場所 · 本物の人々', 'ko-KR': '진짜 현장 · 진짜 사람들', 'pt-BR': 'Lugares reais · Pessoas reais', 'ru-RU': 'Реальные места · Реальные люди', 'hi-IN': 'वास्तविक स्थान · वास्तविक लोग', 'th-TH': 'สถานที่จริง · ผู้คนจริง', 'vi-VN': 'Địa điểm thực · Con người thực', 'id-ID': 'Tempat nyata · Orang nyata', 'ar-SA': 'أماكن حقيقية · أشخاص حقيقيون' },
+  'showcase.title': { 'en-US': 'From the sugarcane\nfield to global shelves', 'de-DE': 'Vom Zuckerrohrfeld\nin die Regale der Welt', 'es-ES': 'Del campo de caña de azúcar\na los estantes del mundo', 'fr-FR': 'Du champ de canne à sucre\naux rayons du monde entier', 'ja-JP': 'さとうきび畑から\n世界の棚まで', 'ko-KR': '사탕수수 밭에서\n전 세계 진열대까지', 'pt-BR': 'Do canavial\nàs prateleiras do mundo', 'ru-RU': 'От поля сахарного тростника\nдо мировых полок', 'hi-IN': 'गन्ने के खेत से\nदुनिया की दुकानों तक', 'th-TH': 'จากไร่อ้อย\nสู่ชั้นวางทั่วโลก', 'vi-VN': 'Từ ruộng mía\nđến kệ hàng toàn cầu', 'id-ID': 'Dari ladang tebu\nke rak global', 'ar-SA': 'من حقول قصب السكر\nإلى رفوف العالم' },
+  'showcase.description': { 'en-US': 'Every product starts in a real field. BestEco runs vertically-integrated manufacturing from agricultural residue in Fujian and Guangdong to branded packaging on six continents.', 'de-DE': 'Jedes Produkt beginnt auf einem echten Feld. BestEco betreibt vertikal integrierte Fertigung von landwirtschaftlichen Reststoffen in Fujian und Guangdong bis zu Markenverpackungen auf sechs Kontinenten.', 'es-ES': 'Cada producto nace en un campo real. BestEco opera una fabricación verticalmente integrada desde residuos agrícolas en Fujian y Guangdong hasta envases de marca en seis continentes.', 'fr-FR': 'Chaque produit commence dans un vrai champ. BestEco opère une fabrication verticalement intégrée des résidus agricoles à Fujian et Guangdong jusqu\'aux emballages de marque sur six continents.', 'ja-JP': 'すべての製品は本物の畑から始まります。百市生態は福建・広東の農作物残渣から六大陸のブランドパッケージまで垂直統合製造を展開しています。', 'ko-KR': '모든 제품은 진짜 농장에서 시작됩니다. 베스트코는 푸젠과 광둥의 농업 폐기물에서 6개 대륙의 브랜드 패키지까지 수직 통합 제조를 운영합니다.', 'pt-BR': 'Cada produto nasce em um campo real. A BestEco opera fabricação verticalmente integrada de resíduos agrícolas em Fujian e Guangdong até embalagens de marca em seis continentes.', 'ru-RU': 'Каждый продукт начинается на настоящем поле. BestEco осуществляет вертикально интегрированное производство — от сельскохозяйственных отходов в Фуцзяни и Гуандуне до брендовой упаковки на шести континентах.', 'hi-IN': 'हर उत्पाद एक असली खेत से शुरू होता है। बेस्टइको फ़ुज़ियान और गुआंग्डोंग में कृषि अवशेषों से लेकर छह महाद्वीपों पर ब्रांडेड पैकेजिंग तक लंबवत एकीकृत विनिर्माण चलाता है।', 'th-TH': 'ผลิตภัณฑ์ทุกชิ้นเริ่มต้นจากไร่จริง BestEco ดำเนินการผลิตแบบบูรณาการในแนวดิ่งตั้งแต่วัสดุเหลือใช้ทางการเกษตรในฝูเจี้ยนและกวางตงไปจนถึงบรรจุภัณฑ์แบรนด์ในหกทวีป', 'vi-VN': 'Mỗi sản phẩm bắt đầu từ một cánh đồng thực. BestEco vận hành sản xuất tích hợp theo chiều dọc từ phụ phẩm nông nghiệp ở Phúc Kiến và Quảng Đông đến bao bì thương hiệu trên sáu châu lục.', 'id-ID': 'Setiap produk dimulai dari ladang nyata. BestEco menjalankan manufaktur terintegrasi vertikal dari residu pertanian di Fujian dan Guangdong hingga kemasan bermerek di enam benua.', 'ar-SA': 'كل منتج يبدأ من حقل حقيقي. تدير بيست إيكو تصنيعاً متكاملاً رأسياً من المخلفات الزراعية في فوجيان وقوانغدونغ إلى التعبئة بالعلامة التجارية في ست قارات.' },
+};
+
+function setKey(obj, dotted, value) {
+  const parts = dotted.split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const p = parts[i];
+    if (cur[p] === undefined || cur[p] === null || typeof cur[p] !== 'object') cur[p] = {};
+    cur = cur[p];
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+
+function getValue(obj, dotted) {
+  return dotted.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+
+const ZH = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, 'zh-CN.json')));
+let changed = 0;
+for (const code of LOCALES) {
+  const fp = path.join(LOCALES_DIR, `${code}.json`);
+  const d = JSON.parse(fs.readFileSync(fp));
+  for (const [key, byLocale] of Object.entries(T)) {
+    const target = byLocale[code];
+    if (target === undefined) continue;
+    const current = getValue(d, key);
+    const cn = getValue(ZH, key);
+    const isChinesey = typeof current === 'string' && /[\u4e00-\u9fff]/.test(current);
+    const matchesZh = typeof current === 'string' && typeof cn === 'string' && current === cn;
+    if (current === undefined || current === null || current === '' || isChinesey || matchesZh) {
+      setKey(d, key, target);
+      changed++;
+    }
+  }
+  fs.writeFileSync(fp, JSON.stringify(d, null, 2) + '\n');
+  console.log(`✔ ${code}.json`);
+}
+console.log(`\nUpdated ${changed} keys across ${LOCALES.length} locales.`);

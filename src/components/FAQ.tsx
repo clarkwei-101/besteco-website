@@ -6,8 +6,7 @@ import { useTranslationObject } from '@/hooks';
 interface FAQItem { q: string; a: string; category?: string }
 
 const FAQ: React.FC = () => {
-  const { t, i18n } = useTranslation();
-  const isEn = i18n.language.startsWith('en');
+  const { t } = useTranslation();
   const items = useTranslationObject<FAQItem[]>('faq.items') ?? [];
   const [open, setOpen] = useState<number | null>(0);
 
@@ -25,14 +24,12 @@ const FAQ: React.FC = () => {
           viewport={{ once: true }}
           className="mb-12"
         >
-          <div className="text-sm font-body text-white/60 mb-4">// FAQ</div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-[4rem] leading-[1] tracking-[-0.035em] text-white pb-1">
-            {isEn ? 'Common Questions\nAnswered' : '常见问题\n一一解答'}
+          <div className="text-sm font-body text-white/60 mb-4">{t('faq.label')}</div>
+          <h2 className="font-display text-4xl md:text-5xl lg:text-[4rem] leading-[1] tracking-[-0.035em] text-white pb-1 whitespace-pre-line">
+            {t('faq.title')}
           </h2>
           <p className="mt-4 text-sm md:text-base text-white/70 max-w-2xl font-body font-light leading-snug">
-            {isEn
-              ? 'Everything you need to know about our materials, certifications, manufacturing and sustainability practices.'
-              : '关于材料、认证、生产工艺和可持续实践的所有信息。'}
+            {t('faq.description')}
           </p>
         </motion.div>
 
@@ -105,7 +102,7 @@ const FAQ: React.FC = () => {
           className="mt-12 liquid-glass rounded-2xl p-8 text-center"
         >
           <p className="text-sm text-white/70 font-body mb-4">
-            {isEn ? 'Still have questions? Our team responds within 24 hours.' : '还有问题？我们的团队 24 小时内回复。'}
+            {t('faq.bottomCta')}
           </p>
           <a
             href="#contact"
