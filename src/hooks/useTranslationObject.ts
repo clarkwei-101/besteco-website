@@ -2,6 +2,21 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /**
+ * Type guard: returns true if value is a non-null, non-primitive value
+ * that is safe to treat as an object (has own properties, not a React element, etc.)
+ */
+function isObjectLike(value: unknown): value is Record<string, unknown> {
+  if (value === null || value === undefined) return false;
+  if (typeof value !== 'object') return false;
+  // Reject React elements, functions, etc.
+  if (typeof (value as { constructor?: unknown }).constructor === 'function') {
+    const ctor = (value as { constructor: { name?: string } }).constructor;
+    if (ctor?.name === 'Element' || ctor?.name === 'ReactElement') return false;
+  }
+  return true;
+}
+
+/**
  * Returns a memoized translation for keys that resolve to objects / arrays.
  *
  * Why this exists:
@@ -26,13 +41,26 @@ export function useTranslationObject<T = unknown>(key: string): T | null {
   const { t, i18n } = useTranslation();
   const tick = useResourcesLoadedTick(i18n);
   return useMemo<T | null>(() => {
-    const value = t(key, { returnObjects: true });
-    if (value === null || value === undefined) return null;
-    if (typeof value === 'string' || typeof value === 'number') {
-      // i18next returned the fallback key as a primitive — key not found.
+    try {
+      const value = t(key, { returnObjects: true });
+      // Handle primitives (string fallback key, numbers)
+      if (typeof value === 'string' || typeof value === 'number') {
+        return null;
+      }
+      // Handle null/undefined
+      if (value === null || value === undefined) {
+        return null;
+      }
+      // Handle non-object values
+      if (!isObjectLike(value)) {
+        return null;
+      }
+      return value as T;
+    } catch (error) {
+      // Defensive: if anything goes wrong, return null so callers use their fallbacks
+      console.warn(`[i18n] Error resolving translation key "${key}":`, error);
       return null;
     }
-    return value as T;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, i18n.language, tick]);
 }

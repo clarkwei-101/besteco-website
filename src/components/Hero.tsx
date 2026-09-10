@@ -22,16 +22,24 @@ const fadeProps = {
  * - Bottom-right: scroll indicator
  * - Eco color palette: sage green accents replace amber
  */
+const STATS_DEFAULT = { ip: { value: '0', unit: '', label: '' }, bio: { value: '0', unit: '', label: '' }, brands: { value: '0', unit: '', label: '' }, lead: { value: '0', unit: '', label: '' } };
+const TRUSTED_DEFAULT: string[] = [];
+
 const Hero: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [showCalculator, setShowCalculator] = useState(false);
   const goTo = (path: string) => navigate(path);
 
-  const stats = useTranslationObject<Record<'ip' | 'bio' | 'brands' | 'lead',
-    { value: string; unit: string; label: string }
-  >>('hero.stats') ?? { ip: { value: '0', unit: '', label: '' }, bio: { value: '0', unit: '', label: '' }, brands: { value: '0', unit: '', label: '' }, lead: { value: '0', unit: '', label: '' } };
-  const trusted = useTranslationObject<string[]>('hero.trusted') ?? [];
+  // Safely get stats - ensure it's an object with the expected shape
+  const rawStats = useTranslationObject<Record<string, { value: string; unit: string; label: string }>>('hero.stats');
+  const stats = (rawStats && typeof rawStats === 'object' && rawStats !== null)
+    ? rawStats
+    : STATS_DEFAULT;
+
+  // Safely get trusted array - ensure it's an array
+  const rawTrusted = useTranslationObject<string[]>('hero.trusted');
+  const trusted = Array.isArray(rawTrusted) ? rawTrusted : TRUSTED_DEFAULT;
 
   return (
     <section className="relative overflow-hidden bg-forest-950" style={{ minHeight: '100vh' }}>
@@ -173,7 +181,9 @@ const Hero: React.FC = () => {
             className="mt-10 md:mt-14 border-t border-sage-500/25 pt-5"
           >
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-              {[stats.ip, stats.bio, stats.brands, stats.lead].map((s) => (
+              {[stats.ip, stats.bio, stats.brands, stats.lead]
+                .filter((s): s is { value: string; unit: string; label: string } => Boolean(s && typeof s === 'object' && 'label' in s))
+                .map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
                   <div className="flex items-baseline gap-1">
                     <span className="font-mono text-3xl md:text-4xl text-white tabular-nums leading-none">
@@ -194,7 +204,9 @@ const Hero: React.FC = () => {
 
             {/* Material strip — single-line, with leaf separators */}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[10px] uppercase tracking-eyebrow text-white/55">
-              {trusted.map((item, i) => (
+              {trusted
+                .filter((item): item is string => typeof item === 'string')
+                .map((item, i) => (
                 <span key={item} className="flex items-center gap-5">
                   <span className="text-white/75 flex items-center gap-1.5">
                     <span className="eco-leaf-icon text-sage-500 text-[0.7em]" />
