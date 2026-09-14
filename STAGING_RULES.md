@@ -1,82 +1,109 @@
-# Staging vs Production Workflow
+# Staging vs Production Workflow — Test on Localhost
 
-## 工作流程规则
+> **Hard rule**: every change is verified on `localhost:3000` (test server)
+> before it is pushed to `origin/main` (production). The agent must never push
+> to production without explicit user confirmation.
 
-### 1. 开发环境 (Development)
-- 本地开发使用
-- 所有新功能先在此环境开发
-- 可以自由修改和测试
+---
 
-### 2. 测试服 (Staging) - **必须先上线测试**
-- 所有新功能必须先在测试服上线
-- 审核通过后才能迭代正式服
-- 迭代步骤：
-  1. 在 `staging` 分支进行开发和测试
-  2. 部署到 `staging.besteco.local`
-  3. 审核功能是否正常
-  4. 确认无误后合并到 `main` 分支
-  5. 自动部署到正式服
+## Environments
 
-### 3. 正式服 (Production)
-- 正式生产环境
-- 只接收来自 `main` 分支的更新
-- 任何更新都必须经过测试服审核
+| Environment | URL | Purpose | Deploy trigger |
+|---|---|---|---|
+| **测试服 (Test)** | `http://localhost:3000` | Verify changes locally | `./scripts/dev-test.sh start` |
+| **正式服 (Production)** | `https://besteco-website.vercel.app` | Live site for users | `git push origin main` (after user OK) |
 
-## Git 分支策略
+There is **no remote staging environment**. The test server is the developer's
+local Vite dev server. Vercel preview deployments (auto-created on every push
+to non-main branches) can be used as a second layer of verification if needed.
 
-```
-main (Production)
-  ↑
-  │   合并审核通过的功能
-  │
-staging (Staging)
-  ↑
-  │
-feature/xxx (功能开发分支)
-```
+---
 
-## 部署流程
+## Standard flow
 
 ```bash
-# 1. 开发新功能
-git checkout -b feature/xxx
-# ... 开发代码 ...
+# 1. Make your edits
+$EDITOR api/contact.ts
+$EDITOR src/components/Contact.tsx
+...
 
-# 2. 提交到 staging 测试
-git checkout staging
-git merge feature/xxx
-npm run build:staging
-# 部署到 staging.besteco.local
+# 2. Start the test server
+./scripts/dev-test.sh start
+# → http://localhost:3000
 
-# 3. 审核通过后合并到 main
-git checkout main
-git merge staging
-npm run build:production
-# 自动部署到正式服
+# 3. Verify in browser / curl
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/    # 200
+# open http://localhost:3000 manually
+
+# 4. Stop when you're done
+./scripts/dev-test.sh stop
 ```
 
-## 审核检查清单
+## Promoting to production
 
-在测试服审核时，请检查：
-
-- [ ] 页面加载正常
-- [ ] 所有动画效果正常
-- [ ] 多语言切换正常
-- [ ] 表单提交正常
-- [ ] 响应式布局正常
-- [ ] 无控制台错误
-- [ ] 无性能问题
-
-## 回滚流程
-
-如果正式服出现问题：
+**Only after the user says "迭代到正式服" / "deploy to production" / "上线":**
 
 ```bash
-# 回滚到上一个稳定版本
-git revert HEAD
-npm run build:production
+git add -A
+git commit -m "feat: ..."
+git push origin main
+# → Vercel auto-deploys in ~30s
+# → https://besteco-website.vercel.app
 ```
 
 ---
 
-**规则**: 所有新功能必须先在测试服测试，确认无误后才能部署正式服。
+## Why localhost (and not a remote staging server)
+
+- **Zero cost** — no second Vercel project, no extra env vars to keep in sync.
+- **Zero latency** — instant reload, no waiting for a preview build.
+- **Friction-free** — runs offline; useful when working without good network.
+- **Honest** — the user verifies in the same environment they will be testing
+  in, on the same machine. No surprises.
+
+---
+
+## Pre-flight checklist (before asking the user to ship)
+
+- [ ] Page loads without console errors on `http://localhost:3000`
+- [ ] All 15 languages still switch correctly
+- [ ] Contact form submits and shows success
+- [ ] Theme toggle works (dark/light)
+- [ ] No `process.env` references in client-side code that would break
+- [ ] No hardcoded secrets (use `osxkeychain` credential helper)
+- [ ] Build still passes: `npm run build`
+- [ ] Lint / typecheck clean
+
+---
+
+## Rollback
+
+If production breaks after a push:
+
+```bash
+# Option A — revert the commit
+git revert HEAD
+git push origin main
+
+# Option B — fast-forward to a known-good commit
+git reset --hard <good-commit-sha>
+git push --force-with-lease origin main
+```
+
+In the Vercel dashboard, you can also promote an older deployment to production
+with one click (Deployments → ⋯ → Promote to Production).
+
+---
+
+## Quick reference
+
+| Command | What it does |
+|---|---|
+| `./scripts/dev-test.sh start` | Launch test server on :3000 |
+| `./scripts/dev-test.sh stop` | Kill anything on :3000 |
+| `./scripts/dev-test.sh status` | Is :3000 listening? |
+| `./scripts/dev-test.sh logs` | Tail the dev server log |
+| `npm run dev` | Same as start (manual, no PID tracking) |
+| `npm run build` | Type-check + production build (dist/) |
+| `npm run preview` | Serve dist/ locally on :4173 (smoke-test the build) |
+| `git push origin main` | **Only after user OK** — deploys to Vercel |
