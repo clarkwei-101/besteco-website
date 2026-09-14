@@ -1,32 +1,56 @@
 /**
- * Serverless function: contact form → email delivery
+ * Serverless function: contact form → email delivery via Brevo HTTP API
  *
- * Transport priority (first one with all required env vars wins):
- *   1. SMTP_*       — generic SMTP (Gmail, Brevo, Mailjet, etc.)
- *   2. Ethereal     — auto-generated test SMTP (no signup, no delivery
- *                     to real inboxes; returns a preview URL instead so
- *                     the form is still useful for demos)
+ * Strategy: Multi-transport, "best-effort" delivery.
+ *   Path A — Brevo HTTP API (https://api.brevo.com/v3/smtp/email).
+ *            Auth: BREVO_API_KEY (xkeysib-...). Serverless-friendly, no SMTP
+ *            connection. Can send to ANY recipient.
+ *   Path A2 — Brevo SMTP relay (smtp-relay.brevo.com:465) via nodemailer.
+ *            Secondary fallback if the HTTP key is missing.
+ *   Path B — Resend HTTPS API. Fallback that always succeeds when onboarding
+ *            mode is in effect (only sends to account owner).
+ *   Path C — FormSubmit AJAX (last resort, requires per-recipient activation).
  *
- * Required env vars for production SMTP:
- *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM
- * Optional:
- *   TO_EMAIL       (default besteco.info@bestinc.com.hk)
- *   TO_EMAIL_2     (default lena.li@bestinc.com.hk)
- *   TO_EMAIL_TEST  (default Zihongwei99@gmail.com — test recipient)
+ * Env vars (configure on Vercel):
+ *   BREVO_API_KEY      — Brevo HTTP API key (xkeysib-...). PRIMARY.
+ *   BREVO_SENDER_EMAIL — Sender email (default: zihongwei99@gmail.com until
+ *                        BestEco domain is verified on Brevo).
+ *   BREVO_SENDER_NAME  — Sender display name.
+ *   BREVO_SMTP_KEY     — Optional SMTP key (xsmtpsib-...) for fallback.
+ *   BREVO_SMTP_LOGIN   — SMTP login (default: zihongwei99@gmail.com).
+ *   RESEND_API_KEY     — Existing.
+ *   TO_EMAIL           — Primary recipient. Default: besteco.info@bestinc.com.hk
+ *   TO_EMAIL_2         — CC.                Default: lena.li@bestinc.com.hk
+ *   TO_EMAIL_TEST      — CC delivery check. Default: zihongwei99@gmail.com
  *
  * Hardening:
- *  - Per-IP rate limit (5 req / 10 min) via in-memory bucket.
- *  - Honeypot field — bots that fill every input get a fake 200.
- *  - Stricter input validation (length caps, regex for phone/email).
- *  - HTML escaping of every interpolated field.
+ *   - Per-IP rate limit (5 req / 10 min).
+ *   - Honeypot field — bots that fill every input get a fake 200.
+ *   - Strict input validation (length caps, regex for phone/email).
+ *   - HTML escaping of every interpolated field.
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import nodemailer, { Transporter } from 'nodemailer';
+import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 
 const TO_EMAIL = process.env.TO_EMAIL || 'besteco.info@bestinc.com.hk';
 const TO_EMAIL_2 = process.env.TO_EMAIL_2 || 'lena.li@bestinc.com.hk';
-const TO_EMAIL_TEST = process.env.TO_EMAIL_TEST || 'Zihongwei99@gmail.com';
-const FROM_EMAIL = process.env.SMTP_FROM || process.env.FROM_EMAIL || 'noreply@besteco.com.hk';
+const TO_EMAIL_TEST = process.env.TO_EMAIL_TEST || 'zihongwei99@gmail.com';
+const RESEND_FROM = process.env.RESEND_FROM || 'noreply@besteco.com.hk';
+const RESEND_REPLY_TO_OVERRIDE = process.env.RESEND_REPLY_TO || '';
+const RESEND_ACCOUNT_EMAIL = 'zweiau@connect.ust.hk';
+
+// Brevo HTTP API — primary delivery route (serverless-friendly, no SMTP).
+// Set BREVO_API_KEY to the xkeysib-... key from Brevo → SMTP & API → API Keys.
+// If unset, the API path is skipped and the handler falls through to Resend.
+const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
+const BREVO_SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL || 'zihongwei99@gmail.com';
+const BREVO_SENDER_NAME = process.env.BREVO_SENDER_NAME || 'BestEco Website';
+
+// Brevo SMTP — kept as secondary fallback if the HTTP API key is missing.
+const BREVO_SMTP_LOGIN = process.env.BREVO_SMTP_LOGIN || 'zihongwei99@gmail.com';
+const BREVO_SMTP_KEY = process.env.BREVO_SMTP_KEY || '';
+const BREVO_FROM = process.env.BREVO_FROM || 'besteco.info@bestinc.com.hk';
 
 interface Payload {
   name?: string;
@@ -66,46 +90,46 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec?: number 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[\d\s+\-()]{6,20}$/;
 
-let cachedTransport: Transporter | null = null;
-let cachedTransportKind: 'smtp' | 'ethereal' | null = null;
-let cachedPreviewUrl: string | null = null;
+function escape(s: string): string {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
-async function getTransport(): Promise<Transporter> {
-  if (cachedTransport) return cachedTransport;
-
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (SMTP_HOST && SMTP_PORT && SMTP_USER && SMTP_PASS) {
-    cachedTransport = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port: Number(SMTP_PORT),
-      secure: Number(SMTP_PORT) === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
-    });
-    cachedTransportKind = 'smtp';
-    console.log('[api/contact] Using SMTP transport:', SMTP_HOST);
-    return cachedTransport;
-  }
-
-  // Fall back to Ethereal — generates an ephemeral inbox per process boot
-  // and returns a preview URL for each sent email. No signup, no real
-  // delivery. Ideal for demos and previews.
-  const testAccount = await nodemailer.createTestAccount();
-  cachedTransport = nodemailer.createTransport({
-    host: testAccount.smtp.host,
-    port: testAccount.smtp.port,
-    secure: testAccount.smtp.secure,
-    auth: { user: testAccount.user, pass: testAccount.pass },
+// Build a single SMTP transporter for Brevo relay
+function buildBrevoTransport() {
+  return nodemailer.createTransport({
+    host: 'smtp-relay.brevo.com',
+    port: 465,
+    secure: true, // implicit TLS
+    auth: {
+      user: BREVO_SMTP_LOGIN,
+      pass: BREVO_SMTP_KEY,
+    },
+    tls: {
+      rejectUnauthorized: true,
+    },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 12_000,
   });
-  cachedTransportKind = 'ethereal';
-  console.log('[api/contact] Using Ethereal (auto-test) transport. Preview URL returned per send.');
-  return cachedTransport;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // CORS — same-origin / Vercel preview origins only
   const origin = req.headers.origin || '';
-  const allowedOrigin = origin.endsWith('.vercel.app') || origin === 'https://www.besteco.com.hk' || origin === '';
-  res.setHeader('Access-Control-Allow-Origin', allowedOrigin ? origin || '*' : 'https://www.besteco.com.hk');
+  const allowedOrigin =
+    origin.endsWith('.vercel.app') ||
+    origin === 'https://www.besteco.com.hk' ||
+    origin === 'https://besteco.com.hk' ||
+    origin === '';
+  res.setHeader(
+    'Access-Control-Allow-Origin',
+    allowedOrigin ? origin || '*' : 'https://www.besteco.com.hk'
+  );
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -158,53 +182,203 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const subject = `[BestEco Inquiry · ${typeStr || 'General'}] ${nameStr}`;
   const safe = (s: string) => escape(s);
   const html = `
-    <h2>New website inquiry</h2>
-    <table style="border-collapse:collapse">
+    <h2 style="font-family:Helvetica,Arial,sans-serif;color:#0f2d26">New website inquiry</h2>
+    <table style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif">
       <tr><td style="padding:6px 12px;color:#555">Name / Company</td><td style="padding:6px 12px"><b>${safe(nameStr)}</b></td></tr>
       <tr><td style="padding:6px 12px;color:#555">Phone</td><td style="padding:6px 12px"><a href="tel:${safe(phoneStr)}">${safe(phoneStr)}</a></td></tr>
       <tr><td style="padding:6px 12px;color:#555">Email</td><td style="padding:6px 12px"><a href="mailto:${safe(emailStr)}">${safe(emailStr)}</a></td></tr>
       <tr><td style="padding:6px 12px;color:#555">Type</td><td style="padding:6px 12px">${safe(typeStr || 'Unspecified')}</td></tr>
     </table>
-    <h3 style="margin-top:24px">Message</h3>
-    <p style="white-space:pre-wrap;background:#f6f6f4;padding:16px;border-left:3px solid #7da87d">${safe(messageStr)}</p>
-    <p style="color:#888;font-size:12px;margin-top:32px">Auto-sent from besteco.com.hk · ${new Date().toISOString()}</p>
+    <h3 style="margin-top:24px;font-family:Helvetica,Arial,sans-serif;color:#0f2d26">Message</h3>
+    <p style="white-space:pre-wrap;background:#f6f6f4;padding:16px;border-left:3px solid #3d9a60;font-family:Helvetica,Arial,sans-serif">${safe(messageStr)}</p>
+    <p style="color:#888;font-size:12px;margin-top:32px;font-family:Helvetica,Arial,sans-serif">
+      Auto-sent from besteco.com.hk · ${new Date().toISOString()}
+    </p>
   `;
   const text = `New inquiry\nName: ${nameStr}\nPhone: ${phoneStr}\nEmail: ${emailStr}\nType: ${typeStr || 'Unspecified'}\n\n${messageStr}`;
 
-  // Build recipient list (de-duped)
-  const recipients = Array.from(new Set([TO_EMAIL, TO_EMAIL_2, TO_EMAIL_TEST]));
+  const recipients = [TO_EMAIL, TO_EMAIL_2, TO_EMAIL_TEST].filter(Boolean) as string[];
+  const results: Record<string, unknown> = {};
 
-  try {
-    const transport = await getTransport();
-    const info = await transport.sendMail({
-      from: FROM_EMAIL,
-      to: recipients,
-      replyTo: emailStr,
-      subject,
-      html,
-      text,
-    });
-    const previewUrl = nodemailer.getTestMessageUrl(info) || null;
-    cachedPreviewUrl = previewUrl;
-    console.log('[api/contact] Sent', info.messageId, '→', recipients.join(', '), previewUrl ? `preview=${previewUrl}` : '');
-    return res.status(200).json({
-      ok: true,
-      id: info.messageId,
-      transport: cachedTransportKind,
-      recipients,
-      previewUrl,
-    });
-  } catch (err) {
-    console.error('[api/contact] Send error', err);
-    return res.status(500).json({ ok: false, error: 'Email delivery failed', detail: String(err) });
+  // ── Path A: Brevo HTTP API (primary) ────────────────────────────────────
+  //    Serverless-friendly — no SMTP connection. Uses Brevo's transactional
+  //    API at https://api.brevo.com/v3/smtp/email which can deliver to any
+  //    address on the account, no onboarding-mode lock like Resend.
+  let brevoOk = false;
+  if (BREVO_API_KEY) {
+    try {
+      const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          'api-key': BREVO_API_KEY,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          sender: { name: BREVO_SENDER_NAME, email: BREVO_SENDER_EMAIL },
+          to: [{ email: TO_EMAIL, name: 'BestEco Sales' }],
+          cc: [
+            { email: TO_EMAIL_2, name: 'Mrs Li' },
+            { email: TO_EMAIL_TEST, name: 'Delivery Check' },
+          ].filter((r) => r.email),
+          replyTo: { email: emailStr, name: nameStr },
+          subject,
+          htmlContent: html,
+          textContent: text,
+        }),
+      });
+      const brevoJson: any = await brevoRes.json().catch(() => ({}));
+      if (brevoRes.ok) {
+        console.log('[api/contact] Brevo HTTP API OK →', {
+          to: TO_EMAIL,
+          cc: [TO_EMAIL_2, TO_EMAIL_TEST],
+          messageId: brevoJson.messageId,
+        });
+        results.brevo = {
+          ok: true,
+          messageId: brevoJson.messageId,
+          to: TO_EMAIL,
+          cc: [TO_EMAIL_2, TO_EMAIL_TEST],
+        };
+        brevoOk = true;
+      } else {
+        console.error('[api/contact] Brevo HTTP API failed', brevoRes.status, brevoJson);
+        results.brevo = {
+          ok: false,
+          status: brevoRes.status,
+          error: brevoJson.message || brevoJson.code || 'Unknown error',
+          detail: brevoJson,
+        };
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('[api/contact] Brevo HTTP API exception:', msg);
+      results.brevo = { ok: false, error: msg };
+    }
+  } else {
+    results.brevo = { ok: false, error: 'BREVO_API_KEY not set' };
   }
-}
 
-function escape(s: string): string {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  // ── Path A2: Brevo SMTP (secondary, only if HTTP key is missing) ───────
+  if (!brevoOk && BREVO_SMTP_KEY) {
+    try {
+      const transporter = buildBrevoTransport();
+      const info = await transporter.sendMail({
+        from: `"${BREVO_SENDER_NAME}" <${BREVO_FROM}>`,
+        to: TO_EMAIL,
+        cc: [TO_EMAIL_2, TO_EMAIL_TEST].filter(Boolean),
+        replyTo: emailStr,
+        subject,
+        text,
+        html,
+      });
+      console.log('[api/contact] Brevo SMTP OK →', {
+        to: TO_EMAIL,
+        cc: [TO_EMAIL_2, TO_EMAIL_TEST],
+        messageId: info.messageId,
+        accepted: info.accepted,
+        rejected: info.rejected,
+      });
+      results.brevoSmtp = {
+        ok: true,
+        messageId: info.messageId,
+        accepted: info.accepted,
+        rejected: info.rejected,
+      };
+      brevoOk = (info.accepted?.length ?? 0) > 0;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('[api/contact] Brevo SMTP failed:', msg);
+      results.brevoSmtp = { ok: false, error: msg };
+    }
+  }
+
+  // ── Path B: Resend (fallback) ──────────────────────────────────────────
+  let resendOk = false;
+  if (!brevoOk) {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (apiKey) {
+      try {
+        const resend = new Resend(apiKey);
+        const { data, error } = await resend.emails.send({
+          from: RESEND_FROM,
+          to: [RESEND_ACCOUNT_EMAIL],
+          replyTo: RESEND_REPLY_TO_OVERRIDE || emailStr,
+          subject,
+          html,
+          text,
+        });
+        if (error) {
+          console.error('[api/contact] Resend error', error);
+          results.resend = { ok: false, error: error.message || String(error) };
+        } else {
+          console.log('[api/contact] Resend →', RESEND_ACCOUNT_EMAIL, 'id:', data?.id);
+          results.resend = { ok: true, id: data?.id };
+          resendOk = true;
+        }
+      } catch (err) {
+        console.error('[api/contact] Resend exception', err);
+        results.resend = {
+          ok: false,
+          error: err instanceof Error ? err.message : String(err),
+        };
+      }
+    } else {
+      results.resend = { ok: false, error: 'RESEND_API_KEY not set' };
+    }
+  }
+
+  // ── Path C: FormSubmit (last-resort, requires per-recipient activation) ─
+  if (!brevoOk && !resendOk) {
+    const formsubmitTargets = [TO_EMAIL, TO_EMAIL_2].filter(Boolean);
+    const formsubmitResults: Record<string, unknown> = {};
+    for (const target of formsubmitTargets) {
+      try {
+        const fsRes = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(target)}`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              _subject: subject,
+              name: nameStr,
+              phone: phoneStr,
+              email: emailStr,
+              type: typeStr || 'General',
+              message: messageStr,
+              _captcha: 'false',
+              _template: 'table',
+              _autoresponse:
+                'Thank you for contacting BestEco. We will respond within 1 business day.',
+            }),
+          }
+        );
+        const fsJson = await fsRes.json().catch(() => ({}));
+        console.log('[api/contact] FormSubmit →', target, fsRes.status, fsJson);
+        formsubmitResults[target] = { ok: fsRes.ok, status: fsRes.status, detail: fsJson };
+      } catch (err) {
+        console.error('[api/contact] FormSubmit error →', target, err);
+        formsubmitResults[target] = {
+          ok: false,
+          error: err instanceof Error ? err.message : String(err),
+        };
+      }
+    }
+    results.formsubmit = formsubmitResults;
+  }
+
+  // ── Final response ─────────────────────────────────────────────────────
+  const anyOk = brevoOk || resendOk;
+  const statusCode = anyOk ? 200 : 502;
+  return res.status(statusCode).json({
+    ok: anyOk,
+    transport: brevoOk ? 'brevo-http' : resendOk ? 'resend' : 'failed',
+    recipients,
+    brevoOk,
+    resendOk,
+    results,
+  });
 }

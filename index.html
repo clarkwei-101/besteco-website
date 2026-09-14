@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="en-US" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -58,11 +58,13 @@
     <title>BestEco | Sustainable Bio-based Packaging</title>
 
     <!-- Pre-hydration script: set html lang from localStorage or navigator
-         language to avoid the zh-CN FOUC for non-Chinese users. -->
+         language to avoid the default-language FOUC. Default is now English
+         (see <html lang="en-US"> above) — match read with `i18nextLng_v2`
+         so the key stays in sync with i18n.ts after the v2 cache bump. -->
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('i18nextLng') || '';
+          var stored = localStorage.getItem('i18nextLng_v2') || '';
           var supported = {
             'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', 'en-US': 'en-US', 'ja-JP': 'ja-JP',
             'ko-KR': 'ko-KR', 'es-ES': 'es-ES', 'fr-FR': 'fr-FR', 'de-DE': 'de-DE',

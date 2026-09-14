@@ -595,13 +595,13 @@
           "name": "Tim Hortons"
         },
         {
+          "name": "古茗 GOODME"
+        },
+        {
+          "name": "奈雪的茶 NAIXUE"
+        },
+        {
           "name": "喜茶 HEYTEA"
-        },
-        {
-          "name": "奈雪的茶 Nayuki"
-        },
-        {
-          "name": "McCafé"
         },
         {
           "name": "美心西餅 Maxim's Cakes"
@@ -610,7 +610,7 @@
           "name": "沃爾瑪 Walmart"
         },
         {
-          "name": "瑞幸咖啡 luckin coffee"
+          "name": "麥德龍 Metro"
         },
         {
           "name": "美團外賣"
@@ -630,7 +630,7 @@
           "name": "Footprint"
         },
         {
-          "name": "古茗 Guming"
+          "name": "瑞幸咖啡 luckin coffee"
         }
       ]
     },

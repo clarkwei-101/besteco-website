@@ -598,13 +598,13 @@
           "name": "Tim Hortons"
         },
         {
+          "name": "GOODME"
+        },
+        {
+          "name": "NAIXUE"
+        },
+        {
           "name": "HEYTEA"
-        },
-        {
-          "name": "Nayuki"
-        },
-        {
-          "name": "McCafé"
         },
         {
           "name": "Maxim's Cakes"
@@ -613,7 +613,7 @@
           "name": "Walmart"
         },
         {
-          "name": "luckin coffee"
+          "name": "Metro"
         },
         {
           "name": "Meituan Waimai"
@@ -633,7 +633,7 @@
           "name": "Footprint"
         },
         {
-          "name": "Guming"
+          "name": "Luckin Coffee"
         }
       ]
     },

@@ -21,7 +21,10 @@ export function useRouteLangSync(): void {
       el.setAttribute('lang', lng);
       el.setAttribute('dir', RTL_LANGS.has(lng) ? 'rtl' : 'ltr');
     };
-    apply(i18n.language || 'zh-CN');
+    // Default to English if i18next has no resolved language yet. i18next
+    // itself defaults to 'en-US' (see src/i18n/index.ts) so this only
+    // runs during the brief moment before detection finishes.
+    apply(i18n.language || 'en-US');
     const handler = (lng: string) => apply(lng);
     i18n.on('languageChanged', handler);
     return () => {

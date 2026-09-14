@@ -65,16 +65,24 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'zh-CN',
+    // Default for foreign-trade audience. New visitors without an explicit
+    // choice (URL ?lang=, localStorage cache) land on English.
+    fallbackLng: 'en-US',
     supportedLngs: languages.map((l) => l.code),
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      // URL query param wins over localStorage and navigator so users can
-      // deep-link a locale (and our language switcher can update ?lang=).
-      order: ['querystring', 'localStorage', 'navigator'],
+      // Explicit user choice only: URL query (?lang=) wins, then the
+      // persisted localStorage choice. We deliberately omit `navigator`
+      // so brand-new visitors whose OS/browser is set to Chinese still
+      // land on English — the audience for this site is international.
+      order: ['querystring', 'localStorage'],
       lookupQuerystring: 'lang',
+      // Bumped key from `i18nextLng` to `i18nextLng_v2` so visitors whose
+      // browsers silently cached a `zh-CN` choice from the navigator
+      // detector get a fresh English default after this rollout.
+      lookupLocalStorage: 'i18nextLng_v2',
       caches: ['localStorage'],
     },
   });
