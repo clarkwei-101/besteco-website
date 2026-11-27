@@ -65,6 +65,18 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
+// Cleanup old buckets every minute to prevent memory leak
+setInterval(() => {
+  const now = Date.now();
+  const entriesToDelete: string[] = [];
+  buckets.forEach((bucket, ip) => {
+    if (bucket.resetAt < now) {
+      entriesToDelete.push(ip);
+    }
+  });
+  entriesToDelete.forEach((ip) => buckets.delete(ip));
+}, 60_000);
+
 function getClientIp(req: VercelRequest): string {
   const xff = req.headers['x-forwarded-for'];
   if (typeof xff === 'string' && xff.length > 0) {
@@ -87,7 +99,8 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec?: number 
   return { allowed: true };
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// RFC 5322 simplified email regex: more robust validation
+const EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 const PHONE_RE = /^[\d\s+\-()]{6,20}$/;
 
 function escape(s: string): string {
@@ -99,8 +112,46 @@ function escape(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
-// Build a single SMTP transporter for Brevo relay
+/**
+ * Validate email address thoroughly.
+ * Returns { valid: boolean; error?: string }
+ */
+function validateEmail(email: string): { valid: boolean; error?: string } {
+  const trimmed = String(email || '').trim();
+  if (!trimmed) {
+    return { valid: false, error: 'Email is required' };
+  }
+  if (trimmed.length > 254) {
+    return { valid: false, error: 'Email exceeds max length (254 chars)' };
+  }
+  if (!EMAIL_RE.test(trimmed)) {
+    return { valid: false, error: 'Invalid email format' };
+  }
+  const [localPart, domain] = trimmed.split('@');
+  if (!localPart || localPart.length > 64) {
+    return { valid: false, error: 'Invalid email local part' };
+  }
+  if (localPart.startsWith('.') || localPart.endsWith('.') || localPart.includes('..')) {
+    return { valid: false, error: 'Invalid email format (dots)' };
+  }
+  return { valid: true };
+}
+
+// Build a single SMTP transporter for Brevo relay with validation
 function buildBrevoTransport() {
+  // Validate credentials exist
+  if (!BREVO_SMTP_LOGIN || !BREVO_SMTP_KEY) {
+    throw new Error('Brevo SMTP credentials not configured: missing login or key');
+  }
+  if (BREVO_SMTP_LOGIN.length > 254) {
+    throw new Error('Brevo SMTP login exceeds max email length');
+  }
+  
+  const loginValidation = validateEmail(BREVO_SMTP_LOGIN);
+  if (!loginValidation.valid) {
+    throw new Error(`Brevo SMTP login invalid: ${loginValidation.error}`);
+  }
+
   return nodemailer.createTransport({
     host: 'smtp-relay.brevo.com',
     port: 465,
@@ -115,6 +166,8 @@ function buildBrevoTransport() {
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 12_000,
+    logger: false, // Disable nodemailer's noisy logging to prevent credential leaks
+    debug: false,
   });
 }
 
@@ -164,19 +217,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ ok: false, error: 'Missing required fields' });
   }
   if (nameStr.length > 200) {
-    return res.status(400).json({ ok: false, error: 'Name too long' });
+    return res.status(400).json({ ok: false, error: 'Name too long (max 200)' });
   }
-  if (!EMAIL_RE.test(emailStr)) {
-    return res.status(400).json({ ok: false, error: 'Invalid email format' });
+  
+  // Use improved email validation
+  const emailCheck = validateEmail(emailStr);
+  if (!emailCheck.valid) {
+    return res.status(400).json({ ok: false, error: emailCheck.error });
   }
+  
   if (!PHONE_RE.test(phoneStr)) {
-    return res.status(400).json({ ok: false, error: 'Invalid phone format' });
+    return res.status(400).json({ ok: false, error: 'Invalid phone format (must be 6-20 chars)' });
   }
   if (messageStr.length > 5000) {
-    return res.status(400).json({ ok: false, error: 'Message too long' });
+    return res.status(400).json({ ok: false, error: 'Message too long (max 5000)' });
   }
   if (typeStr.length > 100) {
-    return res.status(400).json({ ok: false, error: 'Type too long' });
+    return res.status(400).json({ ok: false, error: 'Type too long (max 100)' });
   }
 
   const subject = `[BestEco Inquiry · ${typeStr || 'General'}] ${nameStr}`;
@@ -204,9 +261,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   //    Serverless-friendly — no SMTP connection. Uses Brevo's transactional
   //    API at https://api.brevo.com/v3/smtp/email which can deliver to any
   //    address on the account, no onboarding-mode lock like Resend.
+  
+  // Validate sender email before attempting to send
+  const senderEmailValidation = validateEmail(BREVO_SENDER_EMAIL);
+  
   let brevoOk = false;
-  if (BREVO_API_KEY) {
+  if (BREVO_API_KEY && senderEmailValidation.valid) {
     try {
+      // Add AbortController for timeout
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15_000);
+      
       const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
         headers: {
@@ -220,43 +285,45 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           cc: [
             { email: TO_EMAIL_2, name: 'Mrs Li' },
             { email: TO_EMAIL_TEST, name: 'Delivery Check' },
-          ].filter((r) => r.email),
+          ].filter((r) => r.email && validateEmail(r.email).valid),
           replyTo: { email: emailStr, name: nameStr },
           subject,
           htmlContent: html,
           textContent: text,
         }),
+        signal: controller.signal,
       });
+      clearTimeout(timeout);
+      
       const brevoJson: any = await brevoRes.json().catch(() => ({}));
       if (brevoRes.ok) {
         console.log('[api/contact] Brevo HTTP API OK →', {
           to: TO_EMAIL,
-          cc: [TO_EMAIL_2, TO_EMAIL_TEST],
           messageId: brevoJson.messageId,
         });
         results.brevo = {
           ok: true,
           messageId: brevoJson.messageId,
           to: TO_EMAIL,
-          cc: [TO_EMAIL_2, TO_EMAIL_TEST],
         };
         brevoOk = true;
       } else {
-        console.error('[api/contact] Brevo HTTP API failed', brevoRes.status, brevoJson);
+        console.error('[api/contact] Brevo HTTP API failed', brevoRes.status);
         results.brevo = {
           ok: false,
           status: brevoRes.status,
           error: brevoJson.message || brevoJson.code || 'Unknown error',
-          detail: brevoJson,
         };
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      console.error('[api/contact] Brevo HTTP API exception:', msg);
-      results.brevo = { ok: false, error: msg };
+      console.error('[api/contact] Brevo HTTP API exception:', msg.substring(0, 100));
+      results.brevo = { ok: false, error: msg.substring(0, 200) };
     }
+  } else if (!BREVO_API_KEY) {
+    results.brevo = { ok: false, error: 'BREVO_API_KEY not configured' };
   } else {
-    results.brevo = { ok: false, error: 'BREVO_API_KEY not set' };
+    results.brevo = { ok: false, error: `Sender email invalid: ${senderEmailValidation.error}` };
   }
 
   // ── Path A2: Brevo SMTP (secondary, only if HTTP key is missing) ───────
@@ -266,7 +333,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const info = await transporter.sendMail({
         from: `"${BREVO_SENDER_NAME}" <${BREVO_FROM}>`,
         to: TO_EMAIL,
-        cc: [TO_EMAIL_2, TO_EMAIL_TEST].filter(Boolean),
+        cc: [TO_EMAIL_2, TO_EMAIL_TEST].filter((e) => e && validateEmail(e).valid),
         replyTo: emailStr,
         subject,
         text,
@@ -274,23 +341,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
       console.log('[api/contact] Brevo SMTP OK →', {
         to: TO_EMAIL,
-        cc: [TO_EMAIL_2, TO_EMAIL_TEST],
         messageId: info.messageId,
-        accepted: info.accepted,
-        rejected: info.rejected,
       });
       results.brevoSmtp = {
         ok: true,
         messageId: info.messageId,
-        accepted: info.accepted,
-        rejected: info.rejected,
+        accepted: (info.accepted?.length ?? 0),
       };
       brevoOk = (info.accepted?.length ?? 0) > 0;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      console.error('[api/contact] Brevo SMTP failed:', msg);
-      results.brevoSmtp = { ok: false, error: msg };
+      console.error('[api/contact] Brevo SMTP failed:', msg.substring(0, 100));
+      results.brevoSmtp = { ok: false, error: msg.substring(0, 200) };
     }
+  } else if (BREVO_SMTP_KEY) {
+    results.brevoSmtp = { ok: false, error: 'Skipped (HTTP transport succeeded)' };
+  } else {
+    results.brevoSmtp = { ok: false, error: 'BREVO_SMTP_KEY not configured' };
   }
 
   // ── Path B: Resend (fallback) ──────────────────────────────────────────
@@ -300,40 +367,67 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (apiKey) {
       try {
         const resend = new Resend(apiKey);
-        const { data, error } = await resend.emails.send({
-          from: RESEND_FROM,
-          to: [RESEND_ACCOUNT_EMAIL],
-          replyTo: RESEND_REPLY_TO_OVERRIDE || emailStr,
-          subject,
-          html,
-          text,
-        });
+        const resendReplyTo = RESEND_REPLY_TO_OVERRIDE || emailStr;
+        
+        // Validate reply-to email
+        const replyToValidation = validateEmail(resendReplyTo);
+        if (!replyToValidation.valid) {
+          throw new Error(`Invalid reply-to email: ${replyToValidation.error}`);
+        }
+        
+        // Add timeout for Resend API call
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15_000);
+        
+        const { data, error } = await Promise.race([
+          resend.emails.send({
+            from: RESEND_FROM,
+            to: [RESEND_ACCOUNT_EMAIL],
+            replyTo: resendReplyTo,
+            subject,
+            html,
+            text,
+          }),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('Resend request timeout')), 14_900)
+          ) as Promise<any>,
+        ]);
+        
+        clearTimeout(timeout);
+        
         if (error) {
-          console.error('[api/contact] Resend error', error);
-          results.resend = { ok: false, error: error.message || String(error) };
+          console.error('[api/contact] Resend error', error.message?.substring(0, 100));
+          results.resend = { ok: false, error: error.message?.substring(0, 200) || String(error) };
         } else {
-          console.log('[api/contact] Resend →', RESEND_ACCOUNT_EMAIL, 'id:', data?.id);
+          console.log('[api/contact] Resend → OK', {
+            to: RESEND_ACCOUNT_EMAIL,
+            id: data?.id,
+          });
           results.resend = { ok: true, id: data?.id };
           resendOk = true;
         }
       } catch (err) {
-        console.error('[api/contact] Resend exception', err);
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error('[api/contact] Resend exception', msg.substring(0, 100));
         results.resend = {
           ok: false,
-          error: err instanceof Error ? err.message : String(err),
+          error: msg.substring(0, 200),
         };
       }
     } else {
-      results.resend = { ok: false, error: 'RESEND_API_KEY not set' };
+      results.resend = { ok: false, error: 'RESEND_API_KEY not configured' };
     }
   }
 
   // ── Path C: FormSubmit (last-resort, requires per-recipient activation) ─
   if (!brevoOk && !resendOk) {
-    const formsubmitTargets = [TO_EMAIL, TO_EMAIL_2].filter(Boolean);
+    const formsubmitTargets = [TO_EMAIL, TO_EMAIL_2].filter((e) => e && validateEmail(e).valid);
     const formsubmitResults: Record<string, unknown> = {};
     for (const target of formsubmitTargets) {
       try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10_000);
+        
         const fsRes = await fetch(
           `https://formsubmit.co/ajax/${encodeURIComponent(target)}`,
           {
@@ -354,16 +448,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               _autoresponse:
                 'Thank you for contacting BestEco. We will respond within 1 business day.',
             }),
+            signal: controller.signal,
           }
         );
+        clearTimeout(timeout);
+        
         const fsJson = await fsRes.json().catch(() => ({}));
-        console.log('[api/contact] FormSubmit →', target, fsRes.status, fsJson);
-        formsubmitResults[target] = { ok: fsRes.ok, status: fsRes.status, detail: fsJson };
+        console.log('[api/contact] FormSubmit →', target, fsRes.status);
+        formsubmitResults[target] = { ok: fsRes.ok, status: fsRes.status };
       } catch (err) {
-        console.error('[api/contact] FormSubmit error →', target, err);
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error('[api/contact] FormSubmit error →', target, msg.substring(0, 100));
         formsubmitResults[target] = {
           ok: false,
-          error: err instanceof Error ? err.message : String(err),
+          error: msg.substring(0, 200),
         };
       }
     }
@@ -373,12 +471,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // ── Final response ─────────────────────────────────────────────────────
   const anyOk = brevoOk || resendOk;
   const statusCode = anyOk ? 200 : 502;
+  
+  const summary = {
+    brevo: (results.brevo as any)?.ok ?? false,
+    brevoSmtp: (results.brevoSmtp as any)?.ok ?? false,
+    resend: (results.resend as any)?.ok ?? false,
+    formsubmit: results.formsubmit 
+      ? Object.values(results.formsubmit).some((r: any) => r.ok === true)
+      : false,
+  };
+  
   return res.status(statusCode).json({
     ok: anyOk,
-    transport: brevoOk ? 'brevo-http' : resendOk ? 'resend' : 'failed',
-    recipients,
-    brevoOk,
-    resendOk,
-    results,
+    transport: brevoOk ? 'brevo-http' : resendOk ? 'resend' : 'formsubmit',
+    received: true,
+    summary,
   });
 }
